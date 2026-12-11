@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11T06:49:24Z",
+  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/48731114014",
+  "consecutive_failures": 0,
+  "items": [
+    {
+      "id": "musalem",
+      "label": "musalem",
+      "status": "error",
+      "source": "Chưa lấy được",
+      "source_url": "",
+      "fetched_at": "2026-12-11T06:48:20Z",
+      "note": "Lần chạy này lỗi (RuntimeError: Trang gốc lỗi (TimeoutError: The read operation timed out), BIS lỗi (BIS RSS hiện không có bài của Musalem), chưa có dữ liệu cũ). Giữ dữ liệu lần trước, không bịa số mới.",
+      "data": {}
+    },
+    {
+      "id": "schmid",
+      "label": "schmid",
+      "status": "error",
+      "source": "Chưa lấy được",
+      "source_url": "",
+      "fetched_at": "2026-12-11T06:48:41Z",
+      "note": "Lần chạy này lỗi (RuntimeError: Trang gốc lỗi (TimeoutError: The read operation timed out), BIS lỗi (BIS RSS hiện không có bài của Schmid), chưa có dữ liệu cũ). Giữ dữ liệu lần trước, không bịa số mới.",
+      "data": {}
+    },
+    {
+      "id": "cape",
+      "label": "Shiller CAPE",
+      "status": "ok",
+      "source": "Robert J. Shiller, ie_data.xls qua shillerdata.com",
+      "source_url": "https://shillerdata.com/",
+      "fetched_at": "2026-12-11T06:48:42Z",
+      "note": "Tháng hiện tại là provisional (tháng chưa kết thúc, giá/CPI ước tính).",
+      "data": {
+        "value": 38.33,
+        "month": "2026-12",
+        "percentile": 97.8,
+        "median": 16.6,
+        "record": 44.2,
+        "recordMonth": "1999-12",
+        "provisional": true,
+        "monthsCount": 1752
+      }
+    },
+    {
+      "id": "gdpnow",
+      "label": "GDPNow Atlanta Fed",
+      "status": "ok",
+      "source": "Atlanta Fed GDPNow, RealGDPTrackingSlides.pdf",
+      "source_url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/RealGDPTrackingSlides.pdf",
+      "fetched_at": "2026-12-11T06:48:42Z",
+      "note": "Model nowcast (ước tính cơ học từ dữ liệu đã công bố), không phải forecast chính thức của Atlanta Fed hay FOMC.",
+      "data": {
+        "value": 1.5,
+        "quarter": "2026:Q4",
+        "date": "2026-12-09",
+        "history": [
+          {
+            "date": "2026-11-27",
+            "value": 1.9
+          },
+          {
+            "date": "2026-12-01",
+            "value": 3.1
+          },
+          {
+            "date": "2026-12-03",
+            "value": 2.7
+          },
+          {
+            "date": "2026-12-04",
+            "value": 1.8
+          },
+          {
+            "date": "2026-12-08",
+            "value": 1.6
+          },
+          {
+            "date": "2026-12-09",
+            "value": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "debt_limit",
+      "label": "Trần nợ (DTS Table III-C)",
+      "status": "ok",
+      "source": "Daily Treasury Statement Table III-C qua FiscalData API",
+      "source_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit",
+      "fetched_at": "2026-12-11T06:48:43Z",
+      "note": "Khoảng trống = trần luật định − nợ tính vào trần. Ngày chạm trần phụ thuộc tốc độ vay, không phải X-date chính thức.",
+      "data": {
+        "date": "2026-12-09",
+        "limitT": 41.104,
+        "subjectT": 40.587,
+        "roomB": 516.6,
+        "usedPct": 98.7
+      }
+    },
+    {
+      "id": "auction_buyback",
+      "label": "Đấu giá Kho bạc + buyback",
+      "status": "ok",
+      "source": "TreasuryDirect auction results + Treasury tentative buyback schedule",
+      "source_url": "https://www.treasurydirect.gov/auctions/auction-query/",
+      "fetched_at": "2026-12-11T06:48:43Z",
+      "note": "Bid-to-cover/indirects/directs/dealer lấy trực tiếp TreasuryDirect. Auction tail cần lợi suất when-issued lúc đóng thầu — TreasuryDirect không công bố nên máy ghi tail trống, không bịa; tail vẫn cần nguồn thị trường kiểm chứng tay. Buyback là lịch tentative, Kho bạc xác nhận từng phiên trước 1 ngày làm việc.",
+      "data": {
+        "auctions": [
+          {
+            "date": "2026-12-10",
+            "term": "29-Year 11-Month",
+            "type": "Bond",
+            "offeringB": 22.0,
+            "highYield": 5.3,
+            "btc": 2.57,
+            "indirectPct": 70.8,
+            "directPct": 21.1,
+            "dealerPct": 8.1,
+            "tailBp": null
+          },
+          {
+            "date": "2026-12-08",
+            "term": "9-Year 11-Month",
+            "type": "Note",
+            "offeringB": 39.0,
+            "highYield": 4.977,
+            "btc": 2.64,
+            "indirectPct": 73.4,
+            "directPct": 22.6,
+            "dealerPct": 4.0,
+            "tailBp": null
+          },
+          {
+            "date": "2026-12-07",
+            "term": "3-Year",
+            "type": "Note",
+            "offeringB": 58.0,
+            "highYield": 4.819,
+            "btc": 2.74,
+            "indirectPct": 70.2,
+            "directPct": 21.9,
+            "dealerPct": 7.9,
+            "tailBp": null
+          },
+          {
+            "date": "2026-11-25",
+            "term": "7-Year",
+            "type": "Note",
+            "offeringB": 44.0,
+            "highYield": 4.708,
+            "btc": 2.43,
+            "indirectPct": 58.2,
+            "directPct": 33.2,
+            "dealerPct": 8.6,
+            "tailBp": null
+          },
+          {
+            "date": "2026-11-24",
+            "term": "5-Year",
+            "type": "Note",
+            "offeringB": 70.0,
+            "highYield": 4.719,
+            "btc": 2.37,
+            "indirectPct": 54.3,
+            "directPct": 36.7,
+            "dealerPct": 9.0,
+            "tailBp": null
+          },
+          {
+            "date": "2026-11-23",
+            "term": "2-Year",
+            "type": "Note",
+            "offeringB": 69.0,
+            "highYield": 4.7,
+            "btc": 2.65,
+            "indirectPct": 51.5,
+            "directPct": 38.1,
+            "dealerPct": 10.4,
+            "tailBp": null
+          }
+        ],
+        "buybackNext": [
+          {
+            "date": "2026-12-16",
+            "bucket": "1Mo–2Y01",
+            "type": "Cash Management",
+            "maxB": 12.5
+          },
+          {
+            "date": "2026-12-17",
+            "bucket": "5Y–7Y12",
+            "type": "Liquidity Support",
+            "maxB": 4.0
+          },
+          {
+            "date": "2026-12-22",
+            "bucket": "10Y–20Y12",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          },
+          {
+            "date": "2027-01-06",
+            "bucket": "20Y–30Y01",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          },
+          {
+            "date": "2027-01-07",
+            "bucket": "2Y–3Y01",
+            "type": "Liquidity Support",
+            "maxB": 4.0
+          },
+          {
+            "date": "2027-01-12",
+            "bucket": "10Y–20Y01",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          },
+          {
+            "date": "2027-01-14",
+            "bucket": "10Y–30Y01",
+            "type": "Liquidity Support",
+            "maxB": 0.5
+          },
+          {
+            "date": "2027-01-20",
+            "bucket": "3Y–5Y01",
+            "type": "Liquidity Support",
+            "maxB": 4.0
+          },
+          {
+            "date": "2027-01-21",
+            "bucket": "1Mo–2Y02",
+            "type": "Liquidity Support",
+            "maxB": 4.0
+          },
+          {
+            "date": "2027-01-26",
+            "bucket": "20Y–30Y01",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          },
+          {
+            "date": "2027-02-04",
+            "bucket": "1Y–10Y02",
+            "type": "Liquidity Support",
+            "maxB": 0.75
+          },
+          {
+            "date": "2027-02-09",
+            "bucket": "10Y–20Y02",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bls_calendar",
+      "label": "bls_calendar",
+      "status": "error",
+      "source": "Chưa lấy được",
+      "source_url": "",
+      "fetched_at": "2026-12-11T06:48:44Z",
+      "note": "Lần chạy này lỗi (RuntimeError: BLS chặn tải và chưa có lịch cũ: 2026-12: HTTP Error 403: Forbidden; 2027-01: HTTP Error 403: Forbidden). Giữ dữ liệu lần trước, không bịa số mới.",
+      "data": {}
+    },
+    {
+      "id": "xccy_proxy",
+      "label": "xccy_proxy",
+      "status": "error",
+      "source": "Chưa lấy được",
+      "source_url": "",
+      "fetched_at": "2026-12-11T06:49:24Z",
+      "note": "Lần chạy này lỗi (TimeoutError: The read operation timed out). Giữ dữ liệu lần trước, không bịa số mới.",
+      "data": {}
+    }
+  ]
+}
