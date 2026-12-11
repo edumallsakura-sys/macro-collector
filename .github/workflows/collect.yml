@@ -49,5 +49,6 @@ jobs:
             echo "Không có thay đổi, không commit."
           else
             git commit -m "Cập nhật dữ liệu máy tự lấy $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin main
             git push
           fi
