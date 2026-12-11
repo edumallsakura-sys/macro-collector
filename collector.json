@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11T05:41:41Z",
+  "run_url": "",
+  "consecutive_failures": 0,
+  "items": [
+    {
+      "id": "musalem",
+      "label": "Bài phát biểu Musalem",
+      "status": "fallback",
+      "source": "Nguồn thứ cấp Reuters/CNBC/J.P. Morgan/FXStreet (trang gốc stlouisfed.org timeout, kiểm chứng tay 11/12/2026)",
+      "source_url": "https://www.reuters.com/business/feds-musalem-us-likely-needs-several-rate-hikes-by-spring-control-inflation-2026-11-17/",
+      "fetched_at": "2026-12-11T05:40:25Z",
+      "note": "Trang gốc www.stlouisfed.org vẫn không tải được (TimeoutError: The read operation timed out); BIS chưa có bài mới (BIS RSS hiện không có bài của Musalem). Giữ bài thứ cấp đã kiểm chứng tay, chưa kiểm chứng lại bài mới. Không chấm điểm từ điển.",
+      "data": {
+        "date": "2026-11-17",
+        "direct": false,
+        "surname": "Musalem",
+        "title": "Remarks on the U.S. Economy and Monetary Policy — Money and Banking Conference, Buenos Aires",
+        "url": "https://www.reuters.com/business/feds-musalem-us-likely-needs-several-rate-hikes-by-spring-control-inflation-2026-11-17/"
+      }
+    },
+    {
+      "id": "schmid",
+      "label": "Bài phát biểu Schmid",
+      "status": "fallback",
+      "source": "Nguồn thứ cấp Reuters/FXStreet, link Business Times cùng nội dung (trang gốc kansascityfed.org timeout, kiểm chứng tay 11/12/2026)",
+      "source_url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/federal-reserve-has-some-work-do-inflation-kansas-city-fed-chief-says",
+      "fetched_at": "2026-12-11T05:40:48Z",
+      "note": "Trang gốc www.kansascityfed.org vẫn không tải được (TimeoutError: The read operation timed out); BIS chưa có bài mới (BIS RSS hiện không có bài của Schmid). Giữ bài thứ cấp đã kiểm chứng tay, chưa kiểm chứng lại bài mới. Không chấm điểm từ điển.",
+      "data": {
+        "date": "2026-11-16",
+        "direct": false,
+        "surname": "Schmid",
+        "title": "The Economic Outlook, Monetary Policy and Payments — Hawaii",
+        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/federal-reserve-has-some-work-do-inflation-kansas-city-fed-chief-says"
+      }
+    },
+    {
+      "id": "cape",
+      "label": "Shiller CAPE",
+      "status": "ok",
+      "source": "Robert J. Shiller, ie_data.xls qua shillerdata.com",
+      "source_url": "https://shillerdata.com/",
+      "fetched_at": "2026-12-11T05:40:51Z",
+      "note": "Tháng hiện tại là provisional (tháng chưa kết thúc, giá/CPI ước tính).",
+      "data": {
+        "value": 38.33,
+        "month": "2026-12",
+        "percentile": 97.8,
+        "median": 16.6,
+        "record": 44.2,
+        "recordMonth": "1999-12",
+        "provisional": true,
+        "monthsCount": 1752
+      }
+    },
+    {
+      "id": "gdpnow",
+      "label": "GDPNow Atlanta Fed",
+      "status": "ok",
+      "source": "Atlanta Fed GDPNow, RealGDPTrackingSlides.pdf",
+      "source_url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/RealGDPTrackingSlides.pdf",
+      "fetched_at": "2026-12-11T05:40:53Z",
+      "note": "Model nowcast (ước tính cơ học từ dữ liệu đã công bố), không phải forecast chính thức của Atlanta Fed hay FOMC.",
+      "data": {
+        "value": 1.5,
+        "quarter": "2026:Q4",
+        "date": "2026-12-09",
+        "history": [
+          {
+            "date": "2026-11-27",
+            "value": 1.9
+          },
+          {
+            "date": "2026-12-01",
+            "value": 3.1
+          },
+          {
+            "date": "2026-12-03",
+            "value": 2.7
+          },
+          {
+            "date": "2026-12-04",
+            "value": 1.8
+          },
+          {
+            "date": "2026-12-08",
+            "value": 1.6
+          },
+          {
+            "date": "2026-12-09",
+            "value": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "debt_limit",
+      "label": "Trần nợ (DTS Table III-C)",
+      "status": "ok",
+      "source": "Daily Treasury Statement Table III-C qua FiscalData API",
+      "source_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit",
+      "fetched_at": "2026-12-11T05:40:54Z",
+      "note": "Khoảng trống = trần luật định − nợ tính vào trần. Ngày chạm trần phụ thuộc tốc độ vay, không phải X-date chính thức.",
+      "data": {
+        "date": "2026-12-09",
+        "limitT": 41.104,
+        "subjectT": 40.587,
+        "roomB": 516.6,
+        "usedPct": 98.7
+      }
+    },
+    {
+      "id": "auction_buyback",
+      "label": "Đấu giá Kho bạc + buyback",
+      "status": "ok",
+      "source": "TreasuryDirect auction results + Treasury tentative buyback schedule",
+      "source_url": "https://www.treasurydirect.gov/auctions/auction-query/",
+      "fetched_at": "2026-12-11T05:40:57Z",
+      "note": "Bid-to-cover/indirects/directs/dealer lấy trực tiếp TreasuryDirect. Auction tail cần lợi suất when-issued lúc đóng thầu — TreasuryDirect không công bố nên máy ghi tail trống, không bịa; tail vẫn cần nguồn thị trường kiểm chứng tay. Buyback là lịch tentative, Kho bạc xác nhận từng phiên trước 1 ngày làm việc.",
+      "data": {
+        "auctions": [
+          {
+            "date": "2026-12-10",
+            "term": "29-Year 11-Month",
+            "type": "Bond",
+            "offeringB": 22.0,
+            "highYield": 5.3,
+            "btc": 2.57,
+            "indirectPct": 70.8,
+            "directPct": 21.1,
+            "dealerPct": 8.1,
+            "tailBp": null
+          },
+          {
+            "date": "2026-12-08",
+            "term": "9-Year 11-Month",
+            "type": "Note",
+            "offeringB": 39.0,
+            "highYield": 4.977,
+            "btc": 2.64,
+            "indirectPct": 73.4,
+            "directPct": 22.6,
+            "dealerPct": 4.0,
+            "tailBp": null
+          },
+          {
+            "date": "2026-12-07",
+            "term": "3-Year",
+            "type": "Note",
+            "offeringB": 58.0,
+            "highYield": 4.819,
+            "btc": 2.74,
+            "indirectPct": 70.2,
+            "directPct": 21.9,
+            "dealerPct": 7.9,
+            "tailBp": null
+          },
+          {
+            "date": "2026-11-25",
+            "term": "7-Year",
+            "type": "Note",
+            "offeringB": 44.0,
+            "highYield": 4.708,
+            "btc": 2.43,
+            "indirectPct": 58.2,
+            "directPct": 33.2,
+            "dealerPct": 8.6,
+            "tailBp": null
+          },
+          {
+            "date": "2026-11-24",
+            "term": "5-Year",
+            "type": "Note",
+            "offeringB": 70.0,
+            "highYield": 4.719,
+            "btc": 2.37,
+            "indirectPct": 54.3,
+            "directPct": 36.7,
+            "dealerPct": 9.0,
+            "tailBp": null
+          },
+          {
+            "date": "2026-11-23",
+            "term": "2-Year",
+            "type": "Note",
+            "offeringB": 69.0,
+            "highYield": 4.7,
+            "btc": 2.65,
+            "indirectPct": 51.5,
+            "directPct": 38.1,
+            "dealerPct": 10.4,
+            "tailBp": null
+          }
+        ],
+        "buybackNext": [
+          {
+            "date": "2026-12-16",
+            "bucket": "1Mo–2Y01",
+            "type": "Cash Management",
+            "maxB": 12.5
+          },
+          {
+            "date": "2026-12-17",
+            "bucket": "5Y–7Y12",
+            "type": "Liquidity Support",
+            "maxB": 4.0
+          },
+          {
+            "date": "2026-12-22",
+            "bucket": "10Y–20Y12",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          },
+          {
+            "date": "2027-01-06",
+            "bucket": "20Y–30Y01",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          },
+          {
+            "date": "2027-01-07",
+            "bucket": "2Y–3Y01",
+            "type": "Liquidity Support",
+            "maxB": 4.0
+          },
+          {
+            "date": "2027-01-12",
+            "bucket": "10Y–20Y01",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          },
+          {
+            "date": "2027-01-14",
+            "bucket": "10Y–30Y01",
+            "type": "Liquidity Support",
+            "maxB": 0.5
+          },
+          {
+            "date": "2027-01-20",
+            "bucket": "3Y–5Y01",
+            "type": "Liquidity Support",
+            "maxB": 4.0
+          },
+          {
+            "date": "2027-01-21",
+            "bucket": "1Mo–2Y02",
+            "type": "Liquidity Support",
+            "maxB": 4.0
+          },
+          {
+            "date": "2027-01-26",
+            "bucket": "20Y–30Y01",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          },
+          {
+            "date": "2027-02-04",
+            "bucket": "1Y–10Y02",
+            "type": "Liquidity Support",
+            "maxB": 0.75
+          },
+          {
+            "date": "2027-02-09",
+            "bucket": "10Y–20Y02",
+            "type": "Liquidity Support",
+            "maxB": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bls_calendar",
+      "label": "Lịch công bố BLS",
+      "status": "fallback",
+      "source": "BLS lịch công bố tháng 01/2027, kiểm chứng tay 11/12/2026",
+      "source_url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+      "fetched_at": "2026-12-11T05:41:00Z",
+      "note": "Trang lịch BLS chặn tải tự động (2026-12: HTTP Error 403: Forbidden; 2027-01: HTTP Error 403: Forbidden). Giữ lịch đã công bố và kiểm chứng tay; hết lịch này mà máy vẫn bị chặn thì phải cập nhật tay, app không ghi ngày đoán.",
+      "data": {
+        "releases": [
+          {
+            "date": "2027-01-08",
+            "label": "Employment Situation",
+            "timeEt": "08:30"
+          },
+          {
+            "date": "2027-01-13",
+            "label": "Consumer Price Index",
+            "timeEt": "08:30"
+          },
+          {
+            "date": "2027-01-14",
+            "label": "Producer Price Index",
+            "timeEt": "08:30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xccy_proxy",
+      "label": "Cross-currency basis (proxy)",
+      "status": "error",
+      "source": "FRED DTWEXBGS (proxy) — basis trực tiếp là dữ liệu OTC trả phí",
+      "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
+      "fetched_at": "2026-12-11T05:41:41Z",
+      "note": "Lần chạy này lỗi (TimeoutError: The read operation timed out). Giữ dữ liệu lần trước, không bịa số mới.",
+      "data": {
+        "dtwexbgs": null,
+        "dtwexbgsDate": null,
+        "signal": "Proxy định tính: basis EUR/USD 3 tháng widening đầu 12/2026 + rủi ro year-end turn qua mốc 31/12."
+      }
+    }
+  ]
+}
