@@ -1,7 +1,9 @@
 name: Máy tự lấy dữ liệu vĩ mô
 
 # Máy tiền tính snapshot cho APK Dòng Tiền Vĩ Mô:
-# - collect.py lấy 8 mục khó (Musalem/Schmid, CAPE, GDPNow, trần nợ,
+# - collect.py (bản 3.4: dự phòng BIS/H.10/lịch BLS đã kiểm chứng,
+#   log ngắn 8 mục + data_date từng mục, lỗi chỉ khi không còn số dùng
+#   được) lấy 8 mục khó (Musalem/Schmid, CAPE, GDPNow, trần nợ,
 #   đấu giá/buyback, lịch BLS, proxy basis) -> data/collector.json
 # - snapshot.mjs tải 102 chuỗi FRED + 10 mục phụ + văn bản Fed, tính
 #   sẵn dashboard -> data/snapshot.json (1 file duy nhất điện thoại tải)
