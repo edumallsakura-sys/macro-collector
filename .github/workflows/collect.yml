@@ -1,0 +1,195 @@
+name: Máy tự lấy dữ liệu vĩ mô
+
+# Máy tiền tính snapshot cho APK Dòng Tiền Vĩ Mô:
+# - collect.py lấy 8 mục khó (Musalem/Schmid, CAPE, GDPNow, trần nợ,
+#   đấu giá/buyback, lịch BLS, proxy basis) -> data/collector.json
+# - snapshot.mjs tải 102 chuỗi FRED + 10 mục phụ + văn bản Fed, tính
+#   sẵn dashboard -> data/snapshot.json (1 file duy nhất điện thoại tải)
+# Lịch (giờ Việt Nam): 08:35 + 21:35 + 04:35 rạng sáng, thứ Hai–thứ Sáu,
+# thêm 08:35 thứ Bảy để bắt số thứ Sáu của Mỹ. collect.py chỉ chạy lượt
+# sáng 08:35 và khi chạy tay; snapshot chạy mọi lượt.
+on:
+  schedule:
+    - cron: "35 1 * * 1-5"
+    - cron: "35 14 * * 1-5"
+    - cron: "35 21 * * 1-5"
+    - cron: "35 1 * * 6"
+  workflow_dispatch:
+
+# Cần quyền ghi để commit data/collector.json + data/snapshot.json.
+permissions:
+  contents: write
+
+# Không chạy chồng: mọi lần chạy (lịch tự động lẫn chạy tay) xếp hàng
+# trong cùng một nhóm, lần mới chờ lần trước xong mới bắt đầu
+# (cancel-in-progress: false = không hủy lần đang chạy). Nhờ vậy không
+# có hai máy cùng sinh JSON rồi push đè nhau. Nếu vẫn có commit khác
+# (sửa tay, workflow khác) chen vào giữa chừng, bước commit ở cuối tự
+# lấy main mới nhất, đè JSON vừa sinh lên và thử lại tối đa 3 lần —
+# không dùng merge/rebase nên không thể dính xung đột file JSON.
+concurrency:
+  group: macro-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Lấy code của repo
+        uses: actions/checkout@v4
+        with:
+          # Lấy đủ lịch sử (không shallow) để bước commit fetch/reset
+          # lên main mới nhất và push ổn định, kể cả khi repo có commit
+          # mới trong lúc máy đang chạy.
+          fetch-depth: 0
+
+      # Ghi dấu băm 2 file JSON TRƯỚC khi chạy máy. Bước commit chỉ đẩy
+      # file thật sự vừa sinh ở lượt này (băm đổi); file không sinh lại
+      # (collect.py không chạy lượt chiều, hoặc snapshot cố ý không ghi
+      # bản rỗng) thì giữ nguyên bản mới nhất trên repo, không lấy bản
+      # cũ lúc bắt đầu đè ngược lên bản mới hơn.
+      - name: Ghi dấu file JSON trước khi chạy
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/macro-json-before"
+          for f in data/collector.json data/snapshot.json; do
+            if [ -f "$f" ]; then
+              sha256sum "$f" | cut -d' ' -f1 \
+                > "$RUNNER_TEMP/macro-json-before/$(basename "$f").sha"
+            fi
+          done
+          echo "Đã ghi dấu JSON hiện có trên repo."
+
+      - name: Cài Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Thư viện duy nhất ngoài thư viện chuẩn: đọc ie_data.xls của Shiller.
+      # Miễn phí, không cần key.
+      - name: Cài xlrd đọc file Shiller
+        run: pip install "xlrd==2.0.1"
+
+      # 8 mục khó chỉ cần lấy 1 lần/ngày (lượt sáng) + khi chạy tay.
+      # Lượt chiều/rạng sáng dùng lại collector.json của lượt sáng.
+      - name: Chạy máy tự lấy 8 mục khó (collect.py)
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          github.event.schedule == '35 1 * * 1-5' ||
+          github.event.schedule == '35 1 * * 6'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python collect.py
+
+      - name: Cài Node 20 cho máy tiền tính snapshot
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # FRED_API_KEY là tùy chọn: chỉ dùng làm dự phòng khi CSV công khai
+      # của FRED lỗi. Không có secret này máy vẫn chạy đầy đủ.
+      # snapshot.mjs là file đóng gói sẵn (engine của app), không cài
+      # thư viện, không chứa key.
+      - name: Tiền tính snapshot 1 file (snapshot.mjs)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: node snapshot.mjs
+
+      # Kiểm chứng rõ ràng: snapshot phải nằm đúng data/snapshot.json
+      # (đường dẫn tuyệt đối trên runner có dạng .../macro-collector/
+      # macro-collector/data/... là bình thường: thư mục làm việc của
+      # GitHub Actions là /home/runner/work/<repo>/<repo>).
+      - name: Kiểm tra data/snapshot.json đã sinh đúng chỗ
+        run: |
+          set -euo pipefail
+          ls -lh data/
+          if [ ! -s data/snapshot.json ]; then
+            # Máy tiền tính cố ý không ghi snapshot rỗng khi gần như
+            # toàn bộ FRED lỗi: app tự dự phòng collector.json + 12
+            # chuỗi FRED + seed. Vẫn commit collector.json lượt này.
+            echo "::warning::Chưa có data/snapshot.json (máy tiền tính không ghi bản rỗng khi FRED lỗi gần hết, hoặc snapshot.mjs chưa phải bản mới nhất ở tab Cài đặt). App vẫn dự phòng collector.json/FRED/seed kèm ngày."
+            echo "Chưa sinh snapshot lượt này — app dự phòng collector.json/FRED/seed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json, os
+          snap = json.load(open("data/snapshot.json", encoding="utf-8"))
+          items = snap.get("items", [])
+          ok = sum(1 for i in items if i.get("status") == "ok")
+          err = sum(1 for i in items if i.get("status") == "error")
+          print(f"snapshot.json: generated_at={snap.get('generated_at')} "
+                f"items={len(items)} ok={ok} error={err} "
+                f"size={os.path.getsize('data/snapshot.json')//1024} KB")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(f"## Snapshot đã sinh\n\n- `data/snapshot.json` · "
+                      f"{snap.get('generated_at')} · {ok}/{len(items)} mục ok"
+                      f" · {err} lỗi giữ số cũ\n")
+          PY
+
+      # Đẩy JSON chống xung đột tận gốc — KHÔNG merge, KHÔNG rebase:
+      # 1) Cất riêng file JSON vừa sinh ở lượt này ra ngoài repo.
+      # 2) Fetch origin/main, đứng thẳng trên bản mới nhất
+      #    (reset --hard), đè JSON vừa sinh lên bản đó, commit, push.
+      # 3) Push bị từ chối vì main vừa đổi trong lúc chạy thì lặp lại
+      #    từ bước 2, tối đa 3 lần. Không có merge nên không thể có
+      #    "CONFLICT (content)" làm đỏ job như cách pull --rebase cũ.
+      - name: Commit file JSON nếu có thay đổi
+        run: |
+          set -uo pipefail
+          git config user.name "macro-collector[bot]"
+          git config user.email "macro-collector@users.noreply.github.com"
+          gen_dir="$RUNNER_TEMP/macro-json-generated"
+          mkdir -p "$gen_dir"
+          generated=()
+          for f in data/collector.json data/snapshot.json; do
+            [ -f "$f" ] || continue
+            now="$(sha256sum "$f" | cut -d' ' -f1)"
+            before="$(cat "$RUNNER_TEMP/macro-json-before/$(basename "$f").sha" 2>/dev/null || true)"
+            if [ "$now" != "$before" ]; then
+              cp "$f" "$gen_dir/$(basename "$f")"
+              generated+=("$f")
+              echo "JSON vừa sinh lượt này: $f"
+            else
+              echo "JSON không sinh lại lượt này, giữ bản trên repo: $f"
+            fi
+          done
+          if [ "${#generated[@]}" -eq 0 ]; then
+            echo "Không có JSON mới, không commit."
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            echo "Đẩy JSON lên main: lần $attempt/3"
+            if ! git fetch -q origin main; then
+              echo "Lần $attempt/3: chưa fetch được origin/main, thử lại..."
+              sleep 5
+              continue
+            fi
+            if ! git reset -q --hard origin/main; then
+              echo "Lần $attempt/3: chưa đứng được trên main mới nhất, thử lại..."
+              sleep 5
+              continue
+            fi
+            for f in "${generated[@]}"; do
+              mkdir -p "$(dirname "$f")"
+              cp "$gen_dir/$(basename "$f")" "$f"
+            done
+            git add -- "${generated[@]}"
+            if git diff --cached --quiet; then
+              echo "JSON vừa sinh trùng bản mới nhất trên repo, không cần commit."
+              exit 0
+            fi
+            if ! git commit -q -m "Cập nhật snapshot dữ liệu vĩ mô $(date -u +%Y-%m-%dT%H:%MZ)"; then
+              echo "Lần $attempt/3: commit chưa xong, thử lại..."
+              sleep 5
+              continue
+            fi
+            if git push -q origin HEAD:main; then
+              echo "Đã push JSON lên main (lần $attempt/3): ${generated[*]}"
+              exit 0
+            fi
+            echo "Lần $attempt/3: push bị từ chối (main vừa đổi), lấy bản mới nhất rồi thử lại..."
+            sleep 5
+          done
+          echo "::error::Push JSON thất bại sau 3 lần thử (mạng hoặc quyền ghi). JSON cũ trên repo và dữ liệu dự phòng trong app vẫn nguyên; vào Actions bấm Run workflow lần mới."
+          exit 1
