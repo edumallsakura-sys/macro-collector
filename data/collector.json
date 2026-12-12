@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T12:31:02Z",
-  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/48782840698",
+  "generated_at": "2026-12-12T04:25:04Z",
+  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/48930373412",
   "consecutive_failures": 0,
   "items": [
     {
@@ -10,7 +10,7 @@
       "status": "error",
       "source": "Chưa lấy được",
       "source_url": "",
-      "fetched_at": "2026-12-11T12:29:56Z",
+      "fetched_at": "2026-12-12T04:24:00Z",
       "note": "Lần chạy này lỗi (RuntimeError: Trang gốc lỗi (TimeoutError: The read operation timed out), BIS lỗi (BIS RSS hiện không có bài của Musalem), chưa có dữ liệu cũ). Giữ dữ liệu lần trước, không bịa số mới.",
       "data": {}
     },
@@ -20,7 +20,7 @@
       "status": "error",
       "source": "Chưa lấy được",
       "source_url": "",
-      "fetched_at": "2026-12-11T12:30:19Z",
+      "fetched_at": "2026-12-12T04:24:21Z",
       "note": "Lần chạy này lỗi (RuntimeError: Trang gốc lỗi (TimeoutError: The read operation timed out), BIS lỗi (BIS RSS hiện không có bài của Schmid), chưa có dữ liệu cũ). Giữ dữ liệu lần trước, không bịa số mới.",
       "data": {}
     },
@@ -30,7 +30,7 @@
       "status": "ok",
       "source": "Robert J. Shiller, ie_data.xls qua shillerdata.com",
       "source_url": "https://shillerdata.com/",
-      "fetched_at": "2026-12-11T12:30:20Z",
+      "fetched_at": "2026-12-12T04:24:22Z",
       "note": "Tháng hiện tại là provisional (tháng chưa kết thúc, giá/CPI ước tính).",
       "data": {
         "value": 38.33,
@@ -49,7 +49,7 @@
       "status": "ok",
       "source": "Atlanta Fed GDPNow, RealGDPTrackingSlides.pdf",
       "source_url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/RealGDPTrackingSlides.pdf",
-      "fetched_at": "2026-12-11T12:30:20Z",
+      "fetched_at": "2026-12-12T04:24:22Z",
       "note": "Model nowcast (ước tính cơ học từ dữ liệu đã công bố), không phải forecast chính thức của Atlanta Fed hay FOMC.",
       "data": {
         "value": 1.5,
@@ -89,14 +89,14 @@
       "status": "ok",
       "source": "Daily Treasury Statement Table III-C qua FiscalData API",
       "source_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit",
-      "fetched_at": "2026-12-11T12:30:21Z",
+      "fetched_at": "2026-12-12T04:24:23Z",
       "note": "Khoảng trống = trần luật định − nợ tính vào trần. Ngày chạm trần phụ thuộc tốc độ vay, không phải X-date chính thức.",
       "data": {
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "limitT": 41.104,
-        "subjectT": 40.587,
-        "roomB": 516.6,
-        "usedPct": 98.7
+        "subjectT": 40.602,
+        "roomB": 501.6,
+        "usedPct": 98.8
       }
     },
     {
@@ -105,7 +105,7 @@
       "status": "ok",
       "source": "TreasuryDirect auction results + Treasury tentative buyback schedule",
       "source_url": "https://www.treasurydirect.gov/auctions/auction-query/",
-      "fetched_at": "2026-12-11T12:30:21Z",
+      "fetched_at": "2026-12-12T04:24:24Z",
       "note": "Bid-to-cover/indirects/directs/dealer lấy trực tiếp TreasuryDirect. Auction tail cần lợi suất when-issued lúc đóng thầu — TreasuryDirect không công bố nên máy ghi tail trống, không bịa; tail vẫn cần nguồn thị trường kiểm chứng tay. Buyback là lịch tentative, Kho bạc xác nhận từng phiên trước 1 ngày làm việc.",
       "data": {
         "auctions": [
@@ -264,7 +264,7 @@
       "status": "error",
       "source": "Chưa lấy được",
       "source_url": "",
-      "fetched_at": "2026-12-11T12:30:22Z",
+      "fetched_at": "2026-12-12T04:24:24Z",
       "note": "Lần chạy này lỗi (RuntimeError: BLS chặn tải và chưa có lịch cũ: 2026-12: HTTP Error 403: Forbidden; 2027-01: HTTP Error 403: Forbidden). Giữ dữ liệu lần trước, không bịa số mới.",
       "data": {}
     },
@@ -274,7 +274,7 @@
       "status": "error",
       "source": "Chưa lấy được",
       "source_url": "",
-      "fetched_at": "2026-12-11T12:31:02Z",
+      "fetched_at": "2026-12-12T04:25:04Z",
       "note": "Lần chạy này lỗi (TimeoutError: The read operation timed out). Giữ dữ liệu lần trước, không bịa số mới.",
       "data": {}
     }
