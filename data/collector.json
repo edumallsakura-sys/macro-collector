@@ -1,60 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T11:08:37Z",
-  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/49272104687",
+  "generated_at": "2026-12-14T12:14:47Z",
+  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/49283690168",
   "consecutive_failures": 0,
   "log": [
-    "musalem: dự phòng, giữ số ngày 2026-11-17",
-    "schmid: dự phòng, giữ số ngày 2026-11-16",
     "cape: ok (số ngày 2026-12-01)",
-    "gdpnow: ok (số ngày 2026-12-09)",
-    "debt_limit: ok (số ngày 2026-12-10)",
-    "auction_buyback: ok (số ngày 2026-12-10)",
-    "bls_calendar: dự phòng, giữ số ngày 2026-12-15",
-    "xccy_proxy: dự phòng, giữ số ngày 2026-12-04"
+    "gdpnow: ok (số ngày —)",
+    "debt_limit: ok (số ngày —)",
+    "auction_buyback: dự phòng, giữ số ngày 2026-12-10"
   ],
   "items": [
-    {
-      "id": "musalem",
-      "label": "Bài phát biểu Musalem",
-      "status": "fallback",
-      "source": "Nguồn thứ cấp đã kiểm chứng tay (seed trong máy tự lấy)",
-      "source_url": "https://www.reuters.com/business/feds-musalem-us-likely-needs-several-rate-hikes-by-spring-control-inflation-2026-11-17/",
-      "fetched_at": "2026-12-14T11:07:48Z",
-      "note": "Trang gốc www.stlouisfed.org vẫn không tải được (TimeoutError: The read operation timed out); BIS chưa có bài mới (BIS RSS hiện không có bài của Musalem). Giữ bài thứ cấp đã kiểm chứng tay, chưa kiểm chứng lại bài mới. Không chấm điểm từ điển.",
-      "data": {
-        "date": "2026-11-17",
-        "direct": false,
-        "surname": "Musalem",
-        "title": "Remarks on the U.S. Economy and Monetary Policy — Money and Banking Conference, Buenos Aires",
-        "url": "https://www.reuters.com/business/feds-musalem-us-likely-needs-several-rate-hikes-by-spring-control-inflation-2026-11-17/"
-      },
-      "data_date": "2026-11-17"
-    },
-    {
-      "id": "schmid",
-      "label": "Bài phát biểu Schmid",
-      "status": "fallback",
-      "source": "Nguồn thứ cấp đã kiểm chứng tay (seed trong máy tự lấy)",
-      "source_url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/federal-reserve-has-some-work-do-inflation-kansas-city-fed-chief-says",
-      "fetched_at": "2026-12-14T11:08:02Z",
-      "note": "Trang gốc www.kansascityfed.org vẫn không tải được (TimeoutError: The read operation timed out); BIS chưa có bài mới (BIS RSS hiện không có bài của Schmid). Giữ bài thứ cấp đã kiểm chứng tay, chưa kiểm chứng lại bài mới. Không chấm điểm từ điển.",
-      "data": {
-        "date": "2026-11-16",
-        "direct": false,
-        "surname": "Schmid",
-        "title": "The Economic Outlook, Monetary Policy and Payments — Hawaii",
-        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/federal-reserve-has-some-work-do-inflation-kansas-city-fed-chief-says"
-      },
-      "data_date": "2026-11-16"
-    },
     {
       "id": "cape",
       "label": "Shiller CAPE",
       "status": "ok",
       "source": "Robert J. Shiller, ie_data.xls qua shillerdata.com",
       "source_url": "https://shillerdata.com/",
-      "fetched_at": "2026-12-14T11:08:03Z",
+      "fetched_at": "2026-12-14T12:14:16Z",
       "note": "Tháng hiện tại là provisional (tháng chưa kết thúc, giá/CPI ước tính; tín hiệu định giá dùng CAPE trễ 2 tháng nên không dùng số provisional này). Kiểm tra chéo tính lại từ Real Price / trung bình Real Earnings 117 tháng: 38.23×, chênh -0.26% so với cột CAPE.",
       "data": {
         "value": 38.33,
@@ -7087,7 +7049,7 @@
       "status": "ok",
       "source": "Atlanta Fed GDPNow, RealGDPTrackingSlides.pdf",
       "source_url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/RealGDPTrackingSlides.pdf",
-      "fetched_at": "2026-12-14T11:08:05Z",
+      "fetched_at": "2026-12-14T12:14:17Z",
       "note": "Model nowcast (ước tính cơ học từ dữ liệu đã công bố), không phải forecast chính thức của Atlanta Fed hay FOMC.",
       "data": {
         "value": 1.5,
@@ -7120,7 +7082,7 @@
           }
         ]
       },
-      "data_date": "2026-12-09"
+      "data_date": null
     },
     {
       "id": "debt_limit",
@@ -7128,7 +7090,7 @@
       "status": "ok",
       "source": "Daily Treasury Statement Table III-C qua FiscalData API",
       "source_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit",
-      "fetched_at": "2026-12-14T11:08:05Z",
+      "fetched_at": "2026-12-14T12:14:17Z",
       "note": "Khoảng trống = trần luật định − nợ tính vào trần. Ngày chạm trần phụ thuộc tốc độ vay, không phải X-date chính thức.",
       "data": {
         "date": "2026-12-10",
@@ -7137,16 +7099,16 @@
         "roomB": 501.6,
         "usedPct": 98.8
       },
-      "data_date": "2026-12-10"
+      "data_date": null
     },
     {
       "id": "auction_buyback",
       "label": "Đấu giá Kho bạc + buyback",
-      "status": "ok",
+      "status": "fallback",
       "source": "TreasuryDirect auction results + Treasury tentative buyback schedule",
       "source_url": "https://www.treasurydirect.gov/auctions/auction-query/",
-      "fetched_at": "2026-12-14T11:08:06Z",
-      "note": "Bid-to-cover/indirects/directs/dealer lấy trực tiếp TreasuryDirect. Auction tail cần lợi suất when-issued lúc đóng thầu — TreasuryDirect không công bố nên máy ghi tail trống, không bịa; thay vào đó máy ghi phân tán high−median yield (điểm cơ bản) làm proxy độ yếu phiên, ghi rõ không phải tail. Buyback là lịch tentative, Kho bạc xác nhận từng phiên trước 1 ngày làm việc.",
+      "fetched_at": "2026-12-14T12:14:47Z",
+      "note": "Lần chạy này không tải được số mới (URLError: <urlopen error [Errno 101] Network is unreachable>). Giữ số cũ ngày 2026-12-10, không bịa số mới; độ tin cậy bị hạ theo tuổi số.",
       "data": {
         "auctions": [
           {
@@ -7310,95 +7272,6 @@
         ]
       },
       "data_date": "2026-12-10"
-    },
-    {
-      "id": "bls_calendar",
-      "label": "Lịch công bố BLS",
-      "status": "fallback",
-      "source": "BLS lịch đã công bố (kiểm chứng tay 12/12/2026, đối chiếu lịch OMB Principal Federal Economic Indicators 2027)",
-      "source_url": "https://www.bls.gov/schedule/",
-      "fetched_at": "2026-12-14T11:08:06Z",
-      "note": "Trang lịch BLS chặn tải tự động (2026-12: HTTP Error 403: Forbidden; 2027-01: HTTP Error 403: Forbidden). Dùng lịch đã công bố kiểm chứng tay tới 2027-12-15; BLS có thể đổi lịch, máy vẫn thử tải lại mỗi lần chạy và app không ghi ngày đoán ngoài lịch này.",
-      "data": {
-        "releases": [
-          {
-            "date": "2026-12-15",
-            "label": "Producer Price Index",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-01-08",
-            "label": "Employment Situation",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-01-13",
-            "label": "Consumer Price Index",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-01-14",
-            "label": "Producer Price Index",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-02-05",
-            "label": "Employment Situation",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-02-11",
-            "label": "Consumer Price Index",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-02-12",
-            "label": "Producer Price Index",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-03-05",
-            "label": "Employment Situation",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-03-10",
-            "label": "Consumer Price Index",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-03-12",
-            "label": "Producer Price Index",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-04-02",
-            "label": "Employment Situation",
-            "timeEt": "08:30"
-          },
-          {
-            "date": "2027-04-13",
-            "label": "Consumer Price Index",
-            "timeEt": "08:30"
-          }
-        ]
-      },
-      "data_date": "2026-12-15"
-    },
-    {
-      "id": "xccy_proxy",
-      "label": "Cross-currency basis (proxy)",
-      "status": "fallback",
-      "source": "Fed Board H.10 Broad Dollar Index (nguồn gốc DTWEXBGS, proxy) — basis trực tiếp là dữ liệu OTC trả phí",
-      "source_url": "https://www.federalreserve.gov/releases/h10/summary/jrxwtfb_nb.htm",
-      "fetched_at": "2026-12-14T11:08:37Z",
-      "note": "Không có series basis miễn phí trực tiếp đáng tin cậy nên máy chỉ lấy proxy Broad Dollar Index + tín hiệu widening, không bịa số tuyệt đối. Số proxy ngày 2026-12-04 từ Fed Board H.10 Broad Dollar Index (nguồn gốc DTWEXBGS, proxy). Đường chính lỗi nên dùng dự phòng: FRED CSV lỗi (TimeoutError: The read operation timed out).",
-      "data": {
-        "dtwexbgs": 124.59,
-        "dtwexbgsDate": "2026-12-04",
-        "signal": "Proxy định tính: basis EUR/USD 3 tháng từng widening đầu 12/2026 (đô la offshore đắt lên) + rủi ro year-end turn qua mốc 31/12. Không phải số basis chính xác."
-      },
-      "data_date": "2026-12-04"
     }
   ]
 }
