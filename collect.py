@@ -26,6 +26,13 @@ Nguyên tắc:
 - Auction tail cần giá when-issued (TreasuryDirect không công bố): máy ghi
   tail = null kèm lý do, còn bid-to-cover / indirects / directs / dealer
   lấy trực tiếp từ TreasuryDirect.
+- TreasuryDirect chập mạng (ảnh máy thật 19:19 14/12/2026: một nguồn
+  hỏng bị đếm 2 lỗi + 1 dự phòng): tải đấu giá thử lại 3 lần giãn nhịp
+  2s/5s, timeout 20 giây/lần; vẫn lỗi thì giữ số cũ kèm ngày (fallback).
+  Hệ đếm app gộp 3 phần cùng nguồn TreasuryDirect thành 1 mục (115 mục
+  từ bản 4.3.0). Endpoint dự phòng FiscalData auctions_query đã kiểm
+  chứng 14/12/2026: trễ tới 30/10/2026, trường kết quả trống — không
+  dùng, tránh số cũ giả danh số mới.
 
 Kết quả ghi vào data/collector.json. App chỉ đọc file JSON này.
 Đổi nguồn khi link gốc thay đổi: sửa các hằng số URL ở đầu file này.
@@ -35,6 +42,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 import urllib.error
 import zlib
@@ -75,14 +83,18 @@ def now_iso():
 
 
 def fetch(url, timeout=20, accept="*/*", retries=1):
+    """Tải có thử lại giãn nhịp (2s, 5s, 10s): nguồn chập một lần không
+    làm hỏng cả mục; timeout rõ theo từng lần thử."""
     last_err = None
-    for _ in range(retries):
+    for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
             with urllib.request.urlopen(req, timeout=timeout) as res:
                 return res.read()
         except Exception as e:
             last_err = e
+            if attempt + 1 < retries:
+                time.sleep((2, 5, 10)[min(attempt, 2)])
     raise last_err
 
 
@@ -369,7 +381,9 @@ def _num(v):
 
 
 def collect_auctions(prev):
-    payload = json.loads(fetch_text(URLS["treasury_auctioned"], timeout=30))
+    # Cùng endpoint auctioned với engine app: thử lại giãn nhịp để một
+    # lần TreasuryDirect chập không đẩy mục xuống dự phòng oan.
+    payload = json.loads(fetch_text(URLS["treasury_auctioned"], timeout=20, retries=3))
     notes = [a for a in payload if a.get("type") in ("Note", "Bond")]
     notes.sort(key=lambda a: a.get("competitiveAuctionCloseDate") or "", reverse=True)
     auctions = []
@@ -402,7 +416,7 @@ def collect_auctions(prev):
 
     buyback_next, buyback_note = [], ""
     try:
-        text = pdf_text(fetch(URLS["buyback_pdf"], timeout=40))
+        text = pdf_text(fetch(URLS["buyback_pdf"], timeout=30, retries=2))
         flat = re.sub(r"\s+", "", text).replace("en-US", "")
         today = date.today()
         row_re = re.compile(
@@ -516,13 +530,14 @@ def main():
     # Log ngắn 1 dòng/mục: rõ tên mục lỗi/dự phòng + ngày số đang giữ.
     log = []
     for i in items:
+        name = i.get("label") or i["id"]
         if i["status"] == "ok":
-            log.append("%s: ok (số ngày %s)" % (i["id"], i.get("data_date") or "—"))
+            log.append("%s: ok (số ngày %s)" % (name, i.get("data_date") or "—"))
         elif i["status"] == "fallback":
             log.append("%s: dự phòng, giữ số ngày %s"
-                       % (i["id"], i.get("data_date") or "—"))
+                       % (name, i.get("data_date") or "—"))
         else:
-            log.append("%s: LỖI, không có số dùng được" % i["id"])
+            log.append("%s: LỖI, không có số dùng được" % name)
 
     ok_count = sum(1 for i in items if i["status"] == "ok")
     prev_failures = int(prev_payload.get("consecutive_failures") or 0)
