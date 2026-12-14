@@ -58,7 +58,7 @@ jobs:
           for f in data/collector.json data/snapshot.json; do
             if [ -f "$f" ]; then
               sha256sum "$f" | cut -d' ' -f1 \
-                > "$RUNNER_TEMP/macro-json-before/$(basename "$f").sha"
+                > "$RUNNER_TEMP/macro-json-before/$(echo "$f" | tr '/' '_').sha"
             fi
           done
           echo "Đã ghi dấu JSON hiện có trên repo."
@@ -119,13 +119,14 @@ jobs:
           snap = json.load(open("data/snapshot.json", encoding="utf-8"))
           items = snap.get("items", [])
           ok = sum(1 for i in items if i.get("status") == "ok")
+          fallback = sum(1 for i in items if i.get("status") == "fallback")
           err = sum(1 for i in items if i.get("status") == "error")
           print(f"snapshot.json: generated_at={snap.get('generated_at')} "
-                f"items={len(items)} ok={ok} error={err} "
+                f"items={len(items)} ok={ok} fallback={fallback} error={err} "
                 f"size={os.path.getsize('data/snapshot.json')//1024} KB")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write(f"## Snapshot đã sinh\n\n- `data/snapshot.json` · "
-                      f"{snap.get('generated_at')} · {ok}/{len(items)} mục ok"
+                      f"{snap.get('generated_at')} · {ok} ok + {fallback} dự phòng + {err} lỗi = {len(items)} mục"
                       f" · {err} lỗi giữ số cũ\n")
           PY
 
@@ -147,9 +148,9 @@ jobs:
           for f in data/collector.json data/snapshot.json; do
             [ -f "$f" ] || continue
             now="$(sha256sum "$f" | cut -d' ' -f1)"
-            before="$(cat "$RUNNER_TEMP/macro-json-before/$(basename "$f").sha" 2>/dev/null || true)"
+            before="$(cat "$RUNNER_TEMP/macro-json-before/$(echo "$f" | tr '/' '_').sha" 2>/dev/null || true)"
             if [ "$now" != "$before" ]; then
-              cp "$f" "$gen_dir/$(basename "$f")"
+              mkdir -p "$gen_dir/$(dirname "$f")" && cp "$f" "$gen_dir/$f"
               generated+=("$f")
               echo "JSON vừa sinh lượt này: $f"
             else
@@ -174,7 +175,7 @@ jobs:
             fi
             for f in "${generated[@]}"; do
               mkdir -p "$(dirname "$f")"
-              cp "$gen_dir/$(basename "$f")" "$f"
+              cp "$gen_dir/$f" "$f"
             done
             git add -- "${generated[@]}"
             if git diff --cached --quiet; then
