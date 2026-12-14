@@ -6,20 +6,19 @@ Máy tự lấy dữ liệu vĩ mô — chạy trên GitHub Actions, $0/tháng.
 Nguyên tắc:
 - Chỉ dùng thư viện chuẩn của Python, trừ xlrd (đọc file ie_data.xls của
   Shiller — định dạng Excel cũ). Không cần key trả phí nào.
+- Chỉ thu 4 mục tải trực tiếp được từ nguồn gốc: CAPE, GDPNow, trần nợ,
+  đấu giá + buyback. Bốn mục không tải trực tiếp được (bài Musalem,
+  bài Schmid, lịch BLS, cross-currency basis proxy) đã cắt khỏi hệ đếm
+  từ bản 4.2.0 — không còn mục dự phòng giả danh dữ liệu sống. Lịch BLS
+  giữ nội bộ trong app để biết ngày công bố; basis ghi rõ chưa có dữ
+  liệu trực tiếp miễn phí thay vì proxy; Musalem/Schmid chỉ còn ghi chú
+  lịch sử kiểm chứng tay trong tab Hàm ý Fed.
 - Mỗi mục ghi rõ: trạng thái ok / fallback / error, nguồn, link gốc,
-  thời điểm lấy. Nguồn thứ cấp ghi rõ là thứ cấp, không giả là tải trực tiếp.
-- Mục nào lỗi thì giữ nguyên dữ liệu lần trước và ghi lỗi, không bịa số mới.
-- Bài phát biểu lấy qua đường dự phòng (BIS/thứ cấp) ghi "chưa kiểm chứng
-  tay" và KHÔNG chấm điểm hawkish/dovish tự động.
-- Cross-currency basis không có series miễn phí trực tiếp: chỉ ghi proxy
-  DTWEXBGS + tín hiệu định tính, không bịa số basis tuyệt đối. FRED CSV
-  timeout thì lấy cùng chỉ số Broad Dollar Index từ H.10 của Fed Board
-  (nguồn gốc của DTWEXBGS, công bố tuần nên ngày số cũ hơn, ghi rõ ngày).
-- Mục nào tải mới lỗi nhưng còn số cũ dùng được thì trạng thái là
-  fallback (giữ số cũ kèm ngày số), chỉ error khi không còn số nào.
-  Seed kiểm chứng tay nhúng trong file (bài Musalem/Schmid, lịch BLS tới
-  hết 2027, CAPE, DTWEXBGS) để repo trống/thiếu file cũ cũng không trắng
-  mục; seed luôn ghi rõ ngày và là dự phòng, không giả là số tươi.
+  thời điểm lấy. Mục nào tải mới lỗi nhưng còn số cũ dùng được thì
+  trạng thái là fallback (giữ số cũ kèm ngày số), chỉ error khi không
+  còn số nào. Không bịa số mới.
+- Seed CAPE kiểm chứng tay nhúng trong file để repo trống/thiếu file cũ
+  cũng không trắng mục; seed luôn ghi rõ ngày và là dự phòng.
 - CAPE có kiểm tra chéo: tính lại từ Real Price / trung bình Real
   Earnings 120 tháng trong cùng ie_data.xls, ghi chênh lệch %.
 - Log ngắn 1 dòng/mục trong trường "log" của collector.json, rõ tên mục
@@ -39,71 +38,29 @@ import sys
 import urllib.request
 import urllib.error
 import zlib
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 
 # --------------------------------------------------------------------------
 # Nguồn gốc — sửa tại đây nếu cơ quan gốc đổi link
 # --------------------------------------------------------------------------
 URLS = {
-    "musalem_listing": "https://www.stlouisfed.org/from-the-president/remarks",
-    "schmid_listing": "https://www.kansascityfed.org/speeches/",
-    "bis_rss": "https://www.bis.org/doclist/cbspeeches.rss",
     "shiller_home": "https://shillerdata.com/",
     "gdpnow_pdf": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/RealGDPTrackingSlides.pdf",
     "fiscal_debt": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/debt_subject_to_limit?sort=-record_date&page%5Bsize%5D=60",
     "treasury_auctioned": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&pagesize=60",
     "buyback_pdf": "https://home.treasury.gov/system/files/221/Tentative-Buyback-Schedule.pdf",
-    "bls_schedule": "https://www.bls.gov/schedule/{year}/{month:02d}_sched_list.htm",
-    "fred_csv": "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}",
-    # Broad Dollar Index ngày của Fed Board H.10 — nguồn gốc của
-    # DTWEXBGS trên FRED; trang công bố tuần, số ngày ghi rõ trong bảng.
-    "h10_broad": "https://www.federalreserve.gov/releases/h10/summary/jrxwtfb_nb.htm",
 }
 
 # --------------------------------------------------------------------------
-# Seed kiểm chứng tay — chỉ dùng khi nguồn gốc + dự phòng đều lỗi VÀ
-# không còn dữ liệu lần trước (repo mới/trống). Luôn kèm ngày số; app hạ
-# độ tin cậy theo tuổi số. Cập nhật khi có bài/lịch mới kiểm chứng tay.
+# Seed CAPE kiểm chứng tay — chỉ dùng khi nguồn gốc lỗi VÀ không còn dữ
+# liệu lần trước (repo mới/trống). Luôn kèm ngày số; app hạ độ tin cậy
+# theo tuổi số.
 # --------------------------------------------------------------------------
-SPEAKER_SEED = {
-    "Musalem": {
-        "date": "2026-11-17", "direct": False, "surname": "Musalem",
-        "title": "Remarks on the U.S. Economy and Monetary Policy — "
-                 "Money and Banking Conference, Buenos Aires",
-        "url": "https://www.reuters.com/business/feds-musalem-us-likely-needs-several-rate-hikes-by-spring-control-inflation-2026-11-17/",
-    },
-    "Schmid": {
-        "date": "2026-11-16", "direct": False, "surname": "Schmid",
-        "title": "The Economic Outlook, Monetary Policy and Payments — Hawaii",
-        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/federal-reserve-has-some-work-do-inflation-kansas-city-fed-chief-says",
-    },
-}
-# Lịch BLS đã công bố: tháng 12/2026 còn PPI 15/12; năm 2027 theo lịch
-# BLS (cập nhật 09/11/2026) đối chiếu lịch Principal Federal Economic
-# Indicators 2027 của OMB, kiểm chứng 12/12/2026. Giờ 08:30 ET.
-_BLS_2027 = {
-    "Employment Situation": [8, 5, 5, 2, 7, 4, 2, 6, 3, 8, 5, 3],
-    "Consumer Price Index": [13, 11, 10, 13, 12, 10, 14, 11, 14, 14, 10, 10],
-    "Producer Price Index": [14, 12, 12, 14, 13, 11, 15, 10, 10, 15, 12, 15],
-}
-BLS_SEED_RELEASES = (
-    [{"date": "2026-12-15", "label": "Producer Price Index", "timeEt": "08:30"}]
-    + [{"date": "2027-%02d-%02d" % (mo + 1, day), "label": label,
-        "timeEt": "08:30"}
-       for label, days in _BLS_2027.items() for mo, day in enumerate(days)]
-)
 CAPE_SEED = {
     "value": 38.33, "month": "2026-12", "percentile": 97.8,
     "median": 16.6, "record": 44.2, "recordMonth": "1999-12",
     "provisional": True, "monthsCount": 1752,
 }
-XCCY_SEED = {
-    "dtwexbgs": 124.59, "dtwexbgsDate": "2026-12-04",
-    "signal": "Proxy định tính: basis EUR/USD 3 tháng từng widening đầu "
-              "12/2026 (đô la offshore đắt lên) + rủi ro year-end turn qua "
-              "mốc 31/12. Không phải số basis chính xác.",
-}
-
 OUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "collector.json")
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36 macro-collector/1.0")
@@ -138,14 +95,8 @@ def data_date_of(data):
     """Ngày của số đang giữ (không phải ngày tải) để app tính tuổi số."""
     if not isinstance(data, dict):
         return None
-    for key in ("date", "dtwexbgsDate"):
-        if data.get(key):
-            return str(data[key])[:10]
     if data.get("month"):
         return str(data["month"])[:7] + "-01"
-    releases = data.get("releases") or []
-    if releases and releases[0].get("date"):
-        return str(releases[0]["date"])[:10]
     auctions = data.get("auctions") or []
     if auctions and auctions[0].get("date"):
         return str(auctions[0]["date"])[:10]
@@ -175,126 +126,8 @@ def pdf_text(raw):
     return "".join(chunks)
 
 
-def strip_tags(html):
-    html = re.sub(r"(?is)<(script|style).*?</\1>", " ", html)
-    text = re.sub(r"(?s)<[^>]+>", " ", html)
-    return re.sub(r"\s+", " ", text).strip()
-
-
 # --------------------------------------------------------------------------
-# 1) Musalem / Schmid — thử trang gốc trước, dự phòng BIS, cuối cùng giữ
-#    dữ liệu thứ cấp đã kiểm chứng tay. Không chấm điểm bài dự phòng.
-# --------------------------------------------------------------------------
-def speaker_direct(listing_url, host):
-    html = fetch_text(listing_url, timeout=12)
-    best = None
-    for m in re.finditer(r'href="([^"]+)"[^>]*>(.*?)</a>', html, re.S | re.I):
-        href, title = m.group(1), strip_tags(m.group(2))
-        if len(title) < 18:
-            continue
-        if not re.search(r"/(remarks|speeches|speech)/", href):
-            continue
-        if href.startswith("/"):
-            href = "https://" + host + href
-        window = strip_tags(html[max(0, m.start() - 400):m.end() + 400])
-        dm = re.search(r"(January|February|March|April|May|June|July|August|"
-                       r"September|October|November|December)\s+(\d{1,2}),?\s+(\d{4})", window)
-        if not dm:
-            dm2 = re.search(r"(20\d{2})-(\d{2})-(\d{2})", window)
-            if not dm2:
-                continue
-            d = "%s-%s-%s" % dm2.groups()
-        else:
-            d = "%04d-%02d-%02d" % (int(dm.group(3)), MONTHS[dm.group(1)], int(dm.group(2)))
-        if best is None or d > best[0]:
-            best = (d, title, href)
-    if not best:
-        raise ValueError("Trang gốc tải được nhưng không tìm thấy bài phát biểu có ngày")
-    return {"date": best[0], "title": best[1], "url": best[2], "direct": True}
-
-
-def speaker_bis(surname):
-    xml = fetch_text(URLS["bis_rss"], timeout=25)
-    best = None
-    # BIS RSS là RDF: thẻ mở là <item rdf:about="...">, không phải
-    # <item> trơn — regex cũ khớp 0 bài nên dự phòng BIS không bao giờ
-    # chạy được. Họ người nói nằm ở <cb:surname>.
-    for block in re.findall(r"<item[^>]*>(.*?)</item>", xml, re.S):
-        sm = re.search(r"<cb:surname>(.*?)</cb:surname>", block, re.S)
-        if sm:
-            if strip_tags(sm.group(1)).lower() != surname.lower():
-                continue
-        elif surname.lower() not in block.lower():
-            continue
-        title = re.search(r"<title>(.*?)</title>", block, re.S)
-        link = re.search(r"<link>(.*?)</link>", block, re.S)
-        dcm = re.search(r"<dc:date>(.*?)</dc:date>", block, re.S) or \
-            re.search(r"<pubDate>(.*?)</pubDate>", block, re.S)
-        if not (title and link):
-            continue
-        d = None
-        if dcm:
-            dm = re.search(r"(20\d{2})-(\d{2})-(\d{2})", dcm.group(1))
-            if dm:
-                d = "-".join(dm.groups())
-        if d and (best is None or d > best["date"]):
-            best = {"date": d, "title": strip_tags(title.group(1)),
-                    "url": link.group(1).strip(), "direct": False}
-    if not best:
-        raise ValueError("BIS RSS hiện không có bài của " + surname)
-    return best
-
-
-def collect_speaker(surname, listing_url, host, prev):
-    label = "Bài phát biểu " + surname
-    direct_err = None
-    try:
-        data = speaker_direct(listing_url, host)
-        data["surname"] = surname
-        return item(surname.lower(), label, "ok",
-                    "Trang gốc " + host + " (tải trực tiếp)", data["url"],
-                    "Tải trực tiếp từ trang gốc. Máy không chấm điểm hawkish/dovish; "
-                    "đọc nguyên văn ở link gốc.", data)
-    except Exception as e:  # timeout/chặn — đúng tình trạng đã biết
-        direct_err = "%s: %s" % (type(e).__name__, e)
-    try:
-        data = speaker_bis(surname)
-        prev_date = ((prev or {}).get("data") or {}).get("date")
-        if prev_date and data["date"] <= prev_date:
-            raise ValueError("BIS chưa có bài mới hơn dữ liệu đã kiểm chứng tay")
-        data["surname"] = surname
-        return item(surname.lower(), label, "fallback",
-                    "Nguồn thứ cấp BIS Central Bankers' Speeches (trang gốc "
-                    + host + " không tải được: " + direct_err + ")",
-                    data["url"],
-                    "Chưa kiểm chứng tay. Không chấm điểm từ điển tự động cho bài "
-                    "dự phòng.", data)
-    except Exception as bis_err:
-        if prev and prev.get("data"):
-            return item(surname.lower(), label, "fallback",
-                        prev.get("source", "Nguồn thứ cấp đã kiểm chứng tay"),
-                        prev.get("source_url", listing_url),
-                        "Trang gốc " + host + " vẫn không tải được (" + direct_err
-                        + "); BIS chưa có bài mới (" + str(bis_err)
-                        + "). Giữ bài thứ cấp đã kiểm chứng tay, chưa kiểm chứng "
-                        "lại bài mới. Không chấm điểm từ điển.",
-                        prev["data"])
-        seed = SPEAKER_SEED.get(surname)
-        if seed:
-            return item(surname.lower(), label, "fallback",
-                        "Nguồn thứ cấp đã kiểm chứng tay (seed trong máy tự lấy)",
-                        seed["url"],
-                        "Trang gốc " + host + " không tải được (" + direct_err
-                        + "); BIS chưa có bài mới (" + str(bis_err)
-                        + "); chưa có dữ liệu lần trước nên giữ bài seed kiểm "
-                        "chứng tay ngày " + seed["date"] + ". Không chấm điểm "
-                        "từ điển.", dict(seed))
-        raise RuntimeError("Trang gốc lỗi (%s), BIS lỗi (%s), chưa có dữ liệu cũ"
-                           % (direct_err, bis_err))
-
-
-# --------------------------------------------------------------------------
-# 2) CAPE Shiller — ie_data.xls từ shillerdata.com, số tháng mới nhất
+# 1) CAPE Shiller — ie_data.xls từ shillerdata.com, số tháng mới nhất
 #    + toàn bộ lịch sử CAPE theo tháng (từ 1881) cho backtest định giá,
 #    ghi provisional nếu là tháng hiện tại.
 # --------------------------------------------------------------------------
@@ -412,7 +245,7 @@ def collect_cape(prev):
 
 
 # --------------------------------------------------------------------------
-# 3) GDPNow Atlanta Fed — parse PDF RealGDPTrackingSlides, model nowcast.
+# 2) GDPNow Atlanta Fed — parse PDF RealGDPTrackingSlides, model nowcast.
 # --------------------------------------------------------------------------
 def collect_gdpnow(prev):
     raw = fetch(URLS["gdpnow_pdf"], timeout=40)
@@ -479,7 +312,7 @@ def collect_gdpnow(prev):
 
 
 # --------------------------------------------------------------------------
-# 4) Trần nợ — Daily Treasury Statement Table III-C qua FiscalData API.
+# 3) Trần nợ — Daily Treasury Statement Table III-C qua FiscalData API.
 # --------------------------------------------------------------------------
 def collect_debt(prev):
     payload = json.loads(fetch_text(URLS["fiscal_debt"], timeout=30))
@@ -525,7 +358,7 @@ def collect_debt(prev):
 
 
 # --------------------------------------------------------------------------
-# 5) Đấu giá + buyback — TreasuryDirect + lịch tentative của Kho bạc.
+# 4) Đấu giá + buyback — TreasuryDirect + lịch tentative của Kho bạc.
 #    Tail cần when-issued: TreasuryDirect không công bố nên tail = null.
 # --------------------------------------------------------------------------
 def _num(v):
@@ -612,179 +445,6 @@ def collect_auctions(prev):
 
 
 # --------------------------------------------------------------------------
-# 6) Lịch BLS — kiểm tra lại mỗi lần chạy; BLS chặn bot (403) thì fallback
-#    giữ lịch đã công bố, không ghi ngày đoán.
-# --------------------------------------------------------------------------
-def collect_bls(prev):
-    today = date.today()
-    releases, errors = [], []
-    wanted = ("Employment Situation", "Consumer Price Index", "Producer Price Index")
-    for offset in range(0, 4):
-        y = today.year + (today.month - 1 + offset) // 12
-        mo = (today.month - 1 + offset) % 12 + 1
-        url = URLS["bls_schedule"].format(year=y, month=mo)
-        try:
-            text = strip_tags(fetch_text(url, timeout=20))
-        except Exception as e:
-            errors.append("%04d-%02d: %s" % (y, mo, e))
-            continue
-        for label in wanted:
-            for m in re.finditer(re.escape(label), text):
-                window = text[max(0, m.start() - 120):m.start() + 220]
-                dm = re.search(r"(January|February|March|April|May|June|July|August|"
-                               r"September|October|November|December)\s+(\d{1,2}),\s+(\d{4})",
-                               window)
-                if not dm:
-                    continue
-                d = date(int(dm.group(3)), MONTHS[dm.group(1)], int(dm.group(2)))
-                if d >= today:
-                    releases.append({"date": d.isoformat(), "label": label,
-                                     "timeEt": "08:30"})
-                break
-    seen, uniq = set(), []
-    for r in sorted(releases, key=lambda x: x["date"]):
-        key = (r["date"], r["label"])
-        if key not in seen:
-            seen.add(key)
-            uniq.append(r)
-    if uniq:
-        return item("bls_calendar", "Lịch công bố BLS", "ok",
-                    "BLS lịch công bố chính thức",
-                    "https://www.bls.gov/schedule/",
-                    "Giờ Eastern; máy kiểm tra lại mỗi lần chạy xem BLS có đổi lịch không.",
-                    {"releases": uniq[:9]})
-    # BLS chặn bot (403): dùng lịch đã công bố kiểm chứng tay (seed tới
-    # hết 2027), gộp với lịch lần trước nếu lần trước có ngày xa hơn.
-    merged = {}
-    for r in BLS_SEED_RELEASES:
-        merged[(r["date"], r["label"])] = r
-    for r in (prev or {}).get("data", {}).get("releases") or []:
-        if r.get("date") and r.get("label"):
-            merged[(r["date"], r["label"])] = r
-    future = [merged[k] for k in sorted(merged)
-              if k[0] >= today.isoformat()][:12]
-    if future:
-        horizon = max(k[0] for k in merged)
-        return item("bls_calendar", "Lịch công bố BLS", "fallback",
-                    "BLS lịch đã công bố (kiểm chứng tay 12/12/2026, đối "
-                    "chiếu lịch OMB Principal Federal Economic Indicators 2027)",
-                    "https://www.bls.gov/schedule/",
-                    "Trang lịch BLS chặn tải tự động (" + "; ".join(errors[:2])
-                    + "). Dùng lịch đã công bố kiểm chứng tay tới " + horizon
-                    + "; BLS có thể đổi lịch, máy vẫn thử tải lại mỗi lần "
-                    "chạy và app không ghi ngày đoán ngoài lịch này.",
-                    {"releases": future})
-    raise RuntimeError("BLS chặn tải và lịch kiểm chứng tay đã hết: "
-                       + "; ".join(errors[:2]))
-
-
-# --------------------------------------------------------------------------
-# 7) Cross-currency basis — chỉ proxy DTWEXBGS + tín hiệu định tính.
-# --------------------------------------------------------------------------
-def _xccy_fred_csv():
-    start = (date.today() - timedelta(days=30)).isoformat()
-    url = URLS["fred_csv"].format(series="DTWEXBGS", start=start)
-    text = fetch_text(url, timeout=15, retries=2)
-    value = day = None
-    for line in text.strip().splitlines()[1:]:
-        parts = line.split(",")
-        if len(parts) == 2 and parts[1].strip() not in ("", "."):
-            day, value = parts[0].strip(), float(parts[1])
-    if value is None:
-        raise ValueError("FRED DTWEXBGS không có quan sát hợp lệ")
-    return value, day, "FRED DTWEXBGS (proxy)"
-
-
-def _xccy_h10():
-    """Broad Dollar Index ngày từ H.10 Fed Board — nguồn gốc DTWEXBGS.
-
-    Trang công bố tuần nên số mới nhất thường cũ vài ngày; ngày số ghi
-    rõ trong bảng dạng 4-DEC-26, dòng ND (không có số) bị bỏ qua.
-    """
-    html = fetch_text(URLS["h10_broad"], timeout=25)
-    text = strip_tags(html)
-    months = {m.upper(): i for m, i in MONTHS_SHORT.items()}
-    best = None
-    for m in re.finditer(r"(\d{1,2})-([A-Z]{3})-(\d{2})\s+(\d{2,3}\.\d{2,4})",
-                         text):
-        mon = months.get(m.group(2))
-        if not mon:
-            continue
-        try:
-            d = date(2000 + int(m.group(3)), mon, int(m.group(1)))
-        except ValueError:
-            continue
-        if best is None or d > best[0]:
-            best = (d, float(m.group(4)))
-    if best is None:
-        raise ValueError("H.10 Broad Dollar Index không parse được dòng số")
-    return best[1], best[0].isoformat(), \
-        "Fed Board H.10 Broad Dollar Index (nguồn gốc DTWEXBGS, proxy)"
-
-
-def collect_xccy(prev):
-    errors = []
-    value = day = source = None
-    for name, fn in (("FRED CSV", _xccy_fred_csv), ("H.10", _xccy_h10)):
-        try:
-            value, day, source = fn()
-            break
-        except Exception as e:
-            errors.append("%s lỗi (%s: %s)" % (name, type(e).__name__, e))
-    if value is None:
-        key = os.environ.get("FRED_API_KEY", "").strip()
-        if key:
-            try:
-                api = ("https://api.stlouisfed.org/fred/series/observations"
-                       "?series_id=DTWEXBGS&api_key=%s&file_type=json"
-                       "&sort_order=desc&limit=5" % key)
-                payload = json.loads(fetch_text(api, timeout=25))
-                for obs in payload.get("observations", []):
-                    if obs.get("value") not in (None, "", "."):
-                        day, value = obs["date"], float(obs["value"])
-                        source = "FRED API DTWEXBGS (proxy)"
-                        break
-            except Exception as e:
-                errors.append("FRED API lỗi (%s: %s)" % (type(e).__name__, e))
-    if value is None:
-        prev_data = (prev or {}).get("data") or {}
-        if prev_data.get("dtwexbgs") is not None:
-            return item("xccy_proxy", "Cross-currency basis (proxy)", "fallback",
-                        (prev or {}).get("source", "FRED DTWEXBGS (proxy)"),
-                        (prev or {}).get("source_url",
-                                         "https://fred.stlouisfed.org/series/DTWEXBGS"),
-                        "Không tải được số mới (" + "; ".join(errors)
-                        + "). Giữ proxy cũ ngày "
-                        + str(prev_data.get("dtwexbgsDate")) + ", không bịa số "
-                        "basis tuyệt đối.", prev_data)
-        seed = dict(XCCY_SEED)
-        return item("xccy_proxy", "Cross-currency basis (proxy)", "fallback",
-                    "Fed Board H.10 Broad Dollar Index (seed kiểm chứng tay "
-                    "12/12/2026, proxy)",
-                    URLS["h10_broad"],
-                    "Không tải được số mới (" + "; ".join(errors)
-                    + ") và chưa có số lần trước nên giữ seed kiểm chứng tay "
-                    "ngày " + seed["dtwexbgsDate"] + ". Không bịa số basis "
-                    "tuyệt đối.", seed)
-    data = {
-        "dtwexbgs": round(value, 2), "dtwexbgsDate": day,
-        "signal": ("Proxy định tính: basis EUR/USD 3 tháng từng widening đầu "
-                   "12/2026 (đô la offshore đắt lên) + rủi ro year-end turn qua "
-                   "mốc 31/12. Không phải số basis chính xác."),
-    }
-    note = ("Không có series basis miễn phí trực tiếp đáng tin cậy nên máy chỉ "
-            "lấy proxy Broad Dollar Index + tín hiệu widening, không bịa số "
-            "tuyệt đối. Số proxy ngày " + str(day) + " từ " + source + ".")
-    if errors:
-        note += " Đường chính lỗi nên dùng dự phòng: " + "; ".join(errors) + "."
-    return item("xccy_proxy", "Cross-currency basis (proxy)", "fallback",
-                source + " — basis trực tiếp là dữ liệu OTC trả phí",
-                "https://fred.stlouisfed.org/series/DTWEXBGS"
-                if source.startswith("FRED") else URLS["h10_broad"],
-                note, data)
-
-
-# --------------------------------------------------------------------------
 def load_prev():
     try:
         with open(OUT_PATH, encoding="utf-8") as f:
@@ -797,18 +457,10 @@ def load_prev():
 def main():
     prev_payload, prev_items = load_prev()
     jobs = [
-        ("musalem", lambda: collect_speaker(
-            "Musalem", URLS["musalem_listing"], "www.stlouisfed.org",
-            prev_items.get("musalem"))),
-        ("schmid", lambda: collect_speaker(
-            "Schmid", URLS["schmid_listing"], "www.kansascityfed.org",
-            prev_items.get("schmid"))),
         ("cape", lambda: collect_cape(prev_items.get("cape"))),
         ("gdpnow", lambda: collect_gdpnow(prev_items.get("gdpnow"))),
         ("debt_limit", lambda: collect_debt(prev_items.get("debt_limit"))),
         ("auction_buyback", lambda: collect_auctions(prev_items.get("auction_buyback"))),
-        ("bls_calendar", lambda: collect_bls(prev_items.get("bls_calendar"))),
-        ("xccy_proxy", lambda: collect_xccy(prev_items.get("xccy_proxy"))),
     ]
     # Seed dùng khi job lỗi và không còn dữ liệu lần trước dùng được.
     seed_data = {"cape": dict(CAPE_SEED)}
