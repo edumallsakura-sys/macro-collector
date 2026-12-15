@@ -1,21 +1,49 @@
 name: Máy tự lấy dữ liệu vĩ mô
 
-# Máy tiền tính snapshot cho APK Dòng Tiền Vĩ Mô:
-# - collect.py (bản 3.4: dự phòng BIS/H.10/lịch BLS đã kiểm chứng,
-#   log ngắn 8 mục + data_date từng mục, lỗi chỉ khi không còn số dùng
-#   được) lấy 8 mục khó (Musalem/Schmid, CAPE, GDPNow, trần nợ,
-#   đấu giá/buyback, lịch BLS, proxy basis) -> data/collector.json
+# Máy tiền tính snapshot cho APK Dòng Tiền Vĩ Mô (bản 4.4.0):
+# - collect.py lấy 4 mục tải trực tiếp được (CAPE, GDPNow, trần nợ,
+#   đấu giá/buyback; log ngắn + data_date từng mục, lỗi chỉ khi không
+#   còn số dùng được) -> data/collector.json. Bốn mục không tải trực
+#   tiếp được (Musalem, Schmid, lịch BLS, basis proxy) đã cắt từ 4.2.0.
 # - snapshot.mjs tải 102 chuỗi FRED + 10 mục phụ + văn bản Fed, tính
-#   sẵn dashboard -> data/snapshot.json (1 file duy nhất điện thoại tải)
-# Lịch (giờ Việt Nam): 08:35 + 21:35 + 04:35 rạng sáng, thứ Hai–thứ Sáu,
-# thêm 08:35 thứ Bảy để bắt số thứ Sáu của Mỹ. collect.py chỉ chạy lượt
-# sáng 08:35 và khi chạy tay; snapshot chạy mọi lượt.
+#   sẵn dashboard hệ đếm 115 mục (3 phần TreasuryDirect gộp đếm 1)
+#   -> data/snapshot.json (1 file duy nhất điện thoại tải).
+#
+# Lịch giờ Việt Nam (cron UTC = giờ VN trừ 7 giờ), sửa gốc sự cố sáng
+# 15/12/2026 (lượt 21:35 trễ khoảng 1 giờ 44 phút, lượt 04:35 chưa
+# xuất hiện lúc 07:31; GitHub Docs: schedule có thể trễ khi tải cao
+# và job xếp hàng có thể bị bỏ):
+# - Lượt chính phút lẻ :37: thứ Hai–thứ Sáu 08:37 (collector +
+#   snapshot), 21:37 và 04:37 rạng sáng hôm sau (snapshot), thêm
+#   thứ Bảy 08:37 (collector + snapshot) bắt số thứ Sáu của Mỹ.
+# - Mỗi lượt chính có MỘT lượt dự phòng sau 46 phút ở phút :23
+#   (09:23/22:23/05:23; thứ Bảy 09:23). Chốt tuổi ở bước đầu đọc
+#   snapshot.json/collector.json mới nhất trên origin/main: dự phòng
+#   chỉ chạy khi snapshot cũ hơn 75 phút (lượt sáng còn đòi collector
+#   mới trong 3 giờ). Lượt chính đã xong thì dự phòng tự bỏ qua;
+#   lượt chính bị trễ tới sau dự phòng cũng tự bỏ qua nhờ cùng chốt.
+# - Mốc chốt Báo cáo tuần giữ 08:35 thứ Sáu: lượt chính 08:37 sinh
+#   snapshot sau mốc, dự phòng 09:23 chỉ chạy nếu chưa tươi, nên báo
+#   cáo không chốt giả. Chạy tay (workflow_dispatch) luôn chạy đủ
+#   collector + snapshot, không qua chốt tuổi.
 on:
   schedule:
-    - cron: "35 1 * * 1-5"
-    - cron: "35 14 * * 1-5"
-    - cron: "35 21 * * 1-5"
-    - cron: "35 1 * * 6"
+    # Lượt chính 08:37 VN thứ Hai–thứ Sáu (collector + snapshot)
+    - cron: "37 1 * * 1-5"
+    # Lượt dự phòng 09:23 VN thứ Hai–thứ Sáu (chỉ khi chưa tươi)
+    - cron: "23 2 * * 1-5"
+    # Lượt chính 21:37 VN thứ Hai–thứ Sáu (snapshot)
+    - cron: "37 14 * * 1-5"
+    # Lượt dự phòng 22:23 VN thứ Hai–thứ Sáu (chỉ khi chưa tươi)
+    - cron: "23 15 * * 1-5"
+    # Lượt chính 04:37 VN rạng sáng thứ Ba–thứ Bảy (snapshot)
+    - cron: "37 21 * * 1-5"
+    # Lượt dự phòng 05:23 VN rạng sáng thứ Ba–thứ Bảy (chỉ khi chưa tươi)
+    - cron: "23 22 * * 1-5"
+    # Lượt chính 08:37 VN thứ Bảy (collector + snapshot)
+    - cron: "37 1 * * 6"
+    # Lượt dự phòng 09:23 VN thứ Bảy (chỉ khi chưa tươi)
+    - cron: "23 2 * * 6"
   workflow_dispatch:
 
 # Cần quyền ghi để commit data/collector.json + data/snapshot.json.
@@ -25,7 +53,9 @@ permissions:
 # Không chạy chồng: mọi lần chạy (lịch tự động lẫn chạy tay) xếp hàng
 # trong cùng một nhóm, lần mới chờ lần trước xong mới bắt đầu
 # (cancel-in-progress: false = không hủy lần đang chạy). Nhờ vậy không
-# có hai máy cùng sinh JSON rồi push đè nhau. Nếu vẫn có commit khác
+# có hai máy cùng sinh JSON rồi push đè nhau. Lượt xếp hàng sau đọc
+# tuổi snapshot từ origin/main mới nhất ở chốt đầu nên thấy bản lượt
+# trước vừa commit và tự bỏ qua nếu đã tươi. Nếu vẫn có commit khác
 # (sửa tay, workflow khác) chen vào giữa chừng, bước commit ở cuối tự
 # lấy main mới nhất, đè JSON vừa sinh lên và thử lại tối đa 3 lần —
 # không dùng merge/rebase nên không thể dính xung đột file JSON.
@@ -41,10 +71,102 @@ jobs:
       - name: Lấy code của repo
         uses: actions/checkout@v4
         with:
-          # Lấy đủ lịch sử (không shallow) để bước commit fetch/reset
-          # lên main mới nhất và push ổn định, kể cả khi repo có commit
-          # mới trong lúc máy đang chạy.
+          # Lấy đủ lịch sử (không shallow) để chốt tuổi đọc được
+          # origin/main mới nhất và bước commit fetch/reset lên main
+          # mới nhất, kể cả khi repo có commit mới trong lúc máy chạy.
           fetch-depth: 0
+
+      # Chốt tuổi snapshot/collector: lượt dự phòng (và lượt chính bị
+      # GitHub trễ tới sau dự phòng) không chạy thừa khi bản trên
+      # origin/main đã tươi. Đọc origin/main chứ không đọc file trong
+      # workspace, vì lượt xếp hàng có thể checkout SHA cũ từ lúc
+      # được xếp lịch, trước khi lượt trước commit snapshot mới.
+      # Đồng thời đồng bộ data/*.json trong workspace về origin/main
+      # để snapshot.mjs không tính trên cache cũ hơn bản đã commit.
+      - name: Chốt tuổi snapshot — bỏ qua nếu đã tươi
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          git fetch -q origin main || echo "::warning::Chưa fetch được origin/main cho chốt tuổi; dùng file trong workspace và chạy tiếp nếu chưa chắc tươi."
+          python3 - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime, timezone
+
+          event = os.environ.get("EVENT_NAME", "")
+          schedule = os.environ.get("EVENT_SCHEDULE", "")
+          morning = {
+              "37 1 * * 1-5", "23 2 * * 1-5",
+              "37 1 * * 6", "23 2 * * 6",
+          }
+
+          def read_latest(path):
+              try:
+                  raw = subprocess.check_output(
+                      ["git", "show", f"origin/main:{path}"],
+                      stderr=subprocess.DEVNULL)
+                  return raw
+              except Exception:
+                  try:
+                      with open(path, "rb") as f:
+                          return f.read()
+                  except Exception:
+                      return None
+
+          def age_minutes(raw):
+              if not raw:
+                  return None, None
+              try:
+                  generated = json.loads(raw).get("generated_at")
+                  at = datetime.fromisoformat(
+                      str(generated).replace("Z", "+00:00"))
+                  if at.tzinfo is None:
+                      at = at.replace(tzinfo=timezone.utc)
+                  age = (datetime.now(timezone.utc) - at).total_seconds() / 60
+                  return age, generated
+              except Exception:
+                  return None, None
+
+          snap_raw = read_latest("data/snapshot.json")
+          coll_raw = read_latest("data/collector.json")
+          # Đồng bộ workspace về bản mới nhất trên main trước khi chạy.
+          os.makedirs("data", exist_ok=True)
+          for path, raw in (("data/snapshot.json", snap_raw),
+                            ("data/collector.json", coll_raw)):
+              if raw:
+                  with open(path, "wb") as f:
+                      f.write(raw)
+          snap_age, snap_at = age_minutes(snap_raw)
+          coll_age, coll_at = age_minutes(coll_raw)
+
+          if event == "workflow_dispatch":
+              should_run, run_collector = True, True
+              reason = "Chạy tay: luôn chạy đủ collector + snapshot."
+          elif schedule in morning:
+              run_collector = coll_age is None or coll_age > 180
+              should_run = run_collector or snap_age is None or snap_age > 75
+              reason = (
+                  f"Lượt sáng ({schedule} UTC): snapshot {snap_at} "
+                  f"tuổi {snap_age if snap_age is None else round(snap_age)} phút "
+                  f"(chốt 75), collector {coll_at} tuổi "
+                  f"{coll_age if coll_age is None else round(coll_age)} phút (chốt 180).")
+          else:
+              run_collector = False
+              should_run = snap_age is None or snap_age > 75
+              reason = (
+                  f"Lượt snapshot ({schedule} UTC): snapshot {snap_at} "
+                  f"tuổi {snap_age if snap_age is None else round(snap_age)} phút "
+                  f"(chốt 75).")
+          verdict = "CHẠY" if should_run else "BỎ QUA — snapshot đã tươi, không chạy thừa"
+          print(f"{verdict}. {reason}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"should_run={'true' if should_run else 'false'}\n")
+              f.write(f"run_collector={'true' if run_collector else 'false'}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(f"## Chốt tuổi snapshot\n\n- {verdict}\n- {reason}\n")
+          PY
 
       # Ghi dấu băm 2 file JSON TRƯỚC khi chạy máy. Bước commit chỉ đẩy
       # file thật sự vừa sinh ở lượt này (băm đổi); file không sinh lại
@@ -52,6 +174,7 @@ jobs:
       # bản rỗng) thì giữ nguyên bản mới nhất trên repo, không lấy bản
       # cũ lúc bắt đầu đè ngược lên bản mới hơn.
       - name: Ghi dấu file JSON trước khi chạy
+        if: steps.gate.outputs.should_run == 'true'
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/macro-json-before"
@@ -64,6 +187,7 @@ jobs:
           echo "Đã ghi dấu JSON hiện có trên repo."
 
       - name: Cài Python
+        if: steps.gate.outputs.run_collector == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -71,20 +195,20 @@ jobs:
       # Thư viện duy nhất ngoài thư viện chuẩn: đọc ie_data.xls của Shiller.
       # Miễn phí, không cần key.
       - name: Cài xlrd đọc file Shiller
+        if: steps.gate.outputs.run_collector == 'true'
         run: pip install "xlrd==2.0.1"
 
-      # 8 mục khó chỉ cần lấy 1 lần/ngày (lượt sáng) + khi chạy tay.
-      # Lượt chiều/rạng sáng dùng lại collector.json của lượt sáng.
-      - name: Chạy máy tự lấy 8 mục khó (collect.py)
-        if: >-
-          github.event_name == 'workflow_dispatch' ||
-          github.event.schedule == '35 1 * * 1-5' ||
-          github.event.schedule == '35 1 * * 6'
+      # 4 mục collector chỉ cần lấy 1 lần/ngày (lượt sáng chính/dự
+      # phòng khi collector đã cũ hơn 3 giờ) + khi chạy tay. Lượt
+      # chiều/rạng sáng dùng lại collector.json của lượt sáng.
+      - name: Chạy máy tự lấy 4 mục collector (collect.py)
+        if: steps.gate.outputs.run_collector == 'true'
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python collect.py
 
       - name: Cài Node 20 cho máy tiền tính snapshot
+        if: steps.gate.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -94,6 +218,7 @@ jobs:
       # snapshot.mjs là file đóng gói sẵn (engine của app), không cài
       # thư viện, không chứa key.
       - name: Tiền tính snapshot 1 file (snapshot.mjs)
+        if: steps.gate.outputs.should_run == 'true'
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: node snapshot.mjs
@@ -103,6 +228,7 @@ jobs:
       # macro-collector/data/... là bình thường: thư mục làm việc của
       # GitHub Actions là /home/runner/work/<repo>/<repo>).
       - name: Kiểm tra data/snapshot.json đã sinh đúng chỗ
+        if: steps.gate.outputs.should_run == 'true'
         run: |
           set -euo pipefail
           ls -lh data/
@@ -138,6 +264,7 @@ jobs:
       #    từ bước 2, tối đa 3 lần. Không có merge nên không thể có
       #    "CONFLICT (content)" làm đỏ job như cách pull --rebase cũ.
       - name: Commit file JSON nếu có thay đổi
+        if: steps.gate.outputs.should_run == 'true'
         run: |
           set -uo pipefail
           git config user.name "macro-collector[bot]"
