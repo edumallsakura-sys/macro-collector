@@ -1,13 +1,19 @@
 name: Máy tự lấy dữ liệu vĩ mô
 
-# Máy tiền tính snapshot GitHub ĐƯỜNG CHÍNH cho APK Dòng Tiền Vĩ Mô (bản 4.5.0):
+# Máy tiền tính snapshot GitHub ĐƯỜNG TỰ ĐỘNG DUY NHẤT cho APK Dòng Tiền Vĩ Mô (bản 5.0.0):
 # - collect.py lấy 4 mục tải trực tiếp được (CAPE, GDPNow, trần nợ,
 #   đấu giá/buyback; log ngắn + data_date từng mục, lỗi chỉ khi không
 #   còn số dùng được) -> data/collector.json. Bốn mục không tải trực
 #   tiếp được (Musalem, Schmid, lịch BLS, basis proxy) đã cắt từ 4.2.0.
 # - snapshot.mjs tải 102 chuỗi FRED + 10 mục phụ + văn bản Fed, tính
 #   sẵn dashboard hệ đếm 115 mục (3 phần TreasuryDirect gộp đếm 1)
-#   -> data/snapshot.json (1 file duy nhất điện thoại tải).
+#   -> data/snapshot.json (file điện thoại tải mỗi lượt).
+# - Trí nhớ lịch sử 5.0.0: snapshot.mjs ghi thêm data/history/
+#   index.json + data/history/YYYY-MM.json (delta theo tháng). Ngày
+#   có snapshot thật ghi kind=real; ngày trước backfill một lần bằng
+#   bản dựng lại kind=reconstructed rồi đóng băng. App chỉ tải index
+#   + tháng chứa ngày được chọn để xem lại/so sánh, điện thoại không
+#   giữ toàn bộ kho.
 #
 # Lịch giờ Việt Nam (cron UTC = giờ VN trừ 7 giờ). GitHub snapshot là
 # đường chính nhanh đã tích hợp trong app, không bỏ hạ tầng đang chạy.
@@ -24,9 +30,9 @@ name: Máy tự lấy dữ liệu vĩ mô
 #   origin/main: chỉ chạy khi snapshot chưa bao phủ lượt chính gần
 #   nhất (sinh từ 30 phút trước lượt chính trở đi coi là bao phủ);
 #   đã bao phủ thì bỏ qua, không chạy thừa/commit thừa.
-# - App chỉ cứu hộ trực tiếp nguồn gốc khi snapshot GitHub quá hạn;
-#   có snapshot GitHub mới app quay lại đường chính. Người dùng không
-#   phải bấm Cập nhật/Run workflow thường xuyên.
+# - GitHub là đường tự động duy nhất (đã bỏ cứu hộ trực tiếp từ
+#   4.7.0): snapshot quá hạn và đã có khóa GitHub trong app thì app tự
+#   kích hoạt workflow này; chưa có khóa app chỉ báo quá hạn.
 # - Mốc chốt Báo cáo tuần giữ 08:35 thứ Sáu, không chốt giả. Chạy tay
 #   (workflow_dispatch) luôn chạy đủ collector + snapshot để kiểm chứng.
 on:
@@ -53,7 +59,8 @@ on:
     - cron: "17 22,0,2,4,6,8,10,12,14,16 * * *"
   workflow_dispatch:
 
-# Cần quyền ghi để commit data/collector.json + data/snapshot.json.
+# Cần quyền ghi để commit data/collector.json + data/snapshot.json
+# + data/history/*.json.
 permissions:
   contents: write
 
@@ -98,6 +105,10 @@ jobs:
         run: |
           set -euo pipefail
           git fetch -q origin main || echo "::warning::Chưa fetch được origin/main cho chốt tuổi; dùng file trong workspace và chạy tiếp nếu chưa chắc tươi."
+          # Đồng bộ kho lịch sử về bản mới nhất trên main để lượt xếp
+          # hàng không ghi đè bản ghi ngày của lượt trước.
+          git checkout -q origin/main -- data/history 2>/dev/null || true
+          git reset -q -- data/history 2>/dev/null || true
           python3 - <<'PY'
           import json, os, subprocess
           from datetime import datetime, timedelta, timezone
@@ -220,7 +231,8 @@ jobs:
               f.write(f"## Chốt bao phủ lượt chính\n\n- {verdict}\n- {reason}\n")
           PY
 
-      # Ghi dấu băm 2 file JSON TRƯỚC khi chạy máy. Bước commit chỉ đẩy
+      # Ghi dấu băm file JSON TRƯỚC khi chạy máy (collector, snapshot
+      # và kho lịch sử data/history/*.json). Bước commit chỉ đẩy
       # file thật sự vừa sinh ở lượt này (băm đổi); file không sinh lại
       # (collect.py không chạy lượt chiều, hoặc snapshot cố ý không ghi
       # bản rỗng) thì giữ nguyên bản mới nhất trên repo, không lấy bản
@@ -230,7 +242,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/macro-json-before"
-          for f in data/collector.json data/snapshot.json; do
+          for f in data/collector.json data/snapshot.json data/history/*.json; do
             if [ -f "$f" ]; then
               sha256sum "$f" | cut -d' ' -f1 \
                 > "$RUNNER_TEMP/macro-json-before/$(echo "$f" | tr '/' '_').sha"
@@ -286,10 +298,11 @@ jobs:
           ls -lh data/
           if [ ! -s data/snapshot.json ]; then
             # Máy tiền tính cố ý không ghi snapshot rỗng khi gần như
-            # toàn bộ FRED lỗi: app giữ snapshot GitHub cũ kèm ngày và
-            # cứu hộ trực tiếp khi quá hạn. Vẫn commit collector lượt này.
-            echo "::warning::Chưa có data/snapshot.json (máy tiền tính không ghi bản rỗng khi FRED lỗi gần hết, hoặc snapshot.mjs chưa phải bản mới nhất ở tab Cài đặt). App giữ số cũ kèm ngày và cứu hộ trực tiếp khi quá hạn."
-            echo "Chưa sinh snapshot lượt này — app giữ số cũ kèm ngày, cứu hộ trực tiếp khi quá hạn." >> "$GITHUB_STEP_SUMMARY"
+            # toàn bộ FRED lỗi: app giữ snapshot GitHub cũ kèm ngày,
+            # báo quá hạn và tự kích hoạt lại workflow nếu đã có khóa.
+            # Vẫn commit collector lượt này.
+            echo "::warning::Chưa có data/snapshot.json (máy tiền tính không ghi bản rỗng khi FRED lỗi gần hết, hoặc snapshot.mjs chưa phải bản mới nhất ở tab Cài đặt). App giữ số cũ kèm ngày và báo quá hạn."
+            echo "Chưa sinh snapshot lượt này — app giữ số cũ kèm ngày và báo quá hạn." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           python3 - <<'PY'
@@ -299,6 +312,15 @@ jobs:
           ok = sum(1 for i in items if i.get("status") == "ok")
           fallback = sum(1 for i in items if i.get("status") == "fallback")
           err = sum(1 for i in items if i.get("status") == "error")
+          hist = {}
+          try:
+              hist = json.load(open("data/history/index.json", encoding="utf-8"))
+              print(f"history: {hist.get('totalRecords')} bản ghi "
+                    f"({hist.get('totalReal')} snapshot thật từ {hist.get('firstRealDate')}, "
+                    f"{hist.get('totalReconstructed')} dựng lại "
+                    f"{hist.get('reconstructedFrom')} -> {hist.get('reconstructedTo')})")
+          except Exception as e:
+              print(f"::warning::Chưa đọc được data/history/index.json: {e}")
           print(f"snapshot.json: generated_at={snap.get('generated_at')} "
                 f"items={len(items)} ok={ok} fallback={fallback} error={err} "
                 f"size={os.path.getsize('data/snapshot.json')//1024} KB")
@@ -306,6 +328,10 @@ jobs:
               f.write(f"## Snapshot đã sinh\n\n- `data/snapshot.json` · "
                       f"{snap.get('generated_at')} · {ok} ok + {fallback} dự phòng + {err} lỗi = {len(items)} mục"
                       f" · {err} lỗi giữ số cũ\n")
+              if hist:
+                  f.write(f"- Kho lịch sử `data/history/`: {hist.get('totalRecords')} bản ghi "
+                          f"({hist.get('totalReal')} snapshot thật từ {hist.get('firstRealDate')}, "
+                          f"{hist.get('totalReconstructed')} dựng lại {hist.get('reconstructedFrom')} → {hist.get('reconstructedTo')})\n")
           PY
 
       # Đẩy JSON chống xung đột tận gốc — KHÔNG merge, KHÔNG rebase:
@@ -324,7 +350,7 @@ jobs:
           gen_dir="$RUNNER_TEMP/macro-json-generated"
           mkdir -p "$gen_dir"
           generated=()
-          for f in data/collector.json data/snapshot.json; do
+          for f in data/collector.json data/snapshot.json data/history/*.json; do
             [ -f "$f" ] || continue
             now="$(sha256sum "$f" | cut -d' ' -f1)"
             before="$(cat "$RUNNER_TEMP/macro-json-before/$(echo "$f" | tr '/' '_').sha" 2>/dev/null || true)"
