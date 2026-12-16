@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T16:32:27Z",
-  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/49847271070",
+  "generated_at": "2026-12-16T23:56:03Z",
+  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/49936357908",
   "consecutive_failures": 0,
   "log": [
     "Shiller CAPE: ok (số ngày 2026-12-01)",
@@ -16,7 +16,7 @@
       "status": "ok",
       "source": "Robert J. Shiller, ie_data.xls qua shillerdata.com",
       "source_url": "https://shillerdata.com/",
-      "fetched_at": "2026-12-16T16:32:26Z",
+      "fetched_at": "2026-12-16T23:56:01Z",
       "note": "Tháng hiện tại là provisional (tháng chưa kết thúc, giá/CPI ước tính; tín hiệu định giá dùng CAPE trễ 2 tháng nên không dùng số provisional này). Kiểm tra chéo tính lại từ Real Price / trung bình Real Earnings 117 tháng: 38.23×, chênh -0.26% so với cột CAPE.",
       "data": {
         "value": 38.33,
@@ -7049,25 +7049,13 @@
       "status": "ok",
       "source": "Atlanta Fed GDPNow, RealGDPTrackingSlides.pdf",
       "source_url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/RealGDPTrackingSlides.pdf",
-      "fetched_at": "2026-12-16T16:32:26Z",
+      "fetched_at": "2026-12-16T23:56:02Z",
       "note": "Model nowcast (ước tính cơ học từ dữ liệu đã công bố), không phải forecast chính thức của Atlanta Fed hay FOMC.",
       "data": {
-        "value": 1.5,
+        "value": 1.7,
         "quarter": "2026:Q4",
-        "date": "2026-12-09",
+        "date": "2026-12-16",
         "history": [
-          {
-            "date": "2026-11-27",
-            "value": 1.9
-          },
-          {
-            "date": "2026-12-01",
-            "value": 3.1
-          },
-          {
-            "date": "2026-12-03",
-            "value": 2.7
-          },
           {
             "date": "2026-12-04",
             "value": 1.8
@@ -7079,6 +7067,18 @@
           {
             "date": "2026-12-09",
             "value": 1.5
+          },
+          {
+            "date": "2026-12-10",
+            "value": 1.7
+          },
+          {
+            "date": "2026-12-15",
+            "value": 1.7
+          },
+          {
+            "date": "2026-12-16",
+            "value": 1.7
           }
         ]
       },
@@ -7090,14 +7090,14 @@
       "status": "ok",
       "source": "Daily Treasury Statement Table III-C qua FiscalData API",
       "source_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit",
-      "fetched_at": "2026-12-16T16:32:27Z",
+      "fetched_at": "2026-12-16T23:56:02Z",
       "note": "Khoảng trống = trần luật định − nợ tính vào trần. Ngày chạm trần phụ thuộc tốc độ vay, không phải X-date chính thức.",
       "data": {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "limitT": 41.104,
-        "subjectT": 40.612,
-        "roomB": 491.7,
-        "usedPct": 98.8
+        "subjectT": 40.687,
+        "roomB": 417.4,
+        "usedPct": 99.0
       },
       "data_date": null
     },
@@ -7107,7 +7107,7 @@
       "status": "ok",
       "source": "TreasuryDirect auction results + Treasury tentative buyback schedule",
       "source_url": "https://www.treasurydirect.gov/auctions/auction-query/",
-      "fetched_at": "2026-12-16T16:32:27Z",
+      "fetched_at": "2026-12-16T23:56:03Z",
       "note": "Bid-to-cover/indirects/directs/dealer lấy trực tiếp TreasuryDirect. Auction tail cần lợi suất when-issued lúc đóng thầu — TreasuryDirect không công bố nên máy ghi tail trống, không bịa; thay vào đó máy ghi phân tán high−median yield (điểm cơ bản) làm proxy độ yếu phiên, ghi rõ không phải tail. Buyback là lịch tentative, Kho bạc xác nhận từng phiên trước 1 ngày làm việc.",
       "data": {
         "auctions": [
