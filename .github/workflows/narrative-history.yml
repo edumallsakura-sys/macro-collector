@@ -1,0 +1,39 @@
+name: Kho lịch sử narrative
+
+# Workflow RIÊNG, không đụng collect.yml/snapshot 115 mục.
+# Mỗi ngày 06:17 và 18:17 giờ VN: narrative.py kiểm tra link gốc
+# trong data/narrative/events.json, chỉ commit khi hash/tiêu đề đổi
+# (metadata + hash + trích đoạn ngắn, không lưu toàn văn).
+# Giới hạn: cron GitHub có thể trễ/bỏ lượt; mốc ghi là lúc script
+# nhìn thấy thay đổi, không phải giây bài đăng.
+on:
+  schedule:
+    - cron: "17 23 * * *"
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: narrative-history
+  cancel-in-progress: false
+
+jobs:
+  narrative:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra link gốc và ghi lịch sử khi đổi
+        run: python3 narrative.py
+      - name: Commit chỉ khi có thay đổi thật
+        run: |
+          git config user.name "narrative-history"
+          git config user.email "actions@github.com"
+          git add data/narrative/events.json data/narrative/history.jsonl
+          if git diff --cached --quiet; then
+            echo "Không đổi, không commit thừa."
+          else
+            git commit -m "narrative: cập nhật lịch sử nguồn tin"
+            git push
+          fi
