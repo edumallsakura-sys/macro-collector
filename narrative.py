@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kho lịch sử narrative trên GitHub (5.3.1).
+"""Kho lịch sử narrative trên GitHub (5.4.0).
 
 Người dùng chỉ thêm 2 file vào repo: narrative.py (gốc repo) và
 .github/workflows/narrative-history.yml, rồi Run workflow. Code tự
@@ -10,9 +10,14 @@ liệu người dùng, chỉ bổ sung hạt giống khi danh sách sự kiện 
 file hỏng JSON thì báo lỗi rõ và KHÔNG ghi đè.
 
 Mỗi lượt chạy: tải từng link theo dõi, băm SHA-256 nội dung chuẩn
-hóa, chỉ ghi thêm một dòng history.jsonl và cập nhật events.json
-khi hash/tiêu đề/trạng thái đổi thật (không commit thừa mỗi lượt
-cron). KHÔNG lưu toàn văn bài báo: chỉ metadata + hash + trích đoạn
+hóa, chỉ ghi thêm một dòng history.jsonl khi hash/tiêu đề/trạng
+thái đổi thật. events.json luôn cập nhật last_checked_at (nhịp
+kiểm tra) mỗi lượt chạy thật kể cả khi không link nào đổi, để app
+chấm tuổi kho theo lịch 06:17/18:17 giờ VN và tự kích hoạt lại khi
+quá hạn — không có nhịp này, kho không đổi trông quá hạn giả.
+generated_at chỉ đổi khi gieo hạt/nội dung kho đổi. Commit nhịp
+kiểm tra 2 lần/ngày là diff một dòng, đổi lại kho bền như snapshot.
+KHÔNG lưu toàn văn bài báo: chỉ metadata + hash + trích đoạn
 ngắn (<=280 ký tự). Git tự giữ mọi phiên bản để so sánh hai mốc và
 chấm đúng/sai. Lỗi tải một link chỉ ghi trạng thái lỗi, giữ hash cũ,
 không làm hỏng snapshot 115 mục.
@@ -668,9 +673,10 @@ SEED_JSON = r'''{
 def seed_data(now: str) -> dict:
     data = json.loads(SEED_JSON)
     data["generated_at"] = now
+    data["last_checked_at"] = now
     data["seeded_at"] = now
     data["seed_note"] = (
-        "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; "
+        "Tự sinh bởi narrative.py 5.4.0 từ hạt giống đo 17/12/2026; "
         "người dùng không tạo/dán tay file này.")
     return data
 
@@ -712,7 +718,7 @@ def load_or_seed(now: str) -> tuple[dict, bool]:
     if not data["events"]:
         seed = seed_data(now)
         for key in ("measured_at", "rule", "tiers", "events",
-                    "seeded_at", "seed_note"):
+                    "seeded_at", "seed_note", "last_checked_at"):
             data[key] = seed[key]
         data["generated_at"] = now
         write_events(data)
@@ -797,16 +803,20 @@ def main(argv: list[str]) -> int:
                 "excerpt": text[:280],
             }, ensure_ascii=False))
             changed += 1
+    # Nhịp kiểm tra mỗi lượt chạy thật: app chấm Tươi/Đang chờ/Quá
+    # hạn theo mốc này. Nội dung không đổi thì generated_at và
+    # history.jsonl giữ nguyên, chỉ last_checked_at tiến lên.
+    data["last_checked_at"] = now
     if seeded or changed:
         data["generated_at"] = now
-        write_events(data)
+    write_events(data)
     if lines:
         with open(HISTORY, "a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
     print(f"narrative-history: {'tự sinh events.json + ' if seeded else ''}"
           f"{len(events)} sự kiện, {changed} nút đổi/lỗi mới, "
-          f"ghi {len(lines)} dòng lịch sử"
-          f"{'' if seeded or changed else '; không đổi, không ghi file'}")
+          f"ghi {len(lines)} dòng lịch sử, nhịp kiểm tra {now}"
+          f"{'' if seeded or changed else '; nội dung không đổi'}")
     return 0
 
 
