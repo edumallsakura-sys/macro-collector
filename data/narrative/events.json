@@ -325,11 +325,11 @@
      "change": "Gốc điều hành: đối tượng, lĩnh vực ưu tiên, ưu đãi lãi suất tối thiểu 1%/năm, triển khai từ tháng 8/2026.",
      "reliability": "Tầng 1 — văn bản/thông cáo NHNN, cao nhất cho cụm này.",
      "limit": "Link là bài thông cáo trên sbv.gov.vn; toàn văn văn bản 7125 chưa lưu trong app.",
-     "sha256": "8dadb099b3392a66f5b91cd0a477a22b657cd234dad217684ec4b870d90de4dd",
-     "seen_title": "Title - Ngân hàng Nhà nước Việt Nam",
-     "excerpt": "Title - Ngân hàng Nhà nước Việt Nam Skip to Main Content Cổng Thông Tin Điện Tử Ngân Hàng Nhà Nước Việt Nam | English Tin tức - sự kiện Chính sách tiền tệ Định hướng điều hành CSTT và hoạt động ngân hàng trong năm Thẩm quyền quyết định CSTT quốc gia và các công cụ thực hiện Thanh",
+     "sha256": "0a693ef0544dc01c61a98fde92dd8d902c7a9a9d066ecf1fd01e3467f40045aa",
+     "seen_title": "Request Rejected",
+     "excerpt": "Request Rejected The requested URL was rejected. Please consult with your administrator. Your support ID is: [Go Back]",
      "last_status": "ok",
-     "last_checked_at": "2026-12-17T16:31:24.152924+00:00"
+     "last_checked_at": "2026-12-18T02:21:20.661138+00:00"
     },
     {
      "stage": "first",
@@ -688,8 +688,8 @@
    ]
   }
  ],
- "generated_at": "2026-12-17T16:46:49.729862+00:00",
+ "generated_at": "2026-12-18T02:21:20.661138+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-18T00:47:43.887239+00:00"
+ "last_checked_at": "2026-12-18T02:21:20.661138+00:00"
 }
