@@ -231,11 +231,11 @@
      "change": "Bài sớm nhất trong cụm đo được: đóng khung vị thế, chưa lộ trình kỹ thuật.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, đọc ẩn ý.",
      "limit": "Là bài sớm nhất trong 7 bài đã đo, không khẳng định là bài đầu tiên toàn internet.",
-     "sha256": "3d9c0445ee5e3fb7f2f09ec0c08fb386f1a4660401aa947bd1963a78318076a3",
+     "sha256": "6148bc829e77154bc53972004b44d1c1fbf50e3b09e68a50b8d2c49747eb769b",
      "seen_title": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu",
-     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hà",
+     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu --> --> Chủ nhật 20/12/2026 23:09 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân h",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T16:09:00.546246+00:00"
     },
     {
      "stage": "analysis",
@@ -247,11 +247,11 @@
      "change": "Thêm lộ trình 3 giai đoạn và điều kiện rủi ro — phần quyết định tốc độ tiền thật.",
      "reliability": "Tầng 2 — phân tích chuyên môn, không phải văn bản điều hành.",
      "limit": "Lộ trình là đề xuất của tác giả, chưa phải cam kết chính thức có mốc pháp lý.",
-     "sha256": "23665198999b6a8a4b84078aaa009e4c5ebb7a0f2462e952f4e5831c74dc9387",
+     "sha256": "2c5a9f84731ef092eef81d7ac3a44c545bdd1530f90c347d58a89d8e0f67ee1f",
      "seen_title": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam",
-     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách",
+     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam --> --> Chủ nhật 20/12/2026 23:09 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sác",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T16:09:00.546246+00:00"
     },
     {
      "stage": "repost",
@@ -328,8 +328,8 @@
      "sha256": "228b01f8e1bc888bd3a1b588b9d8939b37b0157bd487e490bd9bbe98a2c3d924",
      "seen_title": "Title - Ngân hàng Nhà nước Việt Nam",
      "excerpt": "Title - Ngân hàng Nhà nước Việt Nam Skip to Main Content Cổng Thông Tin Điện Tử Ngân Hàng Nhà Nước Việt Nam | English Tin tức - sự kiện Chính sách tiền tệ Định hướng điều hành CSTT và hoạt động ngân hàng trong năm Thẩm quyền quyết định CSTT quốc gia và các công cụ thực hiện Thanh",
-     "last_status": "error: <urlopen error _ssl.c:1063: The handshake operation timed out>",
-     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
+     "last_status": "ok",
+     "last_checked_at": "2026-12-20T16:09:00.546246+00:00"
     },
     {
      "stage": "first",
@@ -688,8 +688,8 @@
    ]
   }
  ],
- "generated_at": "2026-12-20T14:21:24.668969+00:00",
+ "generated_at": "2026-12-20T16:09:00.546246+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
+ "last_checked_at": "2026-12-20T16:09:00.546246+00:00"
 }
