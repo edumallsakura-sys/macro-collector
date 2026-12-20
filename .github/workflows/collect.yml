@@ -1,6 +1,6 @@
 name: Máy tự lấy dữ liệu vĩ mô
 
-# Máy tiền tính snapshot GitHub ĐƯỜNG TỰ ĐỘNG DUY NHẤT cho APK Dòng Tiền Vĩ Mô (bản 5.0.0):
+# Máy tiền tính snapshot GitHub ĐƯỜNG TỰ ĐỘNG DUY NHẤT cho APK Dòng Tiền Vĩ Mô (bản 5.4.3):
 # - collect.py lấy 4 mục tải trực tiếp được (CAPE, GDPNow, trần nợ,
 #   đấu giá/buyback; log ngắn + data_date từng mục, lỗi chỉ khi không
 #   còn số dùng được) -> data/collector.json. Bốn mục không tải trực
@@ -8,6 +8,11 @@ name: Máy tự lấy dữ liệu vĩ mô
 # - snapshot.mjs tải 102 chuỗi FRED + 10 mục phụ + văn bản Fed, tính
 #   sẵn dashboard hệ đếm 115 mục (3 phần TreasuryDirect gộp đếm 1)
 #   -> data/snapshot.json (file điện thoại tải mỗi lượt).
+# - snapshot.mjs luôn ghi data/snapshot-status.json: generated khi
+#   sinh snapshot mới; blocked_fred/failed kèm mã HTTP FRED, có
+#   FRED_API_KEY hay không (chỉ boolean), snapshot cũ được giữ và
+#   next_retry_at. Không sinh được snapshot thì workflow báo đỏ sau
+#   khi commit diagnostic, app không dispatch lặp trước mốc thử lại.
 # - Trí nhớ lịch sử 5.0.0: snapshot.mjs ghi thêm data/history/
 #   index.json + data/history/YYYY-MM.json (delta theo tháng). Ngày
 #   có snapshot thật ghi kind=real; ngày trước backfill một lần bằng
@@ -49,6 +54,11 @@ on:
     - cron: "37 21 * * 1-5"
     # Lượt dự phòng 05:23 VN rạng sáng thứ Ba–thứ Bảy (chỉ khi chưa tươi)
     - cron: "23 22 * * 1-5"
+    # Watchdog riêng 06:17 VN thứ Bảy: sáng 19/12/2026 lượt chính
+    # 04:37 + dự phòng 05:23 + watchdog 05:17 đều không xuất hiện
+    # đúng giờ; thêm một cơ hội trước lượt collector 08:37. Chốt
+    # diagnostic bên dưới vẫn bỏ qua nếu FRED đang chặn tới mốc thử lại.
+    - cron: "17 23 * * 5"
     # Lượt chính 08:37 VN thứ Bảy (collector + snapshot)
     - cron: "37 1 * * 6"
     # Lượt dự phòng 09:23 VN thứ Bảy (chỉ khi chưa bao phủ lượt chính)
@@ -109,6 +119,8 @@ jobs:
           # hàng không ghi đè bản ghi ngày của lượt trước.
           git checkout -q origin/main -- data/history 2>/dev/null || true
           git reset -q -- data/history 2>/dev/null || true
+          git checkout -q origin/main -- data/snapshot-status.json 2>/dev/null || true
+          git reset -q -- data/snapshot-status.json 2>/dev/null || true
           python3 - <<'PY'
           import json, os, subprocess
           from datetime import datetime, timedelta, timezone
@@ -200,7 +212,43 @@ jobs:
               coll_at and latest_collector_main
               and coll_at >= latest_collector_main - timedelta(minutes=30))
 
-          if event == "workflow_dispatch":
+          status_raw = read_latest("data/snapshot-status.json")
+          diagnostic = {}
+          try:
+              diagnostic = json.loads(status_raw or b"{}")
+          except Exception:
+              diagnostic = {}
+          retry_at = None
+          try:
+              retry_at = datetime.fromisoformat(
+                  str(diagnostic.get("next_retry_at")).replace("Z", "+00:00"))
+              if retry_at.tzinfo is None:
+                  retry_at = retry_at.replace(tzinfo=timezone.utc)
+          except Exception:
+              retry_at = None
+          attempted_at = None
+          try:
+              attempted_at = datetime.fromisoformat(
+                  str(diagnostic.get("attempted_at")).replace("Z", "+00:00"))
+              if attempted_at.tzinfo is None:
+                  attempted_at = attempted_at.replace(tzinfo=timezone.utc)
+          except Exception:
+              attempted_at = None
+          diagnostic_blocking = bool(
+              event == "schedule"
+              and diagnostic.get("status") in ("blocked_fred", "failed")
+              and retry_at and retry_at > now
+              and (not snap_at or not attempted_at or attempted_at > snap_at))
+
+          if diagnostic_blocking:
+              should_run, run_collector = False, False
+              reason = (
+                  "Lượt trước không sinh được snapshot "
+                  f"({diagnostic.get('status')}); FRED/máy tiền tính đang "
+                  f"chờ tới {retry_at.astimezone(VN).strftime('%H:%M %d/%m/%Y')} VN. "
+                  "Lịch tự động bỏ qua để không dồn request vào tường chặn; "
+                  "chạy tay vẫn được sau khi sửa secret/file repo.")
+          elif event == "workflow_dispatch":
               should_run, run_collector = True, True
               reason = "Chạy tay kiểm chứng: luôn chạy đủ collector + snapshot."
           elif covers_snapshot and (
@@ -242,7 +290,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/macro-json-before"
-          for f in data/collector.json data/snapshot.json data/history/*.json; do
+          for f in data/collector.json data/snapshot.json data/snapshot-status.json data/history/*.json; do
             if [ -f "$f" ]; then
               sha256sum "$f" | cut -d' ' -f1 \
                 > "$RUNNER_TEMP/macro-json-before/$(echo "$f" | tr '/' '_').sha"
@@ -266,7 +314,9 @@ jobs:
       # phòng khi collector đã cũ hơn 3 giờ) + khi chạy tay. Lượt
       # chiều/rạng sáng dùng lại collector.json của lượt sáng.
       - name: Chạy máy tự lấy 4 mục collector (collect.py)
+        id: collector
         if: steps.gate.outputs.run_collector == 'true'
+        continue-on-error: true
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python collect.py
@@ -282,7 +332,9 @@ jobs:
       # snapshot.mjs là file đóng gói sẵn (engine của app), không cài
       # thư viện, không chứa key.
       - name: Tiền tính snapshot 1 file (snapshot.mjs)
+        id: snapshot
         if: steps.gate.outputs.should_run == 'true'
+        continue-on-error: true
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: node snapshot.mjs
@@ -291,43 +343,81 @@ jobs:
       # (đường dẫn tuyệt đối trên runner có dạng .../macro-collector/
       # macro-collector/data/... là bình thường: thư mục làm việc của
       # GitHub Actions là /home/runner/work/<repo>/<repo>).
-      - name: Kiểm tra data/snapshot.json đã sinh đúng chỗ
-        if: steps.gate.outputs.should_run == 'true'
+      - name: Kiểm tra snapshot + diagnostic đã sinh đúng chỗ
+        id: verify
+        if: always() && steps.gate.outputs.should_run == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           ls -lh data/
-          if [ ! -s data/snapshot.json ]; then
-            # Máy tiền tính cố ý không ghi snapshot rỗng khi gần như
-            # toàn bộ FRED lỗi: app giữ snapshot GitHub cũ kèm ngày,
-            # báo quá hạn và tự kích hoạt lại workflow nếu đã có khóa.
-            # Vẫn commit collector lượt này.
-            echo "::warning::Chưa có data/snapshot.json (máy tiền tính không ghi bản rỗng khi FRED lỗi gần hết, hoặc snapshot.mjs chưa phải bản mới nhất ở tab Cài đặt). App giữ số cũ kèm ngày và báo quá hạn."
-            echo "Chưa sinh snapshot lượt này — app giữ số cũ kèm ngày và báo quá hạn." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           python3 - <<'PY'
           import json, os
-          snap = json.load(open("data/snapshot.json", encoding="utf-8"))
-          items = snap.get("items", [])
+          from datetime import datetime, timedelta, timezone
+
+          def load(path):
+              try:
+                  with open(path, encoding="utf-8") as f:
+                      return json.load(f)
+              except Exception:
+                  return {}
+
+          snap = load("data/snapshot.json")
+          status = load("data/snapshot-status.json")
+          now = datetime.now(timezone.utc)
+          # snapshot.mjs bị kill/timeout trước khi ghi diagnostic thì
+          # workflow tự ghi failed tối thiểu, không để app đoán CDN.
+          if str(status.get("run_id") or "") != os.environ.get("RUN_ID", ""):
+              status = {
+                  "schema_version": 1,
+                  "kind": "dong-tien-vi-mo-snapshot-status",
+                  "status": "failed",
+                  "attempted_at": now.isoformat().replace("+00:00", "Z"),
+                  "completed_at": now.isoformat().replace("+00:00", "Z"),
+                  "run_id": os.environ.get("RUN_ID") or None,
+                  "run_url": os.environ.get("RUN_URL") or None,
+                  "event": os.environ.get("EVENT_NAME") or None,
+                  "snapshot_generated_at": snap.get("generated_at"),
+                  "retained_snapshot_generated_at": snap.get("generated_at"),
+                  "counts": None,
+                  "fred": None,
+                  "consecutive_blocked": 1,
+                  "next_retry_at": (now + timedelta(minutes=60)).isoformat().replace("+00:00", "Z"),
+                  "message": "Máy tiền tính không ghi được diagnostic trong lượt này; giữ snapshot cũ và thử lại sau 60 phút.",
+              }
+              os.makedirs("data", exist_ok=True)
+              with open("data/snapshot-status.json", "w", encoding="utf-8") as f:
+                  json.dump(status, f, ensure_ascii=False)
+          items = snap.get("items", []) if isinstance(snap, dict) else []
           ok = sum(1 for i in items if i.get("status") == "ok")
           fallback = sum(1 for i in items if i.get("status") == "fallback")
           err = sum(1 for i in items if i.get("status") == "error")
-          hist = {}
-          try:
-              hist = json.load(open("data/history/index.json", encoding="utf-8"))
+          hist = load("data/history/index.json")
+          if hist:
               print(f"history: {hist.get('totalRecords')} bản ghi "
                     f"({hist.get('totalReal')} snapshot thật từ {hist.get('firstRealDate')}, "
                     f"{hist.get('totalReconstructed')} dựng lại "
                     f"{hist.get('reconstructedFrom')} -> {hist.get('reconstructedTo')})")
-          except Exception as e:
-              print(f"::warning::Chưa đọc được data/history/index.json: {e}")
           print(f"snapshot.json: generated_at={snap.get('generated_at')} "
-                f"items={len(items)} ok={ok} fallback={fallback} error={err} "
-                f"size={os.path.getsize('data/snapshot.json')//1024} KB")
+                f"items={len(items)} ok={ok} fallback={fallback} error={err}")
+          print(f"snapshot-status.json: status={status.get('status')} "
+                f"next_retry_at={status.get('next_retry_at')} "
+                f"message={status.get('message')}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"diagnostic_status={status.get('status')}\n")
+              f.write(f"next_retry_at={status.get('next_retry_at') or ''}\n")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write(f"## Snapshot đã sinh\n\n- `data/snapshot.json` · "
-                      f"{snap.get('generated_at')} · {ok} ok + {fallback} dự phòng + {err} lỗi = {len(items)} mục"
-                      f" · {err} lỗi giữ số cũ\n")
+              if status.get("status") == "generated":
+                  f.write(f"## Snapshot đã sinh\n\n- `data/snapshot.json` · "
+                          f"{snap.get('generated_at')} · {ok} ok + {fallback} dự phòng + {err} lỗi = {len(items)} mục\n")
+              else:
+                  f.write("## Snapshot KHÔNG sinh được\n\n"
+                          f"- Trạng thái: `{status.get('status')}`\n"
+                          f"- {status.get('message')}\n"
+                          f"- Snapshot cũ được giữ: `{status.get('retained_snapshot_generated_at')}`\n"
+                          f"- Thử lại sau: `{status.get('next_retry_at')}`\n")
               if hist:
                   f.write(f"- Kho lịch sử `data/history/`: {hist.get('totalRecords')} bản ghi "
                           f"({hist.get('totalReal')} snapshot thật từ {hist.get('firstRealDate')}, "
@@ -342,7 +432,7 @@ jobs:
       #    từ bước 2, tối đa 3 lần. Không có merge nên không thể có
       #    "CONFLICT (content)" làm đỏ job như cách pull --rebase cũ.
       - name: Commit file JSON nếu có thay đổi
-        if: steps.gate.outputs.should_run == 'true'
+        if: always() && steps.gate.outputs.should_run == 'true'
         run: |
           set -uo pipefail
           git config user.name "macro-collector[bot]"
@@ -350,7 +440,7 @@ jobs:
           gen_dir="$RUNNER_TEMP/macro-json-generated"
           mkdir -p "$gen_dir"
           generated=()
-          for f in data/collector.json data/snapshot.json data/history/*.json; do
+          for f in data/collector.json data/snapshot.json data/snapshot-status.json data/history/*.json; do
             [ -f "$f" ] || continue
             now="$(sha256sum "$f" | cut -d' ' -f1)"
             before="$(cat "$RUNNER_TEMP/macro-json-before/$(echo "$f" | tr '/' '_').sha" 2>/dev/null || true)"
@@ -401,3 +491,25 @@ jobs:
           done
           echo "::error::Push JSON thất bại sau 3 lần thử (mạng hoặc quyền ghi). JSON cũ trên repo và dữ liệu dự phòng trong app vẫn nguyên; vào Actions bấm Run workflow lần mới."
           exit 1
+
+      # Báo đỏ rõ ràng khi không sinh được snapshot (sau khi đã commit
+      # diagnostic/collector). Trước 5.4.3 workflow vẫn success nên app
+      # tưởng snapshot mới chỉ đang kẹt CDN và dispatch lặp.
+      - name: Kết luận lượt sinh snapshot
+        if: always() && steps.gate.outputs.should_run == 'true'
+        env:
+          DIAGNOSTIC_STATUS: ${{ steps.verify.outputs.diagnostic_status }}
+          NEXT_RETRY_AT: ${{ steps.verify.outputs.next_retry_at }}
+          COLLECTOR_OUTCOME: ${{ steps.collector.outcome }}
+          SNAPSHOT_OUTCOME: ${{ steps.snapshot.outcome }}
+        run: |
+          set -euo pipefail
+          if [ "$COLLECTOR_OUTCOME" = "failure" ]; then
+            echo "::error::collect.py lỗi trong lượt này; xem log bước collector. Snapshot/diagnostic đã commit nếu sinh được."
+            exit 1
+          fi
+          if [ "$DIAGNOSTIC_STATUS" != "generated" ]; then
+            echo "::error::Không sinh được snapshot mới (status=$DIAGNOSTIC_STATUS, snapshot outcome=$SNAPSHOT_OUTCOME). Snapshot cũ được giữ nguyên; thử lại sau $NEXT_RETRY_AT. Xem data/snapshot-status.json."
+            exit 1
+          fi
+          echo "Snapshot mới đã sinh và commit thành công."
