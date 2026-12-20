@@ -328,8 +328,8 @@
      "sha256": "228b01f8e1bc888bd3a1b588b9d8939b37b0157bd487e490bd9bbe98a2c3d924",
      "seen_title": "Title - Ngân hàng Nhà nước Việt Nam",
      "excerpt": "Title - Ngân hàng Nhà nước Việt Nam Skip to Main Content Cổng Thông Tin Điện Tử Ngân Hàng Nhà Nước Việt Nam | English Tin tức - sự kiện Chính sách tiền tệ Định hướng điều hành CSTT và hoạt động ngân hàng trong năm Thẩm quyền quyết định CSTT quốc gia và các công cụ thực hiện Thanh",
-     "last_status": "ok",
-     "last_checked_at": "2026-12-18T16:46:32.176612+00:00"
+     "last_status": "error: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "first",
@@ -341,11 +341,11 @@
      "change": "Tường thuật hội nghị NHNN: tín dụng khoảng 15%, giữ lãi suất điều hành, ép kỷ luật ngân hàng.",
      "reliability": "Tầng 2 nhưng dẫn phát biểu điều hành thật — trọng lượng cao.",
      "limit": "Là tường thuật, không thay văn bản chỉ đạo gốc.",
-     "sha256": "0e475ade0be03570a5950bb05ea86499f8b1fe8919c74d1cb73251dd19cc9e86",
+     "sha256": "6478021b9c5060fb3572e7409186cfb9afde24506d2007e0c0d81cbd5b7b3bc0",
      "seen_title": "Minh bạch và thực chất: “Chìa khóa” để ngành Ngân hàng phát triển an toàn, bền vững",
-     "excerpt": "Minh bạch và thực chất: “Chìa khóa” để ngành Ngân hàng phát triển an toàn, bền vững --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hà",
+     "excerpt": "Minh bạch và thực chất: “Chìa khóa” để ngành Ngân hàng phát triển an toàn, bền vững --> --> Chủ nhật 20/12/2026 21:22 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân h",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "analysis",
@@ -357,11 +357,11 @@
      "change": "Thêm ràng buộc cứng: tỷ giá là giới hạn của bơm tín dụng.",
      "reliability": "Tầng 2 — nghiên cứu học thuật trên tạp chí ngành.",
      "limit": "Hệ số truyền dẫn là ước lượng nghiên cứu, không phải số điều hành.",
-     "sha256": "59ebaefa0d7fce25fdab2620ee183532dd7697595729452c05c15222c0108339",
+     "sha256": "b79b1320afe9436ac4602408de2f440e5771cba9dfd417125f3f1822bd83f02f",
      "seen_title": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách",
-     "excerpt": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng",
+     "excerpt": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách --> --> Chủ nhật 20/12/2026 21:22 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàn",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "repost",
@@ -445,11 +445,11 @@
      "change": "Bài sớm nhất trong cụm: gọi mô hình Việt Nam là sandbox phạm vi hẹp so với Anh, Singapore, Thụy Sĩ, UAE.",
      "reliability": "Tầng 2 — thăm dò khung pháp lý.",
      "limit": "So sánh quốc tế là nhận định tác giả, không phải quyết định cấp phép.",
-     "sha256": "d2e63ddfb3b4ced3ad89d7aa0068f4f81ab892e4a4ebb9e8769bd09e88a99e7b",
+     "sha256": "2b52552a0cc3416fbfa741c5f1e9d025cf1e5165e1b309b04a9e50dda7a526f4",
      "seen_title": "Cơ chế thử nghiệm có kiểm soát cho tài sản kỹ thuật số: Kinh nghiệm quốc tế và hàm ý chính sách",
-     "excerpt": "Cơ chế thử nghiệm có kiểm soát cho tài sản kỹ thuật số: Kinh nghiệm quốc tế và hàm ý chính sách --> --> Chủ nhật 20/12/2026 07:42 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt",
+     "excerpt": "Cơ chế thử nghiệm có kiểm soát cho tài sản kỹ thuật số: Kinh nghiệm quốc tế và hàm ý chính sách --> --> Chủ nhật 20/12/2026 21:22 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt",
      "last_status": "ok",
-     "last_checked_at": "2026-12-20T00:42:32.553658+00:00"
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "analysis",
@@ -461,11 +461,11 @@
      "change": "Thêm góc cửa sau tỷ giá: stablecoin neo USD là vấn đề dự trữ/chủ quyền tiền tệ.",
      "reliability": "Tầng 2 — nghiên cứu so sánh luật.",
      "limit": "Bài ghi rõ chưa có thống kê chính thức về dùng stablecoin trong nước.",
-     "sha256": "750a04f14e32165d972c17db5c589d7ffcecff20282592470f177b9ea1daea36",
+     "sha256": "d90bb68ad2412b1d2be15ec001002eef07704353330a3aa39ffb207e1ea8af0e",
      "seen_title": "So sánh các quy định của Hoa Kỳ và Liên minh châu Âu đối với stablecoin neo tiền pháp định: Một số kinh nghiệm cho Việt Nam",
-     "excerpt": "So sánh các quy định của Hoa Kỳ và Liên minh châu Âu đối với stablecoin neo tiền pháp định: Một số kinh nghiệm cho Việt Nam --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngàn",
+     "excerpt": "So sánh các quy định của Hoa Kỳ và Liên minh châu Âu đối với stablecoin neo tiền pháp định: Một số kinh nghiệm cho Việt Nam --> --> Chủ nhật 20/12/2026 21:22 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân ",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "repost",
@@ -555,11 +555,11 @@
      "change": "Định lượng đánh đổi tăng trưởng–ổn định, tự khóa bằng ngôn ngữ ngưỡng/thận trọng.",
      "reliability": "Tầng 2 — nghiên cứu trong hệ thống ngân hàng.",
      "limit": "Ngưỡng tối ưu là kết quả mô hình, không phải mục tiêu chính sách công bố.",
-     "sha256": "5bdca07d51ec9ae91a0ada717bc9f3eeeb3185f6ba8a2f235cf7d014d2f7f8b3",
+     "sha256": "48a5c551939aded09dc87ee1059951f058d93f77e86a935fcec28bf5f6b45b62",
      "seen_title": "Tác động của tự do hóa cán cân tài chính đến tăng trưởng kinh tế và ổn định tài chính: Hàm ý chính sách cho Việt Nam",
-     "excerpt": "Tác động của tự do hóa cán cân tài chính đến tăng trưởng kinh tế và ổn định tài chính: Hàm ý chính sách cho Việt Nam --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân ",
+     "excerpt": "Tác động của tự do hóa cán cân tài chính đến tăng trưởng kinh tế và ổn định tài chính: Hàm ý chính sách cho Việt Nam --> --> Chủ nhật 20/12/2026 21:22 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "analysis",
@@ -571,11 +571,11 @@
      "change": "Thêm bài học rủi ro sau 32 ngày, cùng nhóm tác giả — cấu trúc chuẩn bị chính sách hoặc sản lượng đề tài.",
      "reliability": "Tầng 2 — cùng nguồn, không phải xác nhận độc lập.",
      "limit": "Hai bài cùng nhóm không tính là hai nguồn độc lập.",
-     "sha256": "495c951d31b01097ed481df92f2f5ef33adc88e4eb486c4dda56c83fdc7993ac",
+     "sha256": "ba9a382f018a9040d768babd8f98cc75d773d3633f6d2e2ed3f2eb76b070909e",
      "seen_title": "Kinh nghiệm quốc tế về tự do hóa cán cân tài chính và bài học cho các nền kinh tế đang phát triển",
-     "excerpt": "Kinh nghiệm quốc tế về tự do hóa cán cân tài chính và bài học cho các nền kinh tế đang phát triển --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạ",
+     "excerpt": "Kinh nghiệm quốc tế về tự do hóa cán cân tài chính và bài học cho các nền kinh tế đang phát triển --> --> Chủ nhật 20/12/2026 21:22 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Ho",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "repost",
@@ -653,11 +653,11 @@
      "change": "Tổng quan cấu trúc, không số mới làm đổi đèn.",
      "reliability": "Tầng 2 — bối cảnh.",
      "limit": "Không gắn mốc chính sách Việt Nam cụ thể.",
-     "sha256": "dc75cc6d358dc12c68c3fd7b9f383db3a4cf0754977e22292cac04bc1d5aac70",
+     "sha256": "caa66abe98b5a02243f14a901ab6b3f708fe2f65ddc41e24a4b52642852735fe",
      "seen_title": "Sự dịch chuyển cơ cấu đầu tư của các quỹ hưu trí toàn cầu và tác động đối với thị trường nợ thế giới",
-     "excerpt": "Sự dịch chuyển cơ cấu đầu tư của các quỹ hưu trí toàn cầu và tác động đối với thị trường nợ thế giới --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách ",
+     "excerpt": "Sự dịch chuyển cơ cấu đầu tư của các quỹ hưu trí toàn cầu và tác động đối với thị trường nợ thế giới --> --> Chủ nhật 20/12/2026 21:22 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "analysis",
@@ -669,11 +669,11 @@
      "change": "Khác tác giả, khác khung với bài quỹ hưu trí — chưa thành narrative.",
      "reliability": "Tầng 2 — bối cảnh.",
      "limit": "A thấp: 2 bài rời không đủ dấu hiệu điều hướng.",
-     "sha256": "92321631104cfef36a27694935cf2ccd9605f6da059602e2949e8176a3ef8a1a",
+     "sha256": "2cdda74216376cb19b11a84b9beb5991f89d537c78f2513cf13bfce66b6de9f9",
      "seen_title": "Tác động của bất ổn địa chính trị đến sự ổn định của hệ thống ngân hàng và vai trò của các chính sách vĩ mô",
-     "excerpt": "Tác động của bất ổn địa chính trị đến sự ổn định của hệ thống ngân hàng và vai trò của các chính sách vĩ mô --> --> Thứ bảy 19/12/2026 22:54 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chín",
+     "excerpt": "Tác động của bất ổn địa chính trị đến sự ổn định của hệ thống ngân hàng và vai trò của các chính sách vĩ mô --> --> Chủ nhật 20/12/2026 21:22 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chí",
      "last_status": "ok",
-     "last_checked_at": "2026-12-19T15:54:17.067892+00:00"
+     "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
     },
     {
      "stage": "unknown",
@@ -688,8 +688,8 @@
    ]
   }
  ],
- "generated_at": "2026-12-20T00:42:32.553658+00:00",
+ "generated_at": "2026-12-20T14:21:24.668969+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-20T01:56:32.988426+00:00"
+ "last_checked_at": "2026-12-20T14:21:24.668969+00:00"
 }
