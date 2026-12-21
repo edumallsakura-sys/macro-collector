@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kho lịch sử narrative trên GitHub (5.4.0).
+"""Kho lịch sử narrative trên GitHub (5.4.6: quét bài mới thật).
 
 Người dùng chỉ thêm 2 file vào repo: narrative.py (gốc repo) và
 .github/workflows/narrative-history.yml, rồi Run workflow. Code tự
@@ -22,6 +22,23 @@ ngắn (<=280 ký tự). Git tự giữ mọi phiên bản để so sánh hai m�
 chấm đúng/sai. Lỗi tải một link chỉ ghi trạng thái lỗi, giữ hash cũ,
 không làm hỏng snapshot 115 mục.
 
+5.4.6 sửa gốc "thông tin cứ cũ mãi": bản cũ chỉ băm lại các link
+đã biết trong hạt giống, không bao giờ phát hiện bài mới nên tab
+Thông tin đứng yên ở bản đo 17/12/2026. Nay mỗi lượt còn quét
+trang chủ + các trang danh mục của tapchinganhang.gov.vn, lấy
+danh sách bài, so với tập đã thấy (scan_seen_urls + link truy phả),
+tải metadata bài chưa thấy (tiêu đề, ngày đăng từ
+article:published_time, trích đoạn ngắn), lọc theo 7 tiêu chí đã
+chốt (Thanh khoản, Kỳ vọng lãi suất, Tỷ giá, Tín dụng, Plumbing,
+Trung tâm tài chính quốc tế, Tài sản số) và gắn bài đạt tiêu chí
+vào đúng cụm + timeline trong events.json. Khối scan ghi rõ: lần
+quét gần nhất, bài mới nhất trên tạp chí, số bài mới từ lần kiểm
+tra trước, số bài đạt tiêu chí. Không có bài mới thì ghi thẳng
+"đã quét hôm nay, chưa có bài mới đạt tiêu chí" kèm ngày bài mới
+nhất — tạp chí đăng theo số, bài mới nhất cũ là sự thật của nguồn,
+không phải kho chết. Không bịa bài/sự kiện/verdict: bài quét được
+chỉ là metadata chờ đọc sâu, không tự đổi đèn/tỷ trọng.
+
 Chạy tay kiểm tra gieo hạt không cần mạng: python3 narrative.py --seed-only
 """
 import hashlib
@@ -30,8 +47,10 @@ import json
 import os
 import re
 import sys
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NARRATIVE_DIR = os.path.join(ROOT, "data", "narrative")
@@ -676,7 +695,7 @@ def seed_data(now: str) -> dict:
     data["last_checked_at"] = now
     data["seeded_at"] = now
     data["seed_note"] = (
-        "Tự sinh bởi narrative.py 5.4.0 từ hạt giống đo 17/12/2026; "
+        "Tự sinh bởi narrative.py 5.4.6 từ hạt giống đo 17/12/2026; "
         "người dùng không tạo/dán tay file này.")
     return data
 
@@ -750,6 +769,368 @@ def title_of(raw: str) -> str:
     return normalize(m.group(1))[:300] if m else ""
 
 
+# ---------- Quét bài mới Tạp chí Ngân hàng (5.4.6) ----------
+# Trang danh mục thật của tapchinganhang.gov.vn (kiểm chứng trực
+# tiếp 21/12/2026: HTTP 200, link bài dạng <slug>-<id>.html kèm
+# title, trang bài có meta article:published_time). Tạp chí đăng
+# theo số nên bài mới nhất có thể cách hiện tại nhiều tuần — quét
+# ghi đúng ngày đó thay vì để người dùng tưởng kho chết.
+SCAN_PAGES = [
+    "https://tapchinganhang.gov.vn/",
+    "https://tapchinganhang.gov.vn/chinh-sach",
+    "https://tapchinganhang.gov.vn/thi-truong-tai-chinh",
+    "https://tapchinganhang.gov.vn/nghien-cuu-trao-doi",
+    "https://tapchinganhang.gov.vn/quoc-te",
+    "https://tapchinganhang.gov.vn/cong-nghe-ngan-hang-so",
+    "https://tapchinganhang.gov.vn/hoat-dong-ngan-hang",
+    "https://tapchinganhang.gov.vn/kinh-te-xa-hoi",
+    "https://tapchinganhang.gov.vn/bai-viet-khoa-hoc-chuyen-sau",
+]
+# 7 tiêu chí đã chốt, khớp bằng slug + tiêu đề đã bỏ dấu.
+SCAN_CRITERIA = {
+    "Thanh khoản": ["thanh khoan", "lai suat lien ngan hang",
+                    "thi truong mo", "du tru bat buoc", "omo"],
+    "Kỳ vọng lãi suất": ["lai suat dieu hanh", "lai suat cho vay",
+                         "lai suat huy dong", "chinh sach tien te",
+                         "fomc", "duong loi lai suat"],
+    "Tỷ giá": ["ty gia", "ti gia", "ngoai hoi", "usd/vnd",
+               "mat gia dong", "pha gia"],
+    "Tín dụng": ["tin dung", "cho vay", "no xau", "tang truong tin dung"],
+    "Plumbing": ["thanh toan", "iso 20022", "luu ky", "bu tru",
+                 "ha tang thanh toan", "open api", "ekyc", "kyc"],
+    "Trung tâm tài chính quốc tế": ["trung tam tai chinh quoc te",
+                                    "vifc", "sandbox"],
+    "Tài sản số": ["tai san so", "tai san ma hoa", "stablecoin",
+                   "tien ma hoa", "blockchain", "cbdc", "tien ky thuat so"],
+}
+SCAN_MAX_FETCH = int(os.environ.get("NARRATIVE_SCAN_MAX", "40"))
+SCAN_MAX_ATTACH = 20
+SCAN_SEEN_CAP = 800
+
+
+def fold(text: str) -> str:
+    """Bỏ dấu tiếng Việt để khớp tiêu chí với slug/tiêu đề."""
+    text = unicodedata.normalize("NFD", text.lower())
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
+    return text.replace("đ", "d")
+
+
+def fetch_text(url: str, timeout: int = 25) -> str:
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return res.read(2_000_000).decode("utf-8", "ignore")
+
+
+def article_links(raw: str) -> dict:
+    """url -> tiêu đề từ trang danh mục (link bài <slug>-<id>.html)."""
+    found = {}
+    for url, title in re.findall(
+            r'href="(https://tapchinganhang\.gov\.vn/[^"]+-\d{3,}\.html)"'
+            r'(?:\s+title=[\'"]([^\'"]*)[\'"])?', raw):
+        title = html.unescape(title or "").strip()
+        if url not in found or len(title) > len(found[url]):
+            found[url] = title
+    return found
+
+
+def article_meta(url: str, listing_title: str) -> dict:
+    raw = fetch_text(url)
+    published = ""
+    m = re.search(
+        r'article:published_time"\s+content="([^"]+)"', raw)
+    if m:
+        published = m.group(1)[:10]
+    title = title_of(raw) or listing_title
+    excerpt = ""
+    m = re.search(
+        r'(?:property="og:description"|name="description")'
+        r'\s+content="([^"]*)"', raw)
+    if m:
+        excerpt = normalize(m.group(1))[:280]
+    if not excerpt:
+        excerpt = normalize(raw)[:280]
+    slug = url.rsplit("/", 1)[-1]
+    haystack = fold(slug.replace("-", " ") + " " + title)
+    criteria = [name for name, keys in SCAN_CRITERIA.items()
+                if any(k in haystack for k in keys)]
+    return {
+        "url": url, "title": title, "date": published,
+        "criteria": criteria, "excerpt": excerpt,
+        "cluster_id": cluster_for(criteria, haystack),
+    }
+
+
+def cluster_for(criteria: list, haystack: str) -> str:
+    """Gắn bài vào cụm hạt giống theo tiêu chí; không khớp cụm nào
+    thì để trống — bài vẫn hiện trong khối scan, không bịa cụm mới
+    kèm verdict khi chưa ai đọc sâu."""
+    if "Trung tâm tài chính quốc tế" in criteria:
+        return "ifc"
+    if "Tài sản số" in criteria:
+        return "digital-assets"
+    if "can can tai chinh" in haystack or "mo cua von" in haystack \
+            or "tu do hoa" in haystack:
+        return "capital-account"
+    if any(c in criteria for c in
+           ("Tín dụng", "Kỳ vọng lãi suất", "Tỷ giá")):
+        return "credit-rates-fx"
+    if any(c in criteria for c in ("Plumbing", "Thanh khoản")):
+        return "global-plumbing"
+    return ""
+
+
+def vn_stamp(iso: str) -> str:
+    try:
+        dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return iso
+    return (dt + timedelta(hours=7)).strftime("%H:%M %d/%m/%Y")
+
+
+def ddmmyyyy(iso_date: str) -> str:
+    parts = iso_date.split("-")
+    if len(parts) == 3:
+        return f"{parts[2]}/{parts[1]}/{parts[0]}"
+    return iso_date
+
+
+SCAN_RECENT_CAP = 30
+
+
+def merge_scan_recent(existing: list, fresh: list,
+                      cap: int = SCAN_RECENT_CAP) -> list:
+    """Gộp báo cáo bài đạt tiêu chí gần nhất (5.4.6): bài mới phát
+    hiện đứng trước, trùng URL giữ bản phát hiện đầu tiên, trần 30
+    bài để app hiện báo cáo chưa đọc kể cả khi người dùng không mở
+    app vài lượt quét. Hàm thuần để kiểm chứng bằng fixture."""
+    existing_by_url = {
+        a.get("url"): a for a in (existing or [])
+        if isinstance(a, dict) and a.get("url")}
+    out = []
+    seen_urls = set()
+    for art in list(fresh) + list(existing or []):
+        if not isinstance(art, dict):
+            continue
+        url = art.get("url") or ""
+        if not url or url in seen_urls:
+            continue
+        seen_urls.add(url)
+        # Trùng URL: giữ bản phát hiện đầu tiên (giờ phát hiện gốc).
+        out.append(existing_by_url.get(url, art))
+        if len(out) >= cap:
+            break
+    return out
+
+
+def scan_new_articles(data: dict, now: str) -> tuple:
+    """Quét bài mới; trả (số bài đạt tiêu chí vừa gắn, dòng history).
+
+    Lần đầu sau nâng cấp (chưa có scan_seen_urls) là lượt nền:
+    ghi nhận bài hiện có trên danh mục, không gọi tất cả là "bài
+    mới đăng". Từ lượt sau, bài mới = link chưa từng thấy.
+    """
+    events = data.get("events", [])
+    known = set(data.get("scan_seen_urls") or [])
+    prev_scan = data.get("scan") if isinstance(data.get("scan"), dict) else {}
+    baseline = not known
+    for event in events:
+        for node in event.get("provenance", []):
+            if node.get("url"):
+                known.add(node["url"])
+    listed = {}
+    pages_ok = 0
+    page_errors = []
+
+    def load_page(page):
+        return page, article_links(fetch_text(page))
+
+    # Song song có giới hạn: trang tạp chí chậm, quét tuần tự 9 trang
+    # + 40 bài mất nhiều phút; 6 luồng vẫn lịch sự với nguồn.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(load_page, p): p for p in SCAN_PAGES}
+        for future, page in futures.items():
+            try:
+                _, links = future.result()
+                listed.update(links)
+                pages_ok += 1
+            except Exception as exc:  # một trang lỗi không hỏng cả lượt
+                page_errors.append(f"{page}: {exc}")
+    if pages_ok == 0:
+        data["scan"] = {
+            **prev_scan,
+            "checked_at": now,
+            "error": "Không tải được trang danh mục nào của "
+                     "tapchinganhang.gov.vn trong lượt này: "
+                     + "; ".join(page_errors[:3]),
+            "message": "Đã thử quét tapchinganhang.gov.vn nhưng không "
+                       "tải được trang danh mục; giữ kết quả quét "
+                       "trước, không kết luận là không có bài mới.",
+        }
+        return 0, []
+    unseen = [u for u in listed if u not in known]
+    # Lượt nền còn tồn đọng (danh mục nhiều bài hơn trần tải một
+    # lượt) vẫn là lượt nền: không gọi bài cũ chưa kịp ghi nhận là
+    # "bài mới từ lần kiểm tra trước".
+    if prev_scan.get("baseline") and len(unseen) > SCAN_MAX_FETCH:
+        baseline = True
+    unseen.sort(
+        key=lambda u: int(re.search(r"-(\d+)\.html$", u).group(1)),
+        reverse=True)
+    fetched = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {
+            pool.submit(article_meta, url, listed.get(url, "")): url
+            for url in unseen[:SCAN_MAX_FETCH]
+        }
+        for future in futures:
+            try:
+                fetched.append(future.result())
+            except Exception:
+                continue  # chưa thấy thật: để lượt sau thử lại
+    seen = list(data.get("scan_seen_urls") or [])
+    for art in fetched:
+        if art["url"] not in seen:
+            seen.append(art["url"])
+    data["scan_seen_urls"] = seen[-SCAN_SEEN_CAP:]
+
+    # Bài mới nhất trên tạp chí: xét bài vừa tải, kết quả quét
+    # trước và ngày các nút truy phả tapchinganhang đã biết.
+    latest = prev_scan.get("latest_article") or {}
+    candidates = [a for a in fetched if a["date"]]
+    for event in events:
+        for node in event.get("provenance", []):
+            if "tapchinganhang.gov.vn" not in (node.get("url") or ""):
+                continue
+            m = re.search(r"(\d{2})/(\d{2})/(\d{4})",
+                          node.get("time") or "")
+            if m:
+                candidates.append({
+                    "url": node["url"], "title": node.get("title", ""),
+                    "date": f"{m.group(3)}-{m.group(2)}-{m.group(1)}",
+                })
+    for art in candidates:
+        if art["date"] > (latest.get("date") or ""):
+            latest = {"title": art["title"], "date": art["date"],
+                      "url": art["url"]}
+
+    matched = [a for a in fetched if a["criteria"]]
+    matched.sort(key=lambda a: a["date"], reverse=True)
+    by_id = {e.get("id"): e for e in events}
+    attached = 0
+    lines = []
+    for art in matched[:SCAN_MAX_ATTACH]:
+        event = by_id.get(art["cluster_id"])
+        if not event:
+            continue
+        if any(n.get("url") == art["url"]
+               for n in event.get("provenance", [])):
+            continue
+        event.setdefault("provenance", []).append({
+            "stage": "scan",
+            "time": ddmmyyyy(art["date"]) if art["date"] else "chưa rõ ngày",
+            "actor": "Quét tự động — Tạp chí Ngân hàng",
+            "title": art["title"],
+            "url": art["url"],
+            "phrase": ", ".join(art["criteria"]),
+            "change": "Bài đạt tiêu chí phát hiện khi quét "
+                      "tapchinganhang.gov.vn; chưa phân tích ẩn ý, "
+                      "chờ đọc sâu nếu cụm dày lên.",
+            "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata "
+                           "quét tự động (tiêu đề/ngày/trích đoạn).",
+            "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài "
+                     "này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+            "excerpt": art["excerpt"],
+        })
+        event.setdefault("timeline", []).append({
+            "date": ddmmyyyy(art["date"]) if art["date"] else "chưa rõ ngày",
+            "stage": "Bài mới",
+            "label": art["title"][:160],
+            "detail": "Quét tự động phát hiện; chạm tiêu chí "
+                      + ", ".join(art["criteria"])
+                      + ". Chưa phân tích ẩn ý.",
+        })
+        attached += 1
+        lines.append(json.dumps({
+            "checked_at": now, "event_id": art["cluster_id"],
+            "stage": "scan", "url": art["url"], "title": art["title"],
+            "date": art["date"], "criteria": art["criteria"],
+            "status": "new-article", "excerpt": art["excerpt"],
+        }, ensure_ascii=False))
+
+    latest_text = ddmmyyyy(latest.get("date") or "") or "chưa rõ"
+    if baseline:
+        pending = max(0, len(unseen) - len(fetched))
+        message = (
+            f"Lượt quét nền {vn_stamp(now)} giờ VN: ghi nhận "
+            f"{len(listed)} bài trên trang danh mục, "
+            f"{len(matched)} bài đạt tiêu chí chưa có trong kho"
+            + (f", đã gắn {attached} bài vào cụm" if attached else "")
+            + (f"; còn {pending} bài cũ chờ ghi nhận ở lượt sau"
+               if pending else "")
+            + f"; bài mới nhất trên tạp chí ngày {latest_text}. "
+            "Ghi nhận xong nền, số bài mới tính từ lần kiểm tra trước.")
+    elif not fetched:
+        pending = max(0, len(unseen) - len(fetched))
+        message = (
+            f"Đã quét tapchinganhang.gov.vn {vn_stamp(now)} giờ VN: "
+            + (f"còn {pending} bài chưa ghi nhận được trong lượt này, "
+               "lượt sau quét tiếp; " if pending else
+               "chưa có bài mới đạt tiêu chí từ lần kiểm tra trước; ")
+            + f"bài mới nhất trên tạp chí ngày {latest_text} — tạp chí "
+            "đăng theo số, không phải kho chết.")
+    elif not matched:
+        message = (
+            f"Đã quét {vn_stamp(now)} giờ VN: {len(fetched)} bài mới "
+            "từ lần kiểm tra trước nhưng chưa bài nào đạt 7 tiêu "
+            f"chí; bài mới nhất trên tạp chí ngày {latest_text}.")
+    else:
+        message = (
+            f"Đã quét {vn_stamp(now)} giờ VN: {len(fetched)} bài mới "
+            f"từ lần kiểm tra trước, {len(matched)} bài đạt tiêu chí"
+            + (f", đã gắn {attached} bài vào cụm/timeline" if attached
+               else "")
+            + f"; bài mới nhất trên tạp chí ngày {latest_text}.")
+    # Báo cáo bài mới cho app (5.4.6): mỗi bài đạt tiêu chí mang giờ
+    # phát hiện + cờ lượt nền; danh sách gần nhất tích lũy qua các
+    # lượt để badge/báo cáo chưa đọc không mất khi app đóng vài
+    # lượt. cluster_attached cho app nói cụm nào vừa dày bài
+    # (tăng tốc gieo bài) so với lượt trước.
+    fresh_report = [{
+        "title": a["title"], "date": a["date"], "url": a["url"],
+        "criteria": a["criteria"], "cluster_id": a["cluster_id"],
+        "excerpt": a.get("excerpt", ""),
+        "detected_at": now, "baseline": baseline,
+    } for a in matched[:20]]
+    cluster_attached = {}
+    for a in matched[:SCAN_MAX_ATTACH]:
+        if a["cluster_id"]:
+            cluster_attached[a["cluster_id"]] = (
+                cluster_attached.get(a["cluster_id"], 0) + 1)
+    data["scan"] = {
+        "checked_at": now,
+        "source": "tapchinganhang.gov.vn",
+        "pages_ok": pages_ok,
+        "pages_total": len(SCAN_PAGES),
+        "page_errors": page_errors[:3],
+        "articles_listed": len(listed),
+        "baseline": baseline,
+        "new_count": None if baseline else len(fetched),
+        "matched_count": len(matched),
+        "attached_count": attached,
+        "pending_count": max(0, len(unseen) - len(fetched)),
+        "latest_article": latest or None,
+        "new_articles": fresh_report,
+        "recent_articles": merge_scan_recent(
+            prev_scan.get("recent_articles") or [], fresh_report),
+        "cluster_attached": cluster_attached,
+        "prev_matched_count": prev_scan.get("matched_count"),
+        "prev_new_count": prev_scan.get("new_count"),
+        "prev_checked_at": prev_scan.get("checked_at"),
+        "message": message,
+    }
+    return attached, lines
+
+
 def main(argv: list[str]) -> int:
     seed_only = argv == ["--seed-only"]
     if argv and not seed_only:
@@ -803,11 +1184,17 @@ def main(argv: list[str]) -> int:
                 "excerpt": text[:280],
             }, ensure_ascii=False))
             changed += 1
+    # Quét bài mới thật (5.4.6): không có bước này kho chỉ băm lại
+    # link cũ và tab Thông tin đứng yên ở bản đo hạt giống.
+    scan_attached, scan_lines = scan_new_articles(data, now)
+    lines.extend(scan_lines)
+    scan = data.get("scan") or {}
     # Nhịp kiểm tra mỗi lượt chạy thật: app chấm Tươi/Đang chờ/Quá
     # hạn theo mốc này. Nội dung không đổi thì generated_at và
     # history.jsonl giữ nguyên, chỉ last_checked_at tiến lên.
     data["last_checked_at"] = now
-    if seeded or changed:
+    if seeded or changed or scan_attached or scan.get("baseline") \
+            or (scan.get("matched_count") or 0) > 0:
         data["generated_at"] = now
     write_events(data)
     if lines:
@@ -815,8 +1202,9 @@ def main(argv: list[str]) -> int:
             f.write("\n".join(lines) + "\n")
     print(f"narrative-history: {'tự sinh events.json + ' if seeded else ''}"
           f"{len(events)} sự kiện, {changed} nút đổi/lỗi mới, "
+          f"quét bài mới: {scan.get('message', 'không có kết quả')}, "
           f"ghi {len(lines)} dòng lịch sử, nhịp kiểm tra {now}"
-          f"{'' if seeded or changed else '; nội dung không đổi'}")
+          f"{'' if seeded or changed or scan_attached else '; nội dung cụm không đổi'}")
     return 0
 
 
