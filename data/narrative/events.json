@@ -202,6 +202,30 @@
      "stage": "Chấm đúng/sai",
      "label": "Đối chiếu điều kiện bác bỏ",
      "detail": "Không có vận hành/cấp phép thật thì ẩn ý dựng hạ tầng yếu đi; mở ngoại hối tự do sớm không tường lửa thì đọc từng bước là sai."
+    },
+    {
+     "date": "10/09/2026",
+     "stage": "Bài mới",
+     "label": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Trung tâm tài chính quốc tế. Chưa phân tích ẩn ý."
+    },
+    {
+     "date": "05/09/2026",
+     "stage": "Bài mới",
+     "label": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Plumbing, Trung tâm tài chính quốc tế. Chưa phân tích ẩn ý."
+    },
+    {
+     "date": "03/08/2026",
+     "stage": "Bài mới",
+     "label": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Trung tâm tài chính quốc tế. Chưa phân tích ẩn ý."
+    },
+    {
+     "date": "01/08/2026",
+     "stage": "Bài mới",
+     "label": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Trung tâm tài chính quốc tế. Chưa phân tích ẩn ý."
     }
    ],
    "provenance": [
@@ -272,6 +296,54 @@
      "change": "Thêm kết luận đầu tư bán lẻ mà bài gốc không có; cắt toàn bộ điều kiện/lộ trình tới sau 2029.",
      "reliability": "Mạng xã hội — đo narrative đám đông, độ tin cậy thấp nhất.",
      "limit": "Chưa có link bài đăng X trực tiếp; chỉ có ảnh chụp. Không suy ra điều hướng có tổ chức từ một bài đăng."
+    },
+    {
+     "stage": "scan",
+     "time": "10/09/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
+     "url": "https://tapchinganhang.gov.vn/phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-tu-chien-luoc-den-hanh-dong-17657.html",
+     "phrase": "Trung tâm tài chính quốc tế",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Việc hình thành Trung tâm tài chính quốc tế (IFC) mở ra cơ hội để Việt Nam thu hút dòng vốn toàn cầu, nâng cao năng lực cạnh tranh tài chính khu vực, đồng thời đòi hỏi những đột phá về thể chế, hạ tầng, địa kinh tế và nguồn nhân lực chất lượng cao."
+    },
+    {
+     "stage": "scan",
+     "time": "05/09/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới",
+     "url": "https://tapchinganhang.gov.vn/phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-vai-tro-kien-tao-cua-ha-tang-thanh-toan-xuyen-bien-gioi-17605.html",
+     "phrase": "Plumbing, Trung tâm tài chính quốc tế",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Bài viết nghiên cứu vai trò then chốt của hệ thống thanh toán xuyên biên giới trong lộ trình hình thành Trung tâm tài chính quốc tế (IFC) tại Việt Nam. Bằng phương pháp nghiên cứu định tính, tổng hợp và phân tích dữ liệu thứ cấp kết hợp so sánh điển cứu quốc tế, nghiên cứu chỉ ra"
+    },
+    {
+     "stage": "scan",
+     "time": "03/08/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam",
+     "url": "https://tapchinganhang.gov.vn/tac-dong-cua-chuyen-doi-so-ngan-hang-den-nang-luc-canh-tranh-cua-cac-trung-tam-tai-chinh-quoc-te-phan-tich-vi-mo-va-ham-y-cho-viet-nam-17569.html",
+     "phrase": "Trung tâm tài chính quốc tế",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Bài viết phân tích cơ chế tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các trung tâm tài chính quốc tế (IFC), sử dụng phương pháp phân tích so sánh định tính (QCA) trên một số trường hợp tại châu Á - Thái Bình Dương là Singapore, Hồng Kông, Tokyo, Thượng Hải, "
+    },
+    {
+     "stage": "scan",
+     "time": "01/08/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam",
+     "url": "https://tapchinganhang.gov.vn/he-sinh-thai-san-pham-dich-vu-ngan-hang-nen-tang-phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-17553.html",
+     "phrase": "Trung tâm tài chính quốc tế",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Việc xây dựng Trung tâm tài chính quốc tế (IFC) tại Việt Nam (VIFC) đặt ra yêu cầu cấp thiết về nâng cao năng lực cung ứng các sản phẩm, dịch vụ tài chính theo hướng hiện đại, an toàn, minh bạch và có khả năng kết nối quốc tế. Trong bối cảnh đó, hệ sinh thái sản phẩm, dịch vụ ngâ"
     }
    ]
   },
@@ -312,6 +384,36 @@
      "stage": "Chấm đúng/sai",
      "label": "Ba mục tiêu cùng đứng được không",
      "detail": "Huy động theo kịp, tỷ giá yên, nợ xấu không tăng thì đọc căng thẳng là quá tay; ngược lại xác nhận sức căng."
+    },
+    {
+     "date": "01/09/2026",
+     "stage": "Bài mới",
+     "label": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Tín dụng. Chưa phân tích ẩn ý."
+    },
+    {
+     "date": "27/08/2026",
+     "stage": "Bài mới",
+     "label": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Tín dụng. Chưa phân tích ẩn ý."
+    },
+    {
+     "date": "20/08/2026",
+     "stage": "Bài mới",
+     "label": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Tín dụng. Chưa phân tích ẩn ý."
+    },
+    {
+     "date": "13/08/2026",
+     "stage": "Bài mới",
+     "label": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Tín dụng. Chưa phân tích ẩn ý."
+    },
+    {
+     "date": "07/08/2026",
+     "stage": "Bài mới",
+     "label": "Hoàn thiện cơ chế tài chính xanh, tín dụng xanh cho bảo tồn và phát triển bền vững Di sản thế giới Tràng An: Cách tiếp cận dựa trên sức chịu tải môi trường",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Tín dụng. Chưa phân tích ẩn ý."
     }
    ],
    "provenance": [
@@ -325,11 +427,11 @@
      "change": "Gốc điều hành: đối tượng, lĩnh vực ưu tiên, ưu đãi lãi suất tối thiểu 1%/năm, triển khai từ tháng 8/2026.",
      "reliability": "Tầng 1 — văn bản/thông cáo NHNN, cao nhất cho cụm này.",
      "limit": "Link là bài thông cáo trên sbv.gov.vn; toàn văn văn bản 7125 chưa lưu trong app.",
-     "sha256": "228b01f8e1bc888bd3a1b588b9d8939b37b0157bd487e490bd9bbe98a2c3d924",
+     "sha256": "63dd4bdb4d32edf79ec2c4ca9b4d959739d61359e0143ed254f62fd477a08695",
      "seen_title": "Title - Ngân hàng Nhà nước Việt Nam",
      "excerpt": "Title - Ngân hàng Nhà nước Việt Nam Skip to Main Content Cổng Thông Tin Điện Tử Ngân Hàng Nhà Nước Việt Nam | English Tin tức - sự kiện Chính sách tiền tệ Định hướng điều hành CSTT và hoạt động ngân hàng trong năm Thẩm quyền quyết định CSTT quốc gia và các công cụ thực hiện Thanh",
      "last_status": "ok",
-     "last_checked_at": "2026-12-20T16:09:00.546246+00:00"
+     "last_checked_at": "2026-12-21T05:57:51.036721+00:00"
     },
     {
      "stage": "first",
@@ -382,6 +484,66 @@
      "change": "Chưa có dữ kiện thêm/cắt ở lớp mạng xã hội.",
      "reliability": "Chưa đo — không kết luận.",
      "limit": "Cần lượt đo B riêng bằng cụm từ đặc trưng trước khi ghi bất kỳ số nào."
+    },
+    {
+     "stage": "scan",
+     "time": "01/09/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ",
+     "url": "https://tapchinganhang.gov.vn/vai-tro-cua-quy-bao-dam-an-toan-he-thong-quy-tin-dung-nhan-dan-qua-thuc-tien-hoat-dong-cho-vay-ho-tro-17649.html",
+     "phrase": "Tín dụng",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Bài viết phân tích thực trạng hoạt động cho vay hỗ trợ của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân - QTDND (Quỹ bảo toàn), qua đó làm rõ những kết quả đạt được, các điểm nghẽn trong thực tiễn triển khai và một số giải pháp nâng cao hiệu quả hoạt động của Quỹ trong thời"
+    },
+    {
+     "stage": "scan",
+     "time": "27/08/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam",
+     "url": "https://tapchinganhang.gov.vn/ung-dung-hoc-may-trong-phan-loai-rui-ro-tin-dung-khach-hang-ca-nhan-tai-cac-ngan-hang-thuong-mai-viet-nam-17639.html",
+     "phrase": "Tín dụng",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Trong bối cảnh hoạt động tín dụng ngày càng mở rộng, việc ứng dụng học máy đang mở ra hướng tiếp cận mới trong nhận diện và phân loại rủi ro, song hiệu quả của từng mô hình và khả năng nhận diện các nhóm nợ rủi ro cần được kiểm chứng trên dữ liệu thực tế. Bài viết đánh giá khả nă"
+    },
+    {
+     "stage": "scan",
+     "time": "20/08/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới",
+     "url": "https://tapchinganhang.gov.vn/quy-tin-dung-nhan-dan-truoc-yeu-cau-tai-co-cau-va-chuyen-doi-so-co-hoi-thach-thuc-va-dinh-huong-mo-hinh-phat-trien-trong-giai-doan-moi-17623.html",
+     "phrase": "Tín dụng",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Bài viết phân tích những cơ hội và thách thức đối với hệ thống Quỹ tín dụng nhân dân (QTDND) trong quá trình tái cơ cấu gắn với chuyển đổi số, đồng thời đề xuất một số định hướng nhằm nâng cao năng lực quản trị, khả năng cạnh tranh và phát triển bền vững của hệ thống trong giai đ"
+    },
+    {
+     "stage": "scan",
+     "time": "13/08/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng",
+     "url": "https://tapchinganhang.gov.vn/giai-phap-hoan-thien-phap-luat-ve-cam-co-the-chap-tai-san-trong-hoat-dong-tin-dung-17603.html",
+     "phrase": "Tín dụng",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Trong bối cảnh nhu cầu tín dụng gia tăng và yêu cầu bảo đảm an toàn hoạt động ngân hàng ngày càng cao, những bất cập của pháp luật về cầm cố, thế chấp tài sản đang đặt ra yêu cầu hoàn thiện khung pháp lý nhằm bảo vệ quyền, lợi ích hợp pháp của các bên, hạn chế rủi ro tín dụng và "
+    },
+    {
+     "stage": "scan",
+     "time": "07/08/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Hoàn thiện cơ chế tài chính xanh, tín dụng xanh cho bảo tồn và phát triển bền vững Di sản thế giới Tràng An: Cách tiếp cận dựa trên sức chịu tải môi trường",
+     "url": "https://tapchinganhang.gov.vn/hoan-thien-co-che-tai-chinh-xanh-tin-dung-xanh-cho-bao-ton-va-phat-trien-ben-vung-di-san-the-gioi-trang-an-cach-tiep-can-dua-tren-suc-chiu-tai-moi-truong-17583.html",
+     "phrase": "Tín dụng",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Bài viết phân tích vai trò của tài chính xanh và tín dụng xanh trong huy động nguồn lực cho bảo tồn Di sản thế giới Tràng An, đồng thời đề xuất cách tiếp cận dựa trên sức chịu tải môi trường nhằm nâng cao hiệu quả phát triển bền vững."
     }
    ]
   },
@@ -422,6 +584,18 @@
      "stage": "Chấm đúng/sai",
      "label": "Đưa vào vòng giám sát hay gieo chữ",
      "detail": "Có cấp phép + dự trữ + AML thì ẩn ý mạnh lên; kéo dài không cấp phép thì vẫn là gieo chữ."
+    },
+    {
+     "date": "03/09/2026",
+     "stage": "Bài mới",
+     "label": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Tài sản số. Chưa phân tích ẩn ý."
+    },
+    {
+     "date": "25/07/2026",
+     "stage": "Bài mới",
+     "label": "Tiếp nhận tiền mã hóa và nhân tố tác động: Góc nhìn từ chỉ số sẵn sàng mạng lưới",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Tài sản số. Chưa phân tích ẩn ý."
     }
    ],
    "provenance": [
@@ -492,6 +666,30 @@
      "change": "Chưa có dữ kiện thêm/cắt ở lớp mạng xã hội.",
      "reliability": "Chưa đo — không kết luận.",
      "limit": "0 đăng lại nguyên tiêu đề tìm thấy cho bài 17/07; chưa đo lan truyền đổi tiêu đề."
+    },
+    {
+     "stage": "scan",
+     "time": "03/09/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam",
+     "url": "https://tapchinganhang.gov.vn/xay-dung-nang-luc-tu-bao-ve-truoc-rui-ro-tam-ly-va-cong-nghe-cho-the-he-z-trong-boi-canh-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-17633.html",
+     "phrase": "Tài sản số",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Trong bối cảnh thị trường tài sản mã hóa tại Việt Nam đang được triển khai thí điểm, thế hệ Z với lợi thế về khả năng tiếp cận công nghệ lại đứng trước nhiều rủi ro đan xen, đặt ra yêu cầu cấp thiết về nâng cao năng lực tài chính số và xây dựng cơ chế bảo vệ khi tham gia thị trườ"
+    },
+    {
+     "stage": "scan",
+     "time": "25/07/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Tiếp nhận tiền mã hóa và nhân tố tác động: Góc nhìn từ chỉ số sẵn sàng mạng lưới",
+     "url": "https://tapchinganhang.gov.vn/tiep-nhan-tien-ma-hoa-va-nhan-to-tac-dong-goc-nhin-tu-chi-so-san-sang-mang-luoi-17557.html",
+     "phrase": "Tài sản số",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Sự phát triển nhanh của tiền mã hóa đang làm thay đổi bức tranh tài chính số, đồng thời đặt ra yêu cầu hoàn thiện các điều kiện nền tảng và khuôn khổ quản trị để thúc đẩy sự phát triển an toàn, bền vững."
     }
    ]
   },
@@ -630,6 +828,12 @@
      "stage": "Chờ xác nhận",
      "label": "Basel III/LCR–NSFR hoặc số vốn cụ thể",
      "detail": "Xuất hiện thì nâng từ Bỏ qua lên Theo dõi."
+    },
+    {
+     "date": "09/09/2026",
+     "stage": "Bài mới",
+     "label": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam",
+     "detail": "Quét tự động phát hiện; chạm tiêu chí Plumbing. Chưa phân tích ẩn ý."
     }
    ],
    "provenance": [
@@ -684,12 +888,388 @@
      "change": "Chưa có dữ kiện thêm/cắt.",
      "reliability": "Chưa đo — ghi rõ, không suy số.",
      "limit": "Cần lượt đo B riêng nếu cụm được nâng mức theo dõi."
+    },
+    {
+     "stage": "scan",
+     "time": "09/09/2026",
+     "actor": "Quét tự động — Tạp chí Ngân hàng",
+     "title": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam",
+     "url": "https://tapchinganhang.gov.vn/mot-so-van-de-phap-ly-ve-thanh-toan-bang-the-ngan-hang-o-viet-nam-17663.html",
+     "phrase": "Plumbing",
+     "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
+     "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
+     "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
+     "excerpt": "Sự phát triển nhanh của thanh toán bằng thẻ ngân hàng đang đặt ra những yêu cầu mới đối với khuôn khổ pháp lý, từ điều kiện sử dụng thẻ, phân định trách nhiệm khi phát sinh giao dịch trái phép đến bảo vệ chủ thẻ và phòng ngừa gian lận, đòi hỏi tiếp tục hoàn thiện pháp luật để bảo"
     }
    ]
   }
  ],
- "generated_at": "2026-12-21T00:49:36.186216+00:00",
+ "generated_at": "2026-12-21T05:57:51.036721+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-21T02:08:32.272992+00:00"
+ "last_checked_at": "2026-12-21T05:57:51.036721+00:00",
+ "scan_seen_urls": [
+  "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
+  "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
+  "https://tapchinganhang.gov.vn/ap-dung-bo-chuan-muc-kiem-toan-noi-bo-toan-cau-tai-cac-ngan-hang-thuong-mai-viet-nam-17665.html",
+  "https://tapchinganhang.gov.vn/mot-so-van-de-phap-ly-ve-thanh-toan-bang-the-ngan-hang-o-viet-nam-17663.html",
+  "https://tapchinganhang.gov.vn/phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-tu-chien-luoc-den-hanh-dong-17657.html",
+  "https://tapchinganhang.gov.vn/thu-hut-fdi-ben-vung-qua-mo-hinh-ngan-hang-xanh-kinh-nghiem-tu-trung-quoc-va-ham-y-chinh-sach-cho-viet-nam-17655.html",
+  "https://tapchinganhang.gov.vn/tu-mua-thu-doc-lap-den-nen-tai-chinh-hien-dai-dau-an-nganh-ngan-hang-trong-hanh-trinh-vuon-minh-cua-dat-nuoc-17651.html",
+  "https://tapchinganhang.gov.vn/vai-tro-cua-quy-bao-dam-an-toan-he-thong-quy-tin-dung-nhan-dan-qua-thuc-tien-hoat-dong-cho-vay-ho-tro-17649.html",
+  "https://tapchinganhang.gov.vn/tac-dong-cua-chi-so-tien-gui-khong-ky-han-den-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17647.html",
+  "https://tapchinganhang.gov.vn/ung-dung-he-sinh-thai-tri-tue-nhan-tao-va-tu-dong-hoa-trong-chien-luoc-toi-uu-hoa-pheu-chuyen-doi-khach-hang-tai-cac-ngan-hang-thuong-mai-17645.html",
+  "https://tapchinganhang.gov.vn/ung-dung-hoc-may-trong-phan-loai-rui-ro-tin-dung-khach-hang-ca-nhan-tai-cac-ngan-hang-thuong-mai-viet-nam-17639.html",
+  "https://tapchinganhang.gov.vn/ung-dung-ai-thuc-day-kinh-te-xanh-va-net-zero-trong-doanh-nghiep-kinh-nghiem-quoc-te-bai-hoc-cho-viet-nam-17635.html",
+  "https://tapchinganhang.gov.vn/xay-dung-nang-luc-tu-bao-ve-truoc-rui-ro-tam-ly-va-cong-nghe-cho-the-he-z-trong-boi-canh-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-17633.html",
+  "https://tapchinganhang.gov.vn/he-khuyen-nghi-hoc-lien-ket-xu-huong-phat-trien-trong-ky-nguyen-du-lieu-phan-tan-17631.html",
+  "https://tapchinganhang.gov.vn/hoan-thien-yeu-cau-ve-lap-va-trinh-bay-bao-cao-luu-chuyen-tien-te-theo-ias-7-17629.html",
+  "https://tapchinganhang.gov.vn/ngan-hang-thong-minh-trong-ky-nguyen-du-lieu-va-ai-17625.html",
+  "https://tapchinganhang.gov.vn/quy-tin-dung-nhan-dan-truoc-yeu-cau-tai-co-cau-va-chuyen-doi-so-co-hoi-thach-thuc-va-dinh-huong-mo-hinh-phat-trien-trong-giai-doan-moi-17623.html",
+  "https://tapchinganhang.gov.vn/dao-duc-trong-nganh-tai-chinh-ngan-hang-huong-toi-phat-trien-ben-vung-tong-quan-ly-thuyet-va-bai-hoc-thuc-tien-17617.html",
+  "https://tapchinganhang.gov.vn/chuyen-doi-so-ngan-hang-an-toan-so-la-nen-tang-cua-niem-tin-17615.html",
+  "https://tapchinganhang.gov.vn/hoan-thien-mo-hinh-giam-sat-tai-chinh-tai-viet-nam-co-so-ly-luan-kinh-nghiem-quoc-te-va-mot-so-khuyen-nghi-17613.html",
+  "https://tapchinganhang.gov.vn/dong-von-ngan-hang-tiep-tuc-huong-toi-doanh-nghiep-nho-va-vua-linh-vuc-uu-tien-dong-luc-tang-truong-17607.html",
+  "https://tapchinganhang.gov.vn/phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-vai-tro-kien-tao-cua-ha-tang-thanh-toan-xuyen-bien-gioi-17605.html",
+  "https://tapchinganhang.gov.vn/giai-phap-hoan-thien-phap-luat-ve-cam-co-the-chap-tai-san-trong-hoat-dong-tin-dung-17603.html",
+  "https://tapchinganhang.gov.vn/tang-cuong-lien-ket-kinh-te-giua-doanh-nghiep-va-hop-tac-xa-trong-xuat-khau-duoc-lieu-tai-viet-nam-17597.html",
+  "https://tapchinganhang.gov.vn/thuc-day-chuyen-doi-chuan-bao-cao-tai-chinh-quoc-te-tai-viet-nam-kinh-nghiem-quoc-te-va-ham-y-chinh-sach-17595.html",
+  "https://tapchinganhang.gov.vn/dich-vu-tai-chinh-hien-dai-khung-ly-luan-kinh-nghiem-quoc-te-va-dinh-huong-phat-trien-tai-viet-nam-17587.html",
+  "https://tapchinganhang.gov.vn/co-hoi-va-thach-thuc-cua-nghe-ke-toan-kiem-toan-trong-boi-canh-phat-trien-khoa-hoc-cong-nghe-hoi-nhap-quoc-te-17585.html",
+  "https://tapchinganhang.gov.vn/hoan-thien-co-che-tai-chinh-xanh-tin-dung-xanh-cho-bao-ton-va-phat-trien-ben-vung-di-san-the-gioi-trang-an-cach-tiep-can-dua-tren-suc-chiu-tai-moi-truong-17583.html",
+  "https://tapchinganhang.gov.vn/tri-tue-nhan-tao-trong-bao-mat-du-lieu-chuoi-cung-ung-tai-chinh-17581.html",
+  "https://tapchinganhang.gov.vn/chinh-sach-vi-dan-ket-noi-niem-tin-boi-dap-khoi-dai-doan-ket-toan-dan-toc-17579.html",
+  "https://tapchinganhang.gov.vn/quy-dinh-ve-uy-ban-kiem-toan-trong-doanh-nghiep-niem-yet-tai-viet-nam-goc-nhin-phap-ly-va-thuc-tien-17577.html",
+  "https://tapchinganhang.gov.vn/thu-hut-fdi-vao-viet-nam-6-thang-dau-nam-2026-va-trien-vong-17575.html",
+  "https://tapchinganhang.gov.vn/xay-dung-quoc-gia-bien-manh-gan-voi-nang-luc-quan-tri-bien-hien-dai-phat-trien-kinh-te-bien-xanh-va-giu-vung-chu-quyen-quoc-gia-17571.html",
+  "https://tapchinganhang.gov.vn/tac-dong-cua-chuyen-doi-so-ngan-hang-den-nang-luc-canh-tranh-cua-cac-trung-tam-tai-chinh-quoc-te-phan-tich-vi-mo-va-ham-y-cho-viet-nam-17569.html",
+  "https://tapchinganhang.gov.vn/mo-hinh-san-giao-dich-bat-dong-san-dien-tu-giai-phap-minh-bach-hoa-thi-truong-trong-boi-canh-chuyen-doi-so-quoc-gia-17559.html",
+  "https://tapchinganhang.gov.vn/tiep-nhan-tien-ma-hoa-va-nhan-to-tac-dong-goc-nhin-tu-chi-so-san-sang-mang-luoi-17557.html",
+  "https://tapchinganhang.gov.vn/he-sinh-thai-san-pham-dich-vu-ngan-hang-nen-tang-phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-17553.html",
+  "https://tapchinganhang.gov.vn/tri-tue-nhan-tao-tao-sinh-trong-linh-vuc-tai-chinh-ngan-hang-co-hoi-ung-dung-trien-khai-va-thach-thuc-17551.html",
+  "https://tapchinganhang.gov.vn/doi-moi-hoat-dong-thanh-tra-ngan-hang-dua-tren-du-lieu-va-cong-nghe-hien-dai-17547.html",
+  "https://tapchinganhang.gov.vn/kinh-te-the-gioi-nua-dau-nam-2026-bien-dong-gia-ca-rui-ro-thuong-mai-va-ham-y-chinh-sach-17545.html"
+ ],
+ "scan": {
+  "checked_at": "2026-12-21T05:57:51.036721+00:00",
+  "source": "tapchinganhang.gov.vn",
+  "pages_ok": 9,
+  "pages_total": 9,
+  "page_errors": [],
+  "articles_listed": 125,
+  "baseline": true,
+  "new_count": null,
+  "matched_count": 12,
+  "attached_count": 12,
+  "pending_count": 75,
+  "latest_article": {
+   "title": "Thư tri ân cộng tác viên và bạn đọc Tạp chí điện tử Ngân hàng",
+   "date": "2026-09-14",
+   "url": "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html"
+  },
+  "new_articles": [
+   {
+    "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
+    "date": "2026-09-10",
+    "url": "https://tapchinganhang.gov.vn/phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-tu-chien-luoc-den-hanh-dong-17657.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Việc hình thành Trung tâm tài chính quốc tế (IFC) mở ra cơ hội để Việt Nam thu hút dòng vốn toàn cầu, nâng cao năng lực cạnh tranh tài chính khu vực, đồng thời đòi hỏi những đột phá về thể chế, hạ tầng, địa kinh tế và nguồn nhân lực chất lượng cao.",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam",
+    "date": "2026-09-09",
+    "url": "https://tapchinganhang.gov.vn/mot-so-van-de-phap-ly-ve-thanh-toan-bang-the-ngan-hang-o-viet-nam-17663.html",
+    "criteria": [
+     "Plumbing"
+    ],
+    "cluster_id": "global-plumbing",
+    "excerpt": "Sự phát triển nhanh của thanh toán bằng thẻ ngân hàng đang đặt ra những yêu cầu mới đối với khuôn khổ pháp lý, từ điều kiện sử dụng thẻ, phân định trách nhiệm khi phát sinh giao dịch trái phép đến bảo vệ chủ thẻ và phòng ngừa gian lận, đòi hỏi tiếp tục hoàn thiện pháp luật để bảo",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới",
+    "date": "2026-09-05",
+    "url": "https://tapchinganhang.gov.vn/phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-vai-tro-kien-tao-cua-ha-tang-thanh-toan-xuyen-bien-gioi-17605.html",
+    "criteria": [
+     "Plumbing",
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Bài viết nghiên cứu vai trò then chốt của hệ thống thanh toán xuyên biên giới trong lộ trình hình thành Trung tâm tài chính quốc tế (IFC) tại Việt Nam. Bằng phương pháp nghiên cứu định tính, tổng hợp và phân tích dữ liệu thứ cấp kết hợp so sánh điển cứu quốc tế, nghiên cứu chỉ ra",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam",
+    "date": "2026-09-03",
+    "url": "https://tapchinganhang.gov.vn/xay-dung-nang-luc-tu-bao-ve-truoc-rui-ro-tam-ly-va-cong-nghe-cho-the-he-z-trong-boi-canh-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-17633.html",
+    "criteria": [
+     "Tài sản số"
+    ],
+    "cluster_id": "digital-assets",
+    "excerpt": "Trong bối cảnh thị trường tài sản mã hóa tại Việt Nam đang được triển khai thí điểm, thế hệ Z với lợi thế về khả năng tiếp cận công nghệ lại đứng trước nhiều rủi ro đan xen, đặt ra yêu cầu cấp thiết về nâng cao năng lực tài chính số và xây dựng cơ chế bảo vệ khi tham gia thị trườ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ",
+    "date": "2026-09-01",
+    "url": "https://tapchinganhang.gov.vn/vai-tro-cua-quy-bao-dam-an-toan-he-thong-quy-tin-dung-nhan-dan-qua-thuc-tien-hoat-dong-cho-vay-ho-tro-17649.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Bài viết phân tích thực trạng hoạt động cho vay hỗ trợ của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân - QTDND (Quỹ bảo toàn), qua đó làm rõ những kết quả đạt được, các điểm nghẽn trong thực tiễn triển khai và một số giải pháp nâng cao hiệu quả hoạt động của Quỹ trong thời",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam",
+    "date": "2026-08-27",
+    "url": "https://tapchinganhang.gov.vn/ung-dung-hoc-may-trong-phan-loai-rui-ro-tin-dung-khach-hang-ca-nhan-tai-cac-ngan-hang-thuong-mai-viet-nam-17639.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Trong bối cảnh hoạt động tín dụng ngày càng mở rộng, việc ứng dụng học máy đang mở ra hướng tiếp cận mới trong nhận diện và phân loại rủi ro, song hiệu quả của từng mô hình và khả năng nhận diện các nhóm nợ rủi ro cần được kiểm chứng trên dữ liệu thực tế. Bài viết đánh giá khả nă",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới",
+    "date": "2026-08-20",
+    "url": "https://tapchinganhang.gov.vn/quy-tin-dung-nhan-dan-truoc-yeu-cau-tai-co-cau-va-chuyen-doi-so-co-hoi-thach-thuc-va-dinh-huong-mo-hinh-phat-trien-trong-giai-doan-moi-17623.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Bài viết phân tích những cơ hội và thách thức đối với hệ thống Quỹ tín dụng nhân dân (QTDND) trong quá trình tái cơ cấu gắn với chuyển đổi số, đồng thời đề xuất một số định hướng nhằm nâng cao năng lực quản trị, khả năng cạnh tranh và phát triển bền vững của hệ thống trong giai đ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng",
+    "date": "2026-08-13",
+    "url": "https://tapchinganhang.gov.vn/giai-phap-hoan-thien-phap-luat-ve-cam-co-the-chap-tai-san-trong-hoat-dong-tin-dung-17603.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Trong bối cảnh nhu cầu tín dụng gia tăng và yêu cầu bảo đảm an toàn hoạt động ngân hàng ngày càng cao, những bất cập của pháp luật về cầm cố, thế chấp tài sản đang đặt ra yêu cầu hoàn thiện khung pháp lý nhằm bảo vệ quyền, lợi ích hợp pháp của các bên, hạn chế rủi ro tín dụng và ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Hoàn thiện cơ chế tài chính xanh, tín dụng xanh cho bảo tồn và phát triển bền vững Di sản thế giới Tràng An: Cách tiếp cận dựa trên sức chịu tải môi trường",
+    "date": "2026-08-07",
+    "url": "https://tapchinganhang.gov.vn/hoan-thien-co-che-tai-chinh-xanh-tin-dung-xanh-cho-bao-ton-va-phat-trien-ben-vung-di-san-the-gioi-trang-an-cach-tiep-can-dua-tren-suc-chiu-tai-moi-truong-17583.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Bài viết phân tích vai trò của tài chính xanh và tín dụng xanh trong huy động nguồn lực cho bảo tồn Di sản thế giới Tràng An, đồng thời đề xuất cách tiếp cận dựa trên sức chịu tải môi trường nhằm nâng cao hiệu quả phát triển bền vững.",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam",
+    "date": "2026-08-03",
+    "url": "https://tapchinganhang.gov.vn/tac-dong-cua-chuyen-doi-so-ngan-hang-den-nang-luc-canh-tranh-cua-cac-trung-tam-tai-chinh-quoc-te-phan-tich-vi-mo-va-ham-y-cho-viet-nam-17569.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Bài viết phân tích cơ chế tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các trung tâm tài chính quốc tế (IFC), sử dụng phương pháp phân tích so sánh định tính (QCA) trên một số trường hợp tại châu Á - Thái Bình Dương là Singapore, Hồng Kông, Tokyo, Thượng Hải, ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam",
+    "date": "2026-08-01",
+    "url": "https://tapchinganhang.gov.vn/he-sinh-thai-san-pham-dich-vu-ngan-hang-nen-tang-phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-17553.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Việc xây dựng Trung tâm tài chính quốc tế (IFC) tại Việt Nam (VIFC) đặt ra yêu cầu cấp thiết về nâng cao năng lực cung ứng các sản phẩm, dịch vụ tài chính theo hướng hiện đại, an toàn, minh bạch và có khả năng kết nối quốc tế. Trong bối cảnh đó, hệ sinh thái sản phẩm, dịch vụ ngâ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Tiếp nhận tiền mã hóa và nhân tố tác động: Góc nhìn từ chỉ số sẵn sàng mạng lưới",
+    "date": "2026-07-25",
+    "url": "https://tapchinganhang.gov.vn/tiep-nhan-tien-ma-hoa-va-nhan-to-tac-dong-goc-nhin-tu-chi-so-san-sang-mang-luoi-17557.html",
+    "criteria": [
+     "Tài sản số"
+    ],
+    "cluster_id": "digital-assets",
+    "excerpt": "Sự phát triển nhanh của tiền mã hóa đang làm thay đổi bức tranh tài chính số, đồng thời đặt ra yêu cầu hoàn thiện các điều kiện nền tảng và khuôn khổ quản trị để thúc đẩy sự phát triển an toàn, bền vững.",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   }
+  ],
+  "recent_articles": [
+   {
+    "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
+    "date": "2026-09-10",
+    "url": "https://tapchinganhang.gov.vn/phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-tu-chien-luoc-den-hanh-dong-17657.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Việc hình thành Trung tâm tài chính quốc tế (IFC) mở ra cơ hội để Việt Nam thu hút dòng vốn toàn cầu, nâng cao năng lực cạnh tranh tài chính khu vực, đồng thời đòi hỏi những đột phá về thể chế, hạ tầng, địa kinh tế và nguồn nhân lực chất lượng cao.",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam",
+    "date": "2026-09-09",
+    "url": "https://tapchinganhang.gov.vn/mot-so-van-de-phap-ly-ve-thanh-toan-bang-the-ngan-hang-o-viet-nam-17663.html",
+    "criteria": [
+     "Plumbing"
+    ],
+    "cluster_id": "global-plumbing",
+    "excerpt": "Sự phát triển nhanh của thanh toán bằng thẻ ngân hàng đang đặt ra những yêu cầu mới đối với khuôn khổ pháp lý, từ điều kiện sử dụng thẻ, phân định trách nhiệm khi phát sinh giao dịch trái phép đến bảo vệ chủ thẻ và phòng ngừa gian lận, đòi hỏi tiếp tục hoàn thiện pháp luật để bảo",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới",
+    "date": "2026-09-05",
+    "url": "https://tapchinganhang.gov.vn/phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-vai-tro-kien-tao-cua-ha-tang-thanh-toan-xuyen-bien-gioi-17605.html",
+    "criteria": [
+     "Plumbing",
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Bài viết nghiên cứu vai trò then chốt của hệ thống thanh toán xuyên biên giới trong lộ trình hình thành Trung tâm tài chính quốc tế (IFC) tại Việt Nam. Bằng phương pháp nghiên cứu định tính, tổng hợp và phân tích dữ liệu thứ cấp kết hợp so sánh điển cứu quốc tế, nghiên cứu chỉ ra",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam",
+    "date": "2026-09-03",
+    "url": "https://tapchinganhang.gov.vn/xay-dung-nang-luc-tu-bao-ve-truoc-rui-ro-tam-ly-va-cong-nghe-cho-the-he-z-trong-boi-canh-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-17633.html",
+    "criteria": [
+     "Tài sản số"
+    ],
+    "cluster_id": "digital-assets",
+    "excerpt": "Trong bối cảnh thị trường tài sản mã hóa tại Việt Nam đang được triển khai thí điểm, thế hệ Z với lợi thế về khả năng tiếp cận công nghệ lại đứng trước nhiều rủi ro đan xen, đặt ra yêu cầu cấp thiết về nâng cao năng lực tài chính số và xây dựng cơ chế bảo vệ khi tham gia thị trườ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ",
+    "date": "2026-09-01",
+    "url": "https://tapchinganhang.gov.vn/vai-tro-cua-quy-bao-dam-an-toan-he-thong-quy-tin-dung-nhan-dan-qua-thuc-tien-hoat-dong-cho-vay-ho-tro-17649.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Bài viết phân tích thực trạng hoạt động cho vay hỗ trợ của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân - QTDND (Quỹ bảo toàn), qua đó làm rõ những kết quả đạt được, các điểm nghẽn trong thực tiễn triển khai và một số giải pháp nâng cao hiệu quả hoạt động của Quỹ trong thời",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam",
+    "date": "2026-08-27",
+    "url": "https://tapchinganhang.gov.vn/ung-dung-hoc-may-trong-phan-loai-rui-ro-tin-dung-khach-hang-ca-nhan-tai-cac-ngan-hang-thuong-mai-viet-nam-17639.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Trong bối cảnh hoạt động tín dụng ngày càng mở rộng, việc ứng dụng học máy đang mở ra hướng tiếp cận mới trong nhận diện và phân loại rủi ro, song hiệu quả của từng mô hình và khả năng nhận diện các nhóm nợ rủi ro cần được kiểm chứng trên dữ liệu thực tế. Bài viết đánh giá khả nă",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới",
+    "date": "2026-08-20",
+    "url": "https://tapchinganhang.gov.vn/quy-tin-dung-nhan-dan-truoc-yeu-cau-tai-co-cau-va-chuyen-doi-so-co-hoi-thach-thuc-va-dinh-huong-mo-hinh-phat-trien-trong-giai-doan-moi-17623.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Bài viết phân tích những cơ hội và thách thức đối với hệ thống Quỹ tín dụng nhân dân (QTDND) trong quá trình tái cơ cấu gắn với chuyển đổi số, đồng thời đề xuất một số định hướng nhằm nâng cao năng lực quản trị, khả năng cạnh tranh và phát triển bền vững của hệ thống trong giai đ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng",
+    "date": "2026-08-13",
+    "url": "https://tapchinganhang.gov.vn/giai-phap-hoan-thien-phap-luat-ve-cam-co-the-chap-tai-san-trong-hoat-dong-tin-dung-17603.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Trong bối cảnh nhu cầu tín dụng gia tăng và yêu cầu bảo đảm an toàn hoạt động ngân hàng ngày càng cao, những bất cập của pháp luật về cầm cố, thế chấp tài sản đang đặt ra yêu cầu hoàn thiện khung pháp lý nhằm bảo vệ quyền, lợi ích hợp pháp của các bên, hạn chế rủi ro tín dụng và ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Hoàn thiện cơ chế tài chính xanh, tín dụng xanh cho bảo tồn và phát triển bền vững Di sản thế giới Tràng An: Cách tiếp cận dựa trên sức chịu tải môi trường",
+    "date": "2026-08-07",
+    "url": "https://tapchinganhang.gov.vn/hoan-thien-co-che-tai-chinh-xanh-tin-dung-xanh-cho-bao-ton-va-phat-trien-ben-vung-di-san-the-gioi-trang-an-cach-tiep-can-dua-tren-suc-chiu-tai-moi-truong-17583.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Bài viết phân tích vai trò của tài chính xanh và tín dụng xanh trong huy động nguồn lực cho bảo tồn Di sản thế giới Tràng An, đồng thời đề xuất cách tiếp cận dựa trên sức chịu tải môi trường nhằm nâng cao hiệu quả phát triển bền vững.",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam",
+    "date": "2026-08-03",
+    "url": "https://tapchinganhang.gov.vn/tac-dong-cua-chuyen-doi-so-ngan-hang-den-nang-luc-canh-tranh-cua-cac-trung-tam-tai-chinh-quoc-te-phan-tich-vi-mo-va-ham-y-cho-viet-nam-17569.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Bài viết phân tích cơ chế tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các trung tâm tài chính quốc tế (IFC), sử dụng phương pháp phân tích so sánh định tính (QCA) trên một số trường hợp tại châu Á - Thái Bình Dương là Singapore, Hồng Kông, Tokyo, Thượng Hải, ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam",
+    "date": "2026-08-01",
+    "url": "https://tapchinganhang.gov.vn/he-sinh-thai-san-pham-dich-vu-ngan-hang-nen-tang-phat-trien-trung-tam-tai-chinh-quoc-te-tai-viet-nam-17553.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Việc xây dựng Trung tâm tài chính quốc tế (IFC) tại Việt Nam (VIFC) đặt ra yêu cầu cấp thiết về nâng cao năng lực cung ứng các sản phẩm, dịch vụ tài chính theo hướng hiện đại, an toàn, minh bạch và có khả năng kết nối quốc tế. Trong bối cảnh đó, hệ sinh thái sản phẩm, dịch vụ ngâ",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   },
+   {
+    "title": "Tiếp nhận tiền mã hóa và nhân tố tác động: Góc nhìn từ chỉ số sẵn sàng mạng lưới",
+    "date": "2026-07-25",
+    "url": "https://tapchinganhang.gov.vn/tiep-nhan-tien-ma-hoa-va-nhan-to-tac-dong-goc-nhin-tu-chi-so-san-sang-mang-luoi-17557.html",
+    "criteria": [
+     "Tài sản số"
+    ],
+    "cluster_id": "digital-assets",
+    "excerpt": "Sự phát triển nhanh của tiền mã hóa đang làm thay đổi bức tranh tài chính số, đồng thời đặt ra yêu cầu hoàn thiện các điều kiện nền tảng và khuôn khổ quản trị để thúc đẩy sự phát triển an toàn, bền vững.",
+    "detected_at": "2026-12-21T05:57:51.036721+00:00",
+    "baseline": true
+   }
+  ],
+  "cluster_attached": {
+   "ifc": 4,
+   "global-plumbing": 1,
+   "digital-assets": 2,
+   "credit-rates-fx": 5
+  },
+  "prev_matched_count": null,
+  "prev_new_count": null,
+  "prev_checked_at": null,
+  "message": "Lượt quét nền 12:57 21/12/2026 giờ VN: ghi nhận 125 bài trên trang danh mục, 12 bài đạt tiêu chí chưa có trong kho, đã gắn 12 bài vào cụm; còn 75 bài cũ chờ ghi nhận ở lượt sau; bài mới nhất trên tạp chí ngày 14/09/2026. Ghi nhận xong nền, số bài mới tính từ lần kiểm tra trước."
+ }
 }
