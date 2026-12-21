@@ -769,7 +769,7 @@ def title_of(raw: str) -> str:
     return normalize(m.group(1))[:300] if m else ""
 
 
-# ---------- Quét bài mới Tạp chí Ngân hàng (5.4.6) ----------
+# ---------- Quét bài mới Tạp chí Ngân hàng (5.4.6, chấm liên quan 5.4.9) ----------
 # Trang danh mục thật của tapchinganhang.gov.vn (kiểm chứng trực
 # tiếp 21/12/2026: HTTP 200, link bài dạng <slug>-<id>.html kèm
 # title, trang bài có meta article:published_time). Tạp chí đăng
@@ -803,6 +803,124 @@ SCAN_CRITERIA = {
     "Tài sản số": ["tai san so", "tai san ma hoa", "stablecoin",
                    "tien ma hoa", "blockchain", "cbdc", "tien ky thuat so"],
 }
+
+# Chấm liên quan thật (5.4.9): khớp từ khóa chung chưa đủ. Tín hiệu
+# mạnh ở tiêu đề/trích đoạn mới đẩy Đọc ngay/Theo dõi; bài lễ nghi
+# bị loại, tín dụng cấp quỹ nhân dân/bán lẻ bị hạ tham khảo.
+CEREMONIAL_TERMS = [
+    "thu tri an", "tri an cong tac vien", "tri an ban doc",
+    "chuc mung nam moi", "le ky niem", "ky niem ngay thanh lap",
+    "gap mat dau xuan", "trao giai thuong", "phat dong cuoc thi",
+    "cuoc thi viet", "thu cam on",
+]
+STRONG_SIGNALS = [
+    ("Thanh khoản", "thanh khoản hệ thống/thị trường mở",
+     ["thanh khoan he thong", "lai suat lien ngan hang",
+      "thi truong mo", "omo", "du tru bat buoc", "bom tien",
+      "hut tien", "mua ngoai te", "ban ngoai te"]),
+    ("Kỳ vọng lãi suất", "lãi suất điều hành/chính sách tiền tệ",
+     ["lai suat dieu hanh", "chinh sach tien te",
+      "lai suat huy dong", "lai suat cho vay", "fomc",
+      "duong loi lai suat"]),
+    ("Tỷ giá", "tỷ giá/ngoại hối",
+     ["ty gia", "ti gia", "ngoai hoi", "usd/vnd",
+      "du tru ngoai hoi", "pha gia", "mat gia dong"]),
+    ("Tín dụng", "tín dụng/nợ xấu toàn hệ thống",
+     ["tang truong tin dung", "tin dung toan he thong",
+      "room tin dung", "no xau he thong", "ty le no xau",
+      "tin dung bat dong san", "cho vay margin"]),
+    ("Plumbing", "hạ tầng thanh toán/bù trừ/lưu ký",
+     ["thanh toan xuyen bien gioi", "ha tang thanh toan",
+      "iso 20022", "bu tru", "luu ky", "open api",
+      "ekyc phi cu tru", "tai khoan da tien te",
+      "he thong thanh toan"]),
+    ("Trung tâm tài chính quốc tế", "IFC/VIFC",
+     ["trung tam tai chinh quoc te", "vifc", "sandbox",
+      "dong von toan cau"]),
+    ("Tài sản số", "thí điểm tài sản mã hóa/stablecoin/CBDC",
+     ["thi diem thi truong tai san ma hoa", "tai san ma hoa",
+      "stablecoin", "cbdc", "tien ma hoa", "tai san so"]),
+]
+GENERIC_TERMS = {
+    "Thanh khoản": ["thanh khoan"],
+    "Kỳ vọng lãi suất": ["lai suat"],
+    "Tỷ giá": ["ty gia", "ngoai hoi"],
+    "Tín dụng": ["tin dung", "cho vay", "no xau", "rui ro tin dung"],
+    "Plumbing": ["thanh toan", "luu ky", "kyc", "ekyc"],
+    "Trung tâm tài chính quốc tế": ["trung tam tai chinh"],
+    "Tài sản số": ["tai san so", "blockchain", "tien ky thuat so"],
+}
+RELEVANCE_PENALTIES = [
+    (["quy tin dung nhan dan", "qtdnd"], 42,
+     "chỉ ở cấp quỹ tín dụng nhân dân, chưa cho thấy tín dụng/lãi suất toàn hệ thống"),
+    (["di san", "trang an", "tin dung xanh", "tai chinh xanh"], 30,
+     "chủ đề xanh/di sản hẹp, chưa chạm dòng tiền hệ thống"),
+    (["thanh toan bang the", "the ngan hang"], 18,
+     "thanh toán thẻ bán lẻ/pháp lý thẻ, chưa phải plumbing hệ thống"),
+    (["cam co", "the chap", "hoan thien phap luat"], 18,
+     "pháp lý bảo đảm hẹp, chưa cho thấy tín dụng toàn hệ thống đổi hướng"),
+    (["the he z", "tu bao ve truoc rui ro"], 16,
+     "góc người dùng cá nhân, tín hiệu chính sách còn gián tiếp"),
+    (["hoc may", "khach hang ca nhan"], 10,
+     "mô hình rủi ro bán lẻ, chưa phải tín dụng toàn hệ thống"),
+    (["chuyen doi so ngan hang", "san pham, dich vu ngan hang"], 8,
+     "chuyển đổi số/sản phẩm ngân hàng còn chung chung"),
+]
+RELEVANCE_MAIN_MIN = 20
+RELEVANCE_REPORT_MIN = 28
+
+
+def assess_relevance(title: str, excerpt: str, criteria: list) -> dict:
+    """Điểm 0..100 + ưu tiên + lý do, gương của narrativeStore.ts."""
+    title_f = fold(title or "")
+    excerpt_f = fold(excerpt or "")
+    if any(t in title_f or t in excerpt_f for t in CEREMONIAL_TERMS):
+        return {"score": 0, "priority": "reference",
+                "primary_topic": "Lễ nghi", "ceremonial": True,
+                "reason": "Bài lễ nghi/tri ân, không liên quan dòng tiền."}
+    score = 0
+    hits = []
+    for topic, label, terms in STRONG_SIGNALS:
+        in_title = any(t in title_f for t in terms)
+        in_excerpt = any(t in excerpt_f for t in terms)
+        if not in_title and not in_excerpt:
+            continue
+        points = (34 if in_title else 0) + (16 if in_excerpt else 0)
+        score += points
+        hits.append((points, topic, label))
+    hit_topics = {topic for _, topic, _ in hits}
+    for topic in criteria:
+        if topic in hit_topics:
+            continue
+        terms = GENERIC_TERMS.get(topic, [])
+        if any(t in title_f for t in terms):
+            score += 10
+        elif any(t in excerpt_f for t in terms):
+            score += 4
+    penalties = [(points, reason) for terms, points, reason
+                 in RELEVANCE_PENALTIES
+                 if any(t in title_f or t in excerpt_f for t in terms)]
+    score -= sum(points for points, _ in penalties)
+    score = max(0, min(100, score))
+    priority = ("now" if score >= 55 else
+                "watch" if score >= RELEVANCE_REPORT_MIN else "reference")
+    hits.sort(reverse=True)
+    if priority == "reference" and penalties:
+        reason = f"Để tham khảo: {penalties[0][1]}."
+    elif hits:
+        labels = " + ".join(label for _, _, label in hits[:2])
+        reason = (f"Chạm trực tiếp {labels}; đáng đọc để đối chiếu "
+                  "cụm liên quan và điều kiện bác bỏ.")
+    else:
+        reason = ("Chỉ khớp từ khóa chung, chưa thấy tín hiệu "
+                  "dòng tiền hệ thống.")
+    return {
+        "score": score, "priority": priority,
+        "primary_topic": hits[0][1] if hits else
+        (criteria[0] if criteria else "Thông tin"),
+        "ceremonial": False, "reason": reason,
+    }
+
 SCAN_MAX_FETCH = int(os.environ.get("NARRATIVE_SCAN_MAX", "40"))
 SCAN_MAX_ATTACH = 20
 SCAN_SEEN_CAP = 800
@@ -853,10 +971,25 @@ def article_meta(url: str, listing_title: str) -> dict:
     haystack = fold(slug.replace("-", " ") + " " + title)
     criteria = [name for name, keys in SCAN_CRITERIA.items()
                 if any(k in haystack for k in keys)]
+    relevance = assess_relevance(title, excerpt, criteria)
+    if relevance["ceremonial"]:
+        criteria = []
+    else:
+        excerpt_f = fold(excerpt)
+        for topic, _label, terms in STRONG_SIGNALS:
+            if topic not in criteria and any(
+                    t in excerpt_f for t in terms):
+                criteria.append(topic)
+        relevance = assess_relevance(title, excerpt, criteria)
     return {
         "url": url, "title": title, "date": published,
         "criteria": criteria, "excerpt": excerpt,
         "cluster_id": cluster_for(criteria, haystack),
+        "relevance_score": relevance["score"],
+        "relevance_priority": relevance["priority"],
+        "relevance_reason": relevance["reason"],
+        "primary_topic": relevance["primary_topic"],
+        "ceremonial": relevance["ceremonial"],
     }
 
 
@@ -1013,8 +1146,11 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             latest = {"title": art["title"], "date": art["date"],
                       "url": art["url"]}
 
-    matched = [a for a in fetched if a["criteria"]]
-    matched.sort(key=lambda a: a["date"], reverse=True)
+    matched = [a for a in fetched
+               if a["criteria"] and not a.get("ceremonial")
+               and a.get("relevance_score", 0) >= RELEVANCE_MAIN_MIN]
+    matched.sort(key=lambda a: (a.get("relevance_score", 0),
+                                a["date"]), reverse=True)
     by_id = {e.get("id"): e for e in events}
     attached = 0
     lines = []
@@ -1031,8 +1167,9 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "actor": "Quét tự động — Tạp chí Ngân hàng",
             "title": art["title"],
             "url": art["url"],
-            "phrase": ", ".join(art["criteria"]),
-            "change": "Bài đạt tiêu chí phát hiện khi quét "
+            "phrase": ", ".join(art["criteria"])
+            + f" · liên quan {art.get('relevance_score', 0)}/100",
+            "change": "Bài đủ liên quan phát hiện khi quét "
                       "tapchinganhang.gov.vn; chưa phân tích ẩn ý, "
                       "chờ đọc sâu nếu cụm dày lên.",
             "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata "
@@ -1055,6 +1192,9 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "stage": "scan", "url": art["url"], "title": art["title"],
             "date": art["date"], "criteria": art["criteria"],
             "status": "new-article", "excerpt": art["excerpt"],
+            "relevance_score": art.get("relevance_score"),
+            "relevance_priority": art.get("relevance_priority"),
+            "relevance_reason": art.get("relevance_reason"),
         }, ensure_ascii=False))
 
     latest_text = ddmmyyyy(latest.get("date") or "") or "chưa rõ"
@@ -1063,7 +1203,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         message = (
             f"Lượt quét nền {vn_stamp(now)} giờ VN: ghi nhận "
             f"{len(listed)} bài trên trang danh mục, "
-            f"{len(matched)} bài đạt tiêu chí chưa có trong kho"
+            f"{len(matched)} bài đủ liên quan chưa có trong kho"
             + (f", đã gắn {attached} bài vào cụm" if attached else "")
             + (f"; còn {pending} bài cũ chờ ghi nhận ở lượt sau"
                if pending else "")
@@ -1075,7 +1215,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             f"Đã quét tapchinganhang.gov.vn {vn_stamp(now)} giờ VN: "
             + (f"còn {pending} bài chưa ghi nhận được trong lượt này, "
                "lượt sau quét tiếp; " if pending else
-               "chưa có bài mới đạt tiêu chí từ lần kiểm tra trước; ")
+               "chưa có bài mới đủ liên quan từ lần kiểm tra trước; ")
             + f"bài mới nhất trên tạp chí ngày {latest_text} — tạp chí "
             "đăng theo số, không phải kho chết.")
     elif not matched:
@@ -1086,7 +1226,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
     else:
         message = (
             f"Đã quét {vn_stamp(now)} giờ VN: {len(fetched)} bài mới "
-            f"từ lần kiểm tra trước, {len(matched)} bài đạt tiêu chí"
+            f"từ lần kiểm tra trước, {len(matched)} bài đủ liên quan"
             + (f", đã gắn {attached} bài vào cụm/timeline" if attached
                else "")
             + f"; bài mới nhất trên tạp chí ngày {latest_text}.")
@@ -1100,7 +1240,30 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "criteria": a["criteria"], "cluster_id": a["cluster_id"],
         "excerpt": a.get("excerpt", ""),
         "detected_at": now, "baseline": baseline,
+        "relevance_score": a.get("relevance_score"),
+        "relevance_priority": a.get("relevance_priority"),
+        "relevance_reason": a.get("relevance_reason"),
+        "primary_topic": a.get("primary_topic"),
     } for a in matched[:20]]
+    prev_recent = []
+    for art in prev_scan.get("recent_articles") or []:
+        if not isinstance(art, dict):
+            continue
+        rel = assess_relevance(
+            art.get("title", ""), art.get("excerpt", ""),
+            art.get("criteria") or [])
+        if rel["ceremonial"] or rel["score"] < RELEVANCE_MAIN_MIN:
+            continue
+        prev_recent.append({
+            **art,
+            "relevance_score": art.get("relevance_score", rel["score"]),
+            "relevance_priority": art.get(
+                "relevance_priority", rel["priority"]),
+            "relevance_reason": art.get(
+                "relevance_reason", rel["reason"]),
+            "primary_topic": art.get(
+                "primary_topic", rel["primary_topic"]),
+        })
     cluster_attached = {}
     for a in matched[:SCAN_MAX_ATTACH]:
         if a["cluster_id"]:
@@ -1120,8 +1283,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "pending_count": max(0, len(unseen) - len(fetched)),
         "latest_article": latest or None,
         "new_articles": fresh_report,
-        "recent_articles": merge_scan_recent(
-            prev_scan.get("recent_articles") or [], fresh_report),
+        "recent_articles": merge_scan_recent(prev_recent, fresh_report),
+        "relevance_version": 1,
         "cluster_attached": cluster_attached,
         "prev_matched_count": prev_scan.get("matched_count"),
         "prev_new_count": prev_scan.get("new_count"),
