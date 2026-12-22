@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T14:52:04Z",
-  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/51087568813",
+  "generated_at": "2026-12-22T22:43:54Z",
+  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/51189484677",
   "consecutive_failures": 0,
   "log": [
     "Shiller CAPE: ok (số ngày 2026-12-01)",
     "GDPNow Atlanta Fed: ok (số ngày —)",
     "Trần nợ (DTS Table III-C): ok (số ngày —)",
-    "Đấu giá Kho bạc + buyback: ok (số ngày 2026-12-10)"
+    "Đấu giá Kho bạc + buyback: ok (số ngày 2026-12-22)"
   ],
   "items": [
     {
@@ -16,7 +16,7 @@
       "status": "ok",
       "source": "Robert J. Shiller, ie_data.xls qua shillerdata.com",
       "source_url": "https://shillerdata.com/",
-      "fetched_at": "2026-12-22T14:52:02Z",
+      "fetched_at": "2026-12-22T22:43:52Z",
       "note": "Tháng hiện tại là provisional (tháng chưa kết thúc, giá/CPI ước tính; tín hiệu định giá dùng CAPE trễ 2 tháng nên không dùng số provisional này). Kiểm tra chéo tính lại từ Real Price / trung bình Real Earnings 117 tháng: 38.23×, chênh -0.26% so với cột CAPE.",
       "data": {
         "value": 38.33,
@@ -7049,7 +7049,7 @@
       "status": "ok",
       "source": "Atlanta Fed GDPNow, RealGDPTrackingSlides.pdf",
       "source_url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/RealGDPTrackingSlides.pdf",
-      "fetched_at": "2026-12-22T14:52:02Z",
+      "fetched_at": "2026-12-22T22:43:53Z",
       "note": "Model nowcast (ước tính cơ học từ dữ liệu đã công bố), không phải forecast chính thức của Atlanta Fed hay FOMC.",
       "data": {
         "value": 1.5,
@@ -7090,13 +7090,13 @@
       "status": "ok",
       "source": "Daily Treasury Statement Table III-C qua FiscalData API",
       "source_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit",
-      "fetched_at": "2026-12-22T14:52:03Z",
+      "fetched_at": "2026-12-22T22:43:53Z",
       "note": "Khoảng trống = trần luật định − nợ tính vào trần. Ngày chạm trần phụ thuộc tốc độ vay, không phải X-date chính thức.",
       "data": {
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "limitT": 41.104,
-        "subjectT": 40.656,
-        "roomB": 448.5,
+        "subjectT": 40.666,
+        "roomB": 437.7,
         "usedPct": 98.9
       },
       "data_date": null
@@ -7107,10 +7107,24 @@
       "status": "ok",
       "source": "TreasuryDirect auction results + Treasury tentative buyback schedule",
       "source_url": "https://www.treasurydirect.gov/auctions/auction-query/",
-      "fetched_at": "2026-12-22T14:52:04Z",
+      "fetched_at": "2026-12-22T22:43:54Z",
       "note": "Bid-to-cover/indirects/directs/dealer lấy trực tiếp TreasuryDirect. Auction tail cần lợi suất when-issued lúc đóng thầu — TreasuryDirect không công bố nên máy ghi tail trống, không bịa; thay vào đó máy ghi phân tán high−median yield (điểm cơ bản) làm proxy độ yếu phiên, ghi rõ không phải tail. Buyback là lịch tentative, Kho bạc xác nhận từng phiên trước 1 ngày làm việc.",
       "data": {
         "auctions": [
+          {
+            "date": "2026-12-22",
+            "term": "19-Year 11-Month",
+            "type": "Bond",
+            "offeringB": 13.0,
+            "highYield": 5.44,
+            "medianYield": 5.39,
+            "highMedianBp": 5.0,
+            "btc": 2.8,
+            "indirectPct": 61.6,
+            "directPct": 32.2,
+            "dealerPct": 6.3,
+            "tailBp": null
+          },
           {
             "date": "2026-12-10",
             "term": "29-Year 11-Month",
@@ -7180,20 +7194,6 @@
             "directPct": 36.7,
             "dealerPct": 9.0,
             "tailBp": null
-          },
-          {
-            "date": "2026-11-23",
-            "term": "2-Year",
-            "type": "Note",
-            "offeringB": 69.0,
-            "highYield": 4.7,
-            "medianYield": 4.65,
-            "highMedianBp": 5.0,
-            "btc": 2.65,
-            "indirectPct": 51.5,
-            "directPct": 38.1,
-            "dealerPct": 10.4,
-            "tailBp": null
           }
         ],
         "buybackNext": [
@@ -7253,7 +7253,7 @@
           }
         ]
       },
-      "data_date": "2026-12-10"
+      "data_date": "2026-12-22"
     }
   ]
 }
