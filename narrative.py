@@ -1055,6 +1055,23 @@ def merge_scan_recent(existing: list, fresh: list,
     return out
 
 
+def classify_scan_articles(fetched: list, baseline_active: bool,
+                           prev_latest_date: str) -> list:
+    """Phân loại bài vừa tải: chỉ bài đăng mới hơn bài mới nhất
+    trước đó, ngoài lượt nền, mới là bài mới thật (badge/thông
+    báo). Bài cũ chưa thấy, bài không rõ ngày và mọi bài trong
+    lượt nền là ghi nhận bổ sung im lặng (5.5.0)."""
+    out = []
+    for art in fetched:
+        date = art.get("date") or ""
+        is_new = bool(
+            not baseline_active and date
+            and (not prev_latest_date or date > prev_latest_date))
+        out.append({**art, "is_new_publication": is_new,
+                    "silent_backfill": not is_new})
+    return out
+
+
 def scan_new_articles(data: dict, now: str) -> tuple:
     """Quét bài mới; trả (số bài đạt tiêu chí vừa gắn, dòng history).
 
@@ -1101,11 +1118,14 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         }
         return 0, []
     unseen = [u for u in listed if u not in known]
-    # Lượt nền còn tồn đọng (danh mục nhiều bài hơn trần tải một
-    # lượt) vẫn là lượt nền: không gọi bài cũ chưa kịp ghi nhận là
-    # "bài mới từ lần kiểm tra trước".
-    if prev_scan.get("baseline") and len(unseen) > SCAN_MAX_FETCH:
+    # Lượt nền kéo dài tới khi tồn đọng về 0, bất kể còn ít hơn
+    # trần tải một lượt (lỗi 21/12/2026: tồn đọng 35 <= 40 bị gọi
+    # sai thành 35 bài mới). Lượt nền chỉ kết thúc ở lượt không
+    # còn bài chưa ghi nhận; bài trong lượt nền luôn im lặng.
+    if prev_scan.get("baseline") and unseen:
         baseline = True
+    elif prev_scan.get("baseline") and not unseen:
+        baseline = False
     unseen.sort(
         key=lambda u: int(re.search(r"-(\d+)\.html$", u).group(1)),
         reverse=True)
@@ -1125,6 +1145,27 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         if art["url"] not in seen:
             seen.append(art["url"])
     data["scan_seen_urls"] = seen[-SCAN_SEEN_CAP:]
+    # Bài mới nhất TRƯỚC lượt này: mốc phân biệt bài mới thật với
+    # bài cũ tồn đọng, kể cả khi trạng thái cũ đã lỡ hết nền.
+    prev_latest_date = (prev_scan.get("latest_article") or {}).get("date") or ""
+    if not prev_latest_date:
+        for event in events:
+            for node in event.get("provenance", []):
+                if "tapchinganhang.gov.vn" not in (node.get("url") or ""):
+                    continue
+                m = re.search(r"(\d{2})/(\d{2})/(\d{4})",
+                              node.get("time") or "")
+                if m:
+                    cand = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+                    if cand > prev_latest_date:
+                        prev_latest_date = cand
+    fetched = classify_scan_articles(fetched, baseline, prev_latest_date)
+    pending_after = max(0, len(unseen) - len(fetched))
+    # Nền hoàn tất khi không còn bài chưa ghi nhận sau lượt này;
+    # bài của chính lượt nền vẫn im lặng, lượt sau mới tính mới.
+    baseline_complete = pending_after == 0
+    new_publications = [a for a in fetched if a["is_new_publication"]]
+    silent_backfill = [a for a in fetched if a["silent_backfill"]]
 
     # Bài mới nhất trên tạp chí: xét bài vừa tải, kết quả quét
     # trước và ngày các nút truy phả tapchinganhang đã biết.
@@ -1151,6 +1192,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
                and a.get("relevance_score", 0) >= RELEVANCE_MAIN_MIN]
     matched.sort(key=lambda a: (a.get("relevance_score", 0),
                                 a["date"]), reverse=True)
+    matched_new = [a for a in matched if a["is_new_publication"]]
+    matched_backfill = [a for a in matched if a["silent_backfill"]]
     by_id = {e.get("id"): e for e in events}
     attached = 0
     lines = []
@@ -1180,7 +1223,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         })
         event.setdefault("timeline", []).append({
             "date": ddmmyyyy(art["date"]) if art["date"] else "chưa rõ ngày",
-            "stage": "Bài mới",
+            "stage": "Bài mới" if art["is_new_publication"]
+                     else "Ghi nhận bổ sung",
             "label": art["title"][:160],
             "detail": "Quét tự động phát hiện; chạm tiêu chí "
                       + ", ".join(art["criteria"])
@@ -1191,7 +1235,11 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "checked_at": now, "event_id": art["cluster_id"],
             "stage": "scan", "url": art["url"], "title": art["title"],
             "date": art["date"], "criteria": art["criteria"],
-            "status": "new-article", "excerpt": art["excerpt"],
+            "status": "new-article" if art["is_new_publication"]
+                      else "backfill-article",
+            "is_new_publication": art["is_new_publication"],
+            "silent_backfill": art["silent_backfill"],
+            "excerpt": art["excerpt"],
             "relevance_score": art.get("relevance_score"),
             "relevance_priority": art.get("relevance_priority"),
             "relevance_reason": art.get("relevance_reason"),
@@ -1199,37 +1247,35 @@ def scan_new_articles(data: dict, now: str) -> tuple:
 
     latest_text = ddmmyyyy(latest.get("date") or "") or "chưa rõ"
     if baseline:
-        pending = max(0, len(unseen) - len(fetched))
         message = (
             f"Lượt quét nền {vn_stamp(now)} giờ VN: ghi nhận "
             f"{len(listed)} bài trên trang danh mục, "
             f"{len(matched)} bài đủ liên quan chưa có trong kho"
             + (f", đã gắn {attached} bài vào cụm" if attached else "")
-            + (f"; còn {pending} bài cũ chờ ghi nhận ở lượt sau"
-               if pending else "")
+            + (f"; còn {pending_after} bài cũ chờ ghi nhận ở lượt sau, "
+               "vẫn là lượt nền" if pending_after
+               else "; tồn đọng đã về 0, nền hoàn tất từ lượt sau")
             + f"; bài mới nhất trên tạp chí ngày {latest_text}. "
-            "Ghi nhận xong nền, số bài mới tính từ lần kiểm tra trước.")
-    elif not fetched:
-        pending = max(0, len(unseen) - len(fetched))
+            "Bài trong lượt nền không tính bài mới, không badge/thông báo.")
+    elif new_publications:
         message = (
-            f"Đã quét tapchinganhang.gov.vn {vn_stamp(now)} giờ VN: "
-            + (f"còn {pending} bài chưa ghi nhận được trong lượt này, "
-               "lượt sau quét tiếp; " if pending else
-               "chưa có bài mới đủ liên quan từ lần kiểm tra trước; ")
-            + f"bài mới nhất trên tạp chí ngày {latest_text} — tạp chí "
-            "đăng theo số, không phải kho chết.")
-    elif not matched:
-        message = (
-            f"Đã quét {vn_stamp(now)} giờ VN: {len(fetched)} bài mới "
-            "từ lần kiểm tra trước nhưng chưa bài nào đạt 7 tiêu "
-            f"chí; bài mới nhất trên tạp chí ngày {latest_text}.")
+            f"Đã quét {vn_stamp(now)} giờ VN: {len(new_publications)} bài "
+            "đăng mới hơn bài mới nhất trước đó"
+            + (f", {len(matched_new)} bài đủ liên quan" if matched_new
+               else ", chưa bài nào đủ liên quan")
+            + (f"; ghi nhận bổ sung im lặng {len(silent_backfill)} bài cũ"
+               if silent_backfill else "")
+            + f"; bài mới nhất trên tạp chí ngày {latest_text}.")
     else:
         message = (
-            f"Đã quét {vn_stamp(now)} giờ VN: {len(fetched)} bài mới "
-            f"từ lần kiểm tra trước, {len(matched)} bài đủ liên quan"
-            + (f", đã gắn {attached} bài vào cụm/timeline" if attached
-               else "")
-            + f"; bài mới nhất trên tạp chí ngày {latest_text}.")
+            f"Đã quét tapchinganhang.gov.vn {vn_stamp(now)} giờ VN: "
+            "0 bài đăng mới hơn bài mới nhất trước đó"
+            + (f"; ghi nhận bổ sung im lặng {len(silent_backfill)} bài cũ "
+               "chưa thấy, không tính bài mới" if silent_backfill else "")
+            + (f"; còn {pending_after} bài chưa ghi nhận, lượt sau quét tiếp"
+               if pending_after else "")
+            + f"; bài mới nhất trên tạp chí ngày {latest_text} — tạp chí "
+            "đăng theo số, không phải kho chết.")
     # Báo cáo bài mới cho app (5.4.6): mỗi bài đạt tiêu chí mang giờ
     # phát hiện + cờ lượt nền; danh sách gần nhất tích lũy qua các
     # lượt để badge/báo cáo chưa đọc không mất khi app đóng vài
@@ -1244,7 +1290,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "relevance_priority": a.get("relevance_priority"),
         "relevance_reason": a.get("relevance_reason"),
         "primary_topic": a.get("primary_topic"),
-    } for a in matched[:20]]
+        "is_new_publication": True, "silent_backfill": False,
+    } for a in matched_new[:20]]
     prev_recent = []
     for art in prev_scan.get("recent_articles") or []:
         if not isinstance(art, dict):
@@ -1253,6 +1300,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             art.get("title", ""), art.get("excerpt", ""),
             art.get("criteria") or [])
         if rel["ceremonial"] or rel["score"] < RELEVANCE_MAIN_MIN:
+            continue
+        if art.get("silent_backfill") or art.get("is_new_publication") is False:
             continue
         prev_recent.append({
             **art,
@@ -1265,7 +1314,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
                 "primary_topic", rel["primary_topic"]),
         })
     cluster_attached = {}
-    for a in matched[:SCAN_MAX_ATTACH]:
+    for a in matched_new[:SCAN_MAX_ATTACH]:
         if a["cluster_id"]:
             cluster_attached[a["cluster_id"]] = (
                 cluster_attached.get(a["cluster_id"], 0) + 1)
@@ -1277,10 +1326,17 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "page_errors": page_errors[:3],
         "articles_listed": len(listed),
         "baseline": baseline,
-        "new_count": None if baseline else len(fetched),
+        "baseline_complete": baseline_complete,
+        "baseline_pending_count": pending_after if baseline else 0,
+        "prev_latest_article_date": prev_latest_date or None,
+        "new_count": None if baseline else len(new_publications),
+        "new_publication_count": len(new_publications),
+        "silent_backfill_count": len(silent_backfill),
         "matched_count": len(matched),
+        "new_matched_count": len(matched_new),
+        "matched_backfill_count": len(matched_backfill),
         "attached_count": attached,
-        "pending_count": max(0, len(unseen) - len(fetched)),
+        "pending_count": pending_after,
         "latest_article": latest or None,
         "new_articles": fresh_report,
         "recent_articles": merge_scan_recent(prev_recent, fresh_report),
