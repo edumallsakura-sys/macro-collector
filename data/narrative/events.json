@@ -1109,7 +1109,7 @@
  "generated_at": "2026-12-22T17:58:35.103829+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-22T17:58:35.103829+00:00",
+ "last_checked_at": "2026-12-23T00:46:13.533236+00:00",
  "scan_seen_urls": [
   "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
   "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
@@ -1228,7 +1228,7 @@
   "https://tapchinganhang.gov.vn/tac-dong-cua-chuyen-doi-so-den-kinh-doanh-ben-vung-tai-cac-ngan-hang-thuong-mai-co-phan-viet-nam-16503.html"
  ],
  "scan": {
-  "checked_at": "2026-12-22T17:58:35.103829+00:00",
+  "checked_at": "2026-12-23T00:46:13.533236+00:00",
   "source": "tapchinganhang.gov.vn",
   "pages_ok": 9,
   "pages_total": 9,
@@ -1469,7 +1469,7 @@
   "cluster_attached": {},
   "prev_matched_count": 0,
   "prev_new_count": 0,
-  "prev_checked_at": "2026-12-22T14:54:03.399062+00:00",
-  "message": "Đã quét tapchinganhang.gov.vn 00:58 23/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết."
+  "prev_checked_at": "2026-12-22T17:58:35.103829+00:00",
+  "message": "Đã quét tapchinganhang.gov.vn 07:46 23/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết."
  }
 }
