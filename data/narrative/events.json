@@ -273,11 +273,11 @@
      "change": "Bài sớm nhất trong cụm đo được: đóng khung vị thế, chưa lộ trình kỹ thuật.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, đọc ẩn ý.",
      "limit": "Là bài sớm nhất trong 7 bài đã đo, không khẳng định là bài đầu tiên toàn internet.",
-     "sha256": "3d9c0445ee5e3fb7f2f09ec0c08fb386f1a4660401aa947bd1963a78318076a3",
+     "sha256": "6148bc829e77154bc53972004b44d1c1fbf50e3b09e68a50b8d2c49747eb769b",
      "seen_title": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu",
-     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu --> --> Thứ ba 22/12/2026 03:14 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàn",
+     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu --> --> Thứ năm 24/12/2026 05:52 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hà",
      "last_status": "ok",
-     "last_checked_at": "2026-12-21T20:14:54.383396+00:00"
+     "last_checked_at": "2026-12-23T22:52:22.521728+00:00"
     },
     {
      "stage": "analysis",
@@ -289,11 +289,11 @@
      "change": "Thêm lộ trình 3 giai đoạn và điều kiện rủi ro — phần quyết định tốc độ tiền thật.",
      "reliability": "Tầng 2 — phân tích chuyên môn, không phải văn bản điều hành.",
      "limit": "Lộ trình là đề xuất của tác giả, chưa phải cam kết chính thức có mốc pháp lý.",
-     "sha256": "23665198999b6a8a4b84078aaa009e4c5ebb7a0f2462e952f4e5831c74dc9387",
+     "sha256": "2c5a9f84731ef092eef81d7ac3a44c545bdd1530f90c347d58a89d8e0f67ee1f",
      "seen_title": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam",
-     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam --> --> Thứ ba 22/12/2026 21:51 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách ",
+     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam --> --> Thứ năm 24/12/2026 05:52 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách",
      "last_status": "ok",
-     "last_checked_at": "2026-12-22T14:51:49.276022+00:00"
+     "last_checked_at": "2026-12-23T22:52:22.521728+00:00"
     },
     {
      "stage": "repost",
@@ -1081,11 +1081,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam --> --> Thứ năm 24/12/2026 00:55 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân ",
-     "sha256": "f99059391259958cb3e0d30e37616326525ee4d5e56f36eabeb4daa71c15a2e3",
+     "excerpt": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam --> --> Thứ năm 24/12/2026 05:53 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân ",
+     "sha256": "09255e19abeb5fc8bd64c6c8bf7cb22c820771cdeea3274b06847068e117e9a7",
      "seen_title": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-23T17:54:09.187831+00:00"
+     "last_checked_at": "2026-12-23T22:52:22.521728+00:00"
     },
     {
      "stage": "scan",
@@ -1097,19 +1097,19 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Từ hệ thống thanh toán truyền thống đến tài sản kỹ thuật số: Cách tiếp cận từ Đạo luật về Hiện đại hóa hệ thống thanh toán năm 2025 của Úc --> --> Thứ năm 24/12/2026 00:55 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nư",
-     "sha256": "39a913ceff9643f75908815c0c7fac28b56f8b8baba8c65555a246f0269f5388",
+     "excerpt": "Từ hệ thống thanh toán truyền thống đến tài sản kỹ thuật số: Cách tiếp cận từ Đạo luật về Hiện đại hóa hệ thống thanh toán năm 2025 của Úc --> --> Thứ năm 24/12/2026 05:53 ISSN 2815 - 6056 Đọc ấn phẩm in Tiêu điểm --> | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đu",
+     "sha256": "fb4fb51d7f80b192c1b168ce78c06da6139195fb1f44f6b12dbb852cb648a53d",
      "seen_title": "Từ hệ thống thanh toán truyền thống đến tài sản kỹ thuật số: Cách tiếp cận từ Đạo luật về Hiện đại hóa hệ thống thanh toán năm 2025 của Úc",
      "last_status": "ok",
-     "last_checked_at": "2026-12-23T17:54:09.187831+00:00"
+     "last_checked_at": "2026-12-23T22:52:22.521728+00:00"
     }
    ]
   }
  ],
- "generated_at": "2026-12-23T17:54:09.187831+00:00",
+ "generated_at": "2026-12-23T22:52:22.521728+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-23T17:54:09.187831+00:00",
+ "last_checked_at": "2026-12-23T22:52:22.521728+00:00",
  "scan_seen_urls": [
   "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
   "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
@@ -1228,7 +1228,7 @@
   "https://tapchinganhang.gov.vn/tac-dong-cua-chuyen-doi-so-den-kinh-doanh-ben-vung-tai-cac-ngan-hang-thuong-mai-co-phan-viet-nam-16503.html"
  ],
  "scan": {
-  "checked_at": "2026-12-23T17:54:09.187831+00:00",
+  "checked_at": "2026-12-23T22:52:22.521728+00:00",
   "source": "tapchinganhang.gov.vn",
   "pages_ok": 9,
   "pages_total": 9,
@@ -1469,7 +1469,7 @@
   "cluster_attached": {},
   "prev_matched_count": 0,
   "prev_new_count": 0,
-  "prev_checked_at": "2026-12-23T12:43:12.818580+00:00",
-  "message": "Đã quét tapchinganhang.gov.vn 00:54 24/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết."
+  "prev_checked_at": "2026-12-23T17:54:09.187831+00:00",
+  "message": "Đã quét tapchinganhang.gov.vn 05:52 24/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết."
  }
 }
