@@ -965,6 +965,142 @@ def assess_relevance(title: str, excerpt: str, criteria: list) -> dict:
         "ceremonial": False, "reason": reason,
     }
 
+# ---------- Cổng sự kiện thật (5.6.5, lỗi máy thật 24/12/2026) ----------
+# Trang chỉ mục/menu/tổng hợp (All Regulations, cổng SCOOS/SLOOS,
+# Beige Book default...) không phải sự kiện: không có ngày công bố,
+# không có thay đổi cụ thể, "sự thật" trích ra chỉ là menu. Trang
+# như vậy chỉ được dùng làm cổng tìm văn bản/kỳ cụ thể, không bao
+# giờ thành mục trọng yếu, không chấm Đọc ngay. Ngày hiệu lực cũ
+# (vd 22/01/2018) không biến trang cũ thành tin mới; luật chỉ giữ
+# mức cao khi là văn bản cụ thể có thay đổi mới hoặc mốc tương lai
+# (hạn góp ý/hiệu lực sắp tới).
+INDEX_PAGE_PATHS = {
+    "/supervisionreg/reglisting.htm",
+    "/supervisionreg/reghist.htm",
+    "/supervisionreg/regabout.htm",
+    "/supervisionreg/legalinterpretations/legalinterpretations.htm",
+    "/data/scoos.htm",
+    "/data/sloos.htm",
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/beigebook/default.htm",
+    "/releases/z1/release-dates.htm",
+    "/releases/g19/default.htm",
+    "/newsevents/pressreleases.htm",
+    "/newsevents/speeches.htm",
+    "/newsevents/testimony.htm",
+}
+INDEX_TITLE_PATTERNS = (
+    "all regulations", "regulatory amendments", "about regulations",
+    "senior credit officer opinion survey on dealer financing terms",
+    "senior loan officer opinion survey on bank lending practices",
+)
+
+
+def is_index_page(url: str, title: str = "") -> bool:
+    """Trang chỉ mục/menu/tổng hợp, không phải văn bản/sự kiện cụ thể."""
+    path = urllib.parse.urlparse((url or "").strip()).path.lower()
+    path = re.sub(r"/+$", "", path) or "/"
+    if path in INDEX_PAGE_PATHS or path == "/":
+        return True
+    if re.search(r"/(index|listing|reglisting|default)\.html?$", path) \
+            and not re.search(
+                r"/(current|releases/(h41|g17|g19|z1))/", path + "/"):
+        # default.htm của kỳ số liệu hiện hành (Z.1/G.19 current)
+        # là kỳ cụ thể; default/index còn lại là cổng chỉ mục.
+        if "/releases/z1/default" not in path:
+            return True
+    title_f = fold(title or "")
+    title_f = re.sub(r"^the fed ", "", title_f).strip()
+    if title_f in INDEX_TITLE_PATTERNS:
+        return True
+    if any(p == title_f for p in INDEX_TITLE_PATTERNS):
+        return True
+    return False
+
+
+def _days_between(earlier: str, later: str):
+    try:
+        a = datetime.fromisoformat(earlier[:10]).date()
+        b = datetime.fromisoformat(later[:10]).date()
+    except (ValueError, TypeError):
+        return None
+    return (b - a).days
+
+
+def has_future_milestone(law_status: str, effective_date: str,
+                         comments_close: str, today: str) -> bool:
+    """Mốc tương lai thật: hạn góp ý sắp tới, hoặc hiệu lực sắp tới
+    của văn bản dự thảo/sắp hiệu lực. Hiệu lực đã qua không tính."""
+    if comments_close and comments_close >= today:
+        return True
+    return bool(effective_date and effective_date >= today
+                and law_status in ("draft", "upcoming"))
+
+
+def apply_event_gate(score: int, date: str, is_new: bool,
+                     law_status: str, effective_date: str,
+                     comments_close: str, today: str) -> tuple:
+    """Chặn điểm theo sự kiện thật. Trả (điểm, lý_do_hạ_nếu_có).
+
+    - Mốc luật tương lai hoặc mục mới đăng thật: giữ điểm.
+    - Không ngày công bố: tối đa Theo dõi (54), không Đọc ngay.
+    - Ngày đăng quá 120 ngày, không mốc tương lai: tối đa 19
+      (tham khảo, rời danh sách chính) — hiệu lực cũ không cứu.
+    - Ngày đăng 22–120 ngày và không phải mới đăng: tối đa 54.
+    - Trong 21 ngày: giữ điểm (sự thật gần, kể cả mục nền mới nạp).
+    """
+    if has_future_milestone(law_status, effective_date,
+                             comments_close, today):
+        return score, ""
+    if not date:
+        if score > 54:
+            return 54, ("Chưa rõ ngày công bố nên không chấm Đọc ngay; "
+                        "chỉ theo dõi tới khi có văn bản/ngày cụ thể.")
+        return score, ""
+    if is_new:
+        return score, ""
+    age = _days_between(date, today)
+    if age is None:
+        return min(score, 54), "Ngày công bố không đọc được, hạ xuống theo dõi."
+    if age > 120:
+        if score > 19:
+            return 19, (f"Văn bản ngày {ddmmyyyy(date)} đã cũ, không có "
+                        "thay đổi/mốc tương lai mới nên không phải tin "
+                        "trọng yếu hiện tại.")
+        return score, ""
+    if age > 21 and score > 54:
+        return 54, (f"Văn bản ngày {ddmmyyyy(date)} không phải mới đăng "
+                    "ở lượt này nên tối đa Theo dõi, không Đọc ngay.")
+    return score, ""
+
+
+def normalize_law_status(law_status: str, effective_date: str,
+                         today: str) -> str:
+    """Dự thảo mà hiệu lực đã qua là mâu thuẫn (trang chỉ mục cũ):
+    hiệu lực cũ thắng, trạng thái là đang thực thi."""
+    if law_status == "draft" and effective_date \
+            and effective_date < today:
+        return "in_force"
+    if law_status == "upcoming" and effective_date \
+            and effective_date < today:
+        return "in_force"
+    return law_status
+
+
+def event_rank_key(art: dict, today: str) -> tuple:
+    """Xếp lại theo sự thật mới + ảnh hưởng thật: mới đăng thật và
+    mốc luật tương lai lên trước, rồi điểm, rồi ngày đăng."""
+    return (
+        1 if art.get("is_new_publication") else 0,
+        1 if has_future_milestone(
+            art.get("law_status") or "",
+            art.get("effective_date") or "",
+            art.get("comments_close") or "", today) else 0,
+        art.get("relevance_score") or 0,
+        art.get("date") or "",
+    )
+
+
 SCAN_MAX_FETCH = int(os.environ.get("NARRATIVE_SCAN_MAX", "40"))
 SCAN_MAX_ATTACH = 20
 SCAN_SEEN_CAP = 800
@@ -1447,8 +1583,13 @@ FED_DIRECT_FEEDS = [
      "https://www.federalreserve.gov/feeds/feds_notes.xml"),
 ]
 # Trang báo cáo gốc: nội dung đổi (hash mới) mới là kỳ mới; cùng
-# hash là trùng, không badge lại. Beige Book theo link tóm tắt mới
-# nhất trên trang chỉ mục.
+# hash là trùng, không badge lại. Beige Book/SCOOS/SLOOS: trang
+# cổng chỉ là chỉ mục, phải theo link kỳ mới nhất có ngày cụ thể
+# (5.6.5). All Regulations (reglisting.htm) đã BỎ khỏi danh sách
+# mục: đó là trang menu chỉ mục, không phải văn bản luật — lỗi máy
+# thật 24/12/2026 chấm nó Đọc ngay 85/100 với "sự thật" là menu và
+# hiệu lực cũ 22/01/2018. Quy định cụ thể vào qua RSS press_bcreg
+# + Federal Register (văn bản có trạng thái/mốc tương lai).
 FED_DIRECT_REPORTS = [
     ("h41", "Factors Affecting Reserve Balances (H.4.1)",
      "https://www.federalreserve.gov/releases/h41/current/"),
@@ -1459,9 +1600,6 @@ FED_DIRECT_REPORTS = [
     ("beige_book", "Beige Book",
      "https://www.federalreserve.gov/monetarypolicy/publications/"
      "beige-book-default.htm"),
-    ("capital_liquidity_rule",
-     "All Regulations — tương đương FRRS Update",
-     "https://www.federalreserve.gov/supervisionreg/reglisting.htm"),
     ("release_data", "Industrial Production (G.17)",
      "https://www.federalreserve.gov/releases/g17/current/"),
     ("sloos", "Senior Loan Officer Opinion Survey (SLOOS)",
@@ -1469,6 +1607,12 @@ FED_DIRECT_REPORTS = [
     ("release_data", "Consumer Credit (G.19)",
      "https://www.federalreserve.gov/releases/g19/current/"),
 ]
+# Cổng chỉ mục -> mẫu link kỳ cụ thể mới nhất trên chính trang cổng.
+FED_REPORT_INDEX_RESOLVERS = {
+    "beige_book": r"beigebook(\d{6})-summary\.htm",
+    "scoos": r"data/scoos/scoos-(\d{6})\.htm",
+    "sloos": r"data/sloos/sloos-(\d{6})\.htm",
+}
 FED_DIRECT_MAX_ATTACH = 3
 FED_DIRECT_MAX_ATTACH_BYTES = 5_000_000
 FED_DIRECT_MAX_FETCH = 18
@@ -1819,6 +1963,30 @@ def _period_of(subject: str, text: str, date: str) -> str:
     return m.group(1) if m else (f"công bố {date}" if date else "chưa rõ kỳ")
 
 
+def _release_date_of(title: str, text: str, url: str = "") -> str:
+    """Ngày công bố/kỳ thật của văn bản Fed: Release Date trong văn
+    bản, ngày trong tiêu đề, kỳ YYYYMM trong URL khảo sát/Beige
+    Book. Không suy ngày quét thành ngày đăng (5.6.5)."""
+    hay = title + " " + (text or "")
+    m = re.search(
+        r"release date\s*\*?\s*:?\s*([A-Z][a-z]+ \d{1,2}, \d{4})",
+        hay, re.I)
+    if m:
+        return parse_pub_date(m.group(1))
+    m = re.search(r"for release[^.]{0,80}?([A-Z][a-z]+ \d{1,2}, \d{4})",
+                  hay, re.I)
+    if m:
+        return parse_pub_date(m.group(1))
+    found = parse_pub_date(_period_of(title, text, ""))
+    if found:
+        return found
+    m = re.search(r"(?:scoos|sloos|beigebook)-?(\d{4})(\d{2})", url or "",
+                  re.I)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-01"
+    return ""
+
+
 def _effective_of(text: str) -> str:
     m = re.search(r"effective (?:on )?([A-Z][a-z]+ \d{1,2}, \d{4})",
                   text or "", re.I)
@@ -1935,10 +2103,18 @@ def deep_read_fed(category: str, subject: str, text: str,
     law_status = ""
     if category == "capital_liquidity_rule":
         low = full.lower()
-        law_status = ("draft" if "proposed rule" in low
-                      or "request for comment" in low else
-                      "upcoming" if effective and effective > date
-                      else "enacted")
+        # Hiệu lực đã qua thắng chữ "proposed" còn sót trong văn bản
+        # (5.6.5: không ghi Dự thảo kèm hiệu lực 2018). Dự thảo chỉ
+        # khi chưa có hiệu lực quá khứ; sắp hiệu lực khi mốc ở tương
+        # lai so với ngày văn bản.
+        if effective and date and effective <= date:
+            law_status = "in_force"
+        elif "proposed rule" in low or "request for comment" in low:
+            law_status = "draft"
+        elif effective and date and effective > date:
+            law_status = "upcoming"
+        else:
+            law_status = "enacted"
     interpretation = (
         f"Giọng từ điển {tone['score']:+.1f} ({tone['label']})"
         if tone["score"] is not None else
@@ -2010,6 +2186,9 @@ def process_fed_direct_items(items: list, state: dict, now: str,
         host = urllib.parse.urlparse(url).netloc.lower()
         if host != "federalreserve.gov" and not host.endswith(
                 ".federalreserve.gov"):
+            counts["rejected"] += 1
+            continue
+        if is_index_page(url, item.get("title", "")):
             counts["rejected"] += 1
             continue
         category = item.get("category_hint") or classify_fed_doc(
@@ -2088,20 +2267,41 @@ def process_fed_direct_items(items: list, state: dict, now: str,
             except Exception:
                 meta["excerpt"] = "Chưa tải/trích được file đính kèm."
             attach_meta.append(meta)
-        date = item.get("date") or parse_pub_date(_period_of(
-            item.get("title", ""), original["text"], "")) or now[:10]
+        title = original.get("title") or item.get("title", "")
+        if is_index_page(url, title):
+            counts["rejected"] += 1
+            continue
+        # Ngày công bố/kỳ thật từ văn bản; không lấy ngày quét giả
+        # làm ngày đăng (5.6.5). Không rõ ngày thì để trống và cổng
+        # sự kiện hạ xuống tối đa Theo dõi.
+        date = item.get("date") or _release_date_of(
+            title, original["text"], url)
         prev_doc = docs.get(category)
         deep = deep_read_fed(category, item.get("title", ""),
                              original["text"], attach_texts,
                              date, prev_doc)
         label, axis, score, criteria = FED_CATEGORIES[category][:4]
-        is_new = bool(not baseline and (
+        is_new = bool(not baseline and date and (
             not prev_latest_date or date > prev_latest_date))
+        law_status = normalize_law_status(
+            deep["law_status"], deep["effective_date"], now[:10])
+        score, gate_note = apply_event_gate(
+            score, date, is_new, law_status,
+            deep["effective_date"], "", now[:10])
+        if score < RELEVANCE_MAIN_MIN:
+            counts["rejected"] += 1
+            docs[category] = {
+                "date": date, "url": url,
+                "tone_score": deep["tone_score"],
+                "terms": deep["terms"], "topics": deep["topics"],
+                "sha256": original.get("sha256", ""),
+            }
+            continue
         if is_new:
             counts["new_count"] += 1
         counts["matched"] += 1
         latest_date = max(latest_date, date)
-        title = original.get("title") or item.get("title", "")
+        deep["law_status"] = law_status
         art = {
             "title": title[:300], "date": date, "url": url,
             "criteria": criteria,
@@ -2111,19 +2311,22 @@ def process_fed_direct_items(items: list, state: dict, now: str,
             "original_excerpt": deep.get("original_excerpt", ""),
             "original_lang": "en",
             "relevance_score": score,
-            "relevance_priority": "now" if score >= 55 else "watch",
+            "relevance_priority": ("now" if score >= 55 else
+                                   "watch" if score >= RELEVANCE_REPORT_MIN
+                                   else "reference"),
             "relevance_reason": (
                 f"Quét trực tiếp {item.get('feed') or 'Fed'}: "
                 f"{label.lower()}; đã tải và đọc toàn văn gốc "
                 f"{deep['full_text_chars']} ký tự"
                 + (f" + {len(attach_texts)} file PDF đính kèm "
                    "trích được chữ" if attach_texts else "")
-                + ". Không qua mail, không qua bản xào."),
+                + ". Không qua mail, không qua bản xào."
+                + (f" {gate_note}" if gate_note else "")),
             "primary_topic": criteria[0] if criteria else "Kỳ vọng lãi suất",
             "source_id": "fed-direct",
             "source_name": "Fed trực tiếp → văn bản gốc",
             "source_tier": 1, "agency": deep["speaker"],
-            "axis": axis, "law_status": deep["law_status"],
+            "axis": axis, "law_status": law_status,
             "effective_date": deep["effective_date"],
             "comments_close": "",
             "detected_at": now, "baseline": baseline,
@@ -2145,7 +2348,8 @@ def process_fed_direct_items(items: list, state: dict, now: str,
                      "at": now},
                 ] + ([{"stage": "Hiệu lực/góp ý tới",
                        "at": deep["effective_date"]}]
-                     if deep["effective_date"] else []),
+                     if deep["effective_date"]
+                     and deep["effective_date"] >= now[:10] else []),
             },
         }
         articles.append(art)
@@ -2175,8 +2379,7 @@ def process_fed_direct_items(items: list, state: dict, now: str,
         "baseline": baseline, "latest_date": latest_date or None,
         "error": None, **counts,
     }
-    articles.sort(key=lambda a: (a["is_new_publication"],
-                                 a["relevance_score"], a["date"]),
+    articles.sort(key=lambda a: event_rank_key(a, now[:10]),
                   reverse=True)
     return articles[:12], summary, lines
 
@@ -2200,18 +2403,32 @@ def scan_fed_direct(data: dict, now: str) -> tuple:
     reports_ok = 0
     for category, title, url in FED_DIRECT_REPORTS:
         item_url = url
-        if category == "beige_book":
+        resolver = FED_REPORT_INDEX_RESOLVERS.get(category)
+        if resolver:
+            # Trang cổng là chỉ mục: chỉ theo link kỳ mới nhất có
+            # ngày; không tìm thấy kỳ cụ thể thì bỏ qua, không bao
+            # giờ đưa chính trang cổng vào danh sách mục (5.6.5).
             try:
                 raw = fetch_text(url)
-                found = re.findall(
-                    r"beigebook(\d{6})-summary\.htm", raw)
-                if found:
+                found = re.findall(resolver, raw, re.I)
+                if not found:
+                    errors.append(
+                        f"{title}: trang cổng không có link kỳ cụ thể")
+                    continue
+                latest = max(found)
+                if category == "beige_book":
                     item_url = ("https://www.federalreserve.gov/"
                                 "monetarypolicy/beigebook"
-                                f"{max(found)}-summary.htm")
+                                f"{latest}-summary.htm")
+                elif category == "scoos":
+                    item_url = ("https://www.federalreserve.gov/data/"
+                                f"scoos/scoos-{latest}.htm")
+                else:
+                    item_url = ("https://www.federalreserve.gov/data/"
+                                f"sloos/sloos-{latest}.htm")
                 reports_ok += 1
             except Exception as exc:
-                errors.append(f"Beige Book: {str(exc)[:120]}")
+                errors.append(f"{title}: {str(exc)[:120]}")
                 continue
         items.append({"title": title, "url": item_url, "date": "",
                       "excerpt": "", "feed": "Fed · báo cáo gốc",
@@ -2242,9 +2459,11 @@ def attach_fed_direct(data: dict, now: str, multi_matched: list,
     nông thì bản đã đọc sâu thắng, bản lan ghi spread."""
     direct_articles, summary, lines = scan_fed_direct(data, now)
     combined = dedupe_spread(list(multi_matched) + direct_articles)
-    combined.sort(key=lambda a: (
-        a.get("is_new_publication", False),
-        a.get("relevance_score", 0), a.get("date", "")), reverse=True)
+    combined = [a for a in combined
+                if not is_index_page(a.get("url", ""),
+                                     a.get("title", ""))]
+    combined.sort(key=lambda a: event_rank_key(a, now[:10]),
+                  reverse=True)
     statuses = list(multi_statuses)
     statuses.append({
         "id": "fed-direct", "name": "Fed trực tiếp → văn bản gốc",
@@ -2340,9 +2559,13 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                   - timedelta(days=120)).date().isoformat()
         for raw_item in items:
             item_date = raw_item.get("date") or ""
-            if item_date and item_date < cutoff and not (
-                    raw_item.get("effective_date")
-                    and raw_item["effective_date"] >= cutoff):
+            if is_index_page(raw_item.get("url", ""),
+                             raw_item.get("title", "")):
+                continue
+            if item_date and item_date < cutoff and not has_future_milestone(
+                    raw_item.get("law_status") or "",
+                    raw_item.get("effective_date") or "",
+                    raw_item.get("comments_close") or "", now[:10]):
                 continue
             title = raw_item.get("title", "")
             excerpt = raw_item.get("excerpt", "")
@@ -2372,6 +2595,15 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             is_new = bool(not baseline and raw_item["url"] not in seen
                           and (not date or not prev_latest
                                or date > prev_latest))
+            law_status = normalize_law_status(
+                law_status_of(raw_item, src),
+                raw_item.get("effective_date") or "", now[:10])
+            score, gate_note = apply_event_gate(
+                score, date, is_new, law_status,
+                raw_item.get("effective_date") or "",
+                raw_item.get("comments_close") or "", now[:10])
+            if score < RELEVANCE_MAIN_MIN:
+                continue
             if is_new:
                 new_count += 1
             art = {
@@ -2390,13 +2622,14 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                     "now" if score >= 55 else
                     "watch" if score >= RELEVANCE_REPORT_MIN
                     else "reference"),
-                "relevance_reason": rel["reason"],
+                "relevance_reason": rel["reason"]
+                + (f" {gate_note}" if gate_note else ""),
                 "primary_topic": rel["primary_topic"],
                 "source_id": src["id"], "source_name": src["name"],
                 "source_tier": src["tier"],
                 "agency": raw_item.get("agency") or src["agency"],
                 "axis": classify_axis(raw_item, src),
-                "law_status": law_status_of(raw_item, src),
+                "law_status": law_status,
                 "effective_date": raw_item.get("effective_date") or "",
                 "comments_close": raw_item.get("comments_close") or "",
                 "detected_at": now, "baseline": baseline,
@@ -2415,8 +2648,8 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                     "status": "new-article",
                     "relevance_score": score,
                 }, ensure_ascii=False))
-        matched.sort(key=lambda a: (
-            a["relevance_score"], a["date"]), reverse=True)
+        matched.sort(key=lambda a: event_rank_key(a, now[:10]),
+                     reverse=True)
         matched_all.extend(matched[:12])
         latest_date = max(
             [prev_latest] + [i.get("date") or "" for i in items])
@@ -2437,11 +2670,64 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             "latest_date": latest_date or None,
         })
     matched_all = dedupe_spread(matched_all)
-    matched_all.sort(key=lambda a: (
-        a.get("is_new_publication", False),
-        a.get("relevance_score", 0), a.get("date", "")), reverse=True)
+    matched_all.sort(key=lambda a: event_rank_key(a, now[:10]),
+                     reverse=True)
     return matched_all, statuses, lines
 
+
+
+def clean_recent_articles(prev_recent: list, now: str) -> list:
+    """Thanh lọc kho cũ mỗi lượt (5.6.5): trang chỉ mục/menu, bài lễ
+    nghi, mục cũ không mốc tương lai bị loại; điểm còn lại qua cổng
+    sự kiện theo ngày hôm nay để mục nền cũ tự rời Đọc ngay."""
+    today = now[:10]
+    out = []
+    for art in prev_recent or []:
+        if not isinstance(art, dict) or not art.get("url"):
+            continue
+        if is_index_page(art.get("url", ""), art.get("title", "")):
+            continue
+        rel = assess_relevance(
+            art.get("title", ""), art.get("excerpt", ""),
+            art.get("criteria") or [])
+        stored = art.get("relevance_score")
+        score = stored if isinstance(stored, (int, float)) \
+            else rel["score"]
+        if rel["ceremonial"]:
+            continue
+        law_status = normalize_law_status(
+            art.get("law_status") or "",
+            art.get("effective_date") or "", today)
+        score, gate_note = apply_event_gate(
+            int(score), art.get("date") or "",
+            bool(art.get("is_new_publication")
+                 and art.get("detected_at") == now),
+            law_status, art.get("effective_date") or "",
+            art.get("comments_close") or "", today)
+        if score < RELEVANCE_MAIN_MIN:
+            continue
+        if (art.get("silent_backfill")
+                or art.get("is_new_publication") is False) \
+                and not art.get("source_id"):
+            continue
+        out.append({
+            **art,
+            "relevance_score": score,
+            "relevance_priority": (
+                "now" if score >= 55 else
+                "watch" if score >= RELEVANCE_REPORT_MIN
+                else "reference"),
+            "relevance_reason": (art.get("relevance_reason")
+                                 or rel["reason"])
+            + (f" {gate_note}" if gate_note
+               and gate_note not in (art.get("relevance_reason") or "")
+               else ""),
+            "primary_topic": art.get("primary_topic")
+            or rel["primary_topic"],
+            "law_status": law_status,
+        })
+    out.sort(key=lambda a: event_rank_key(a, today), reverse=True)
+    return out
 
 
 def scan_new_articles(data: dict, now: str) -> tuple:
@@ -2488,8 +2774,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         multi_lines = multi_lines + direct_lines
         multi_fresh = [a for a in multi_matched
                        if a["is_new_publication"]][:30]
-        prev_recent = [a for a in (prev_scan.get("recent_articles") or [])
-                       if isinstance(a, dict)]
+        prev_recent = clean_recent_articles(
+            prev_scan.get("recent_articles") or [], now)
         data["scan"] = {
             **prev_scan,
             "checked_at": now,
@@ -2506,15 +2792,21 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "multi_new_count": len(multi_fresh),
             "fed_direct": fed_direct,
             "axis_counts": {
-                axis: sum(1 for a in multi_matched if a["axis"] == axis)
+                axis: sum(1 for a in multi_matched
+                          if a["axis"] == axis
+                          and (a.get("relevance_score") or 0)
+                          >= RELEVANCE_MAIN_MIN)
                 for axis in ("data", "policy", "expectation")},
             "law_upcoming_count": sum(
                 1 for a in multi_matched
-                if a.get("law_status") in ("draft", "upcoming")),
+                if has_future_milestone(
+                    a.get("law_status") or "",
+                    a.get("effective_date") or "",
+                    a.get("comments_close") or "", now[:10])),
             "new_articles": multi_fresh,
             "recent_articles": merge_scan_recent(
                 prev_recent, multi_fresh + multi_matched[:45]),
-            "scan_version": 5,
+            "scan_version": 6,
         }
         return 0, multi_lines
     unseen = [u for u in listed if u not in known]
@@ -2714,32 +3006,10 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "effective_date": "", "comments_close": "",
         "spread_sources": [], "dup_count": 0,
     } for a in matched_new[:20]] + multi_new[:30]
-    prev_recent = []
-    for art in prev_scan.get("recent_articles") or []:
-        if not isinstance(art, dict):
-            continue
-        rel = assess_relevance(
-            art.get("title", ""), art.get("excerpt", ""),
-            art.get("criteria") or [])
-        stored = art.get("relevance_score") or 0
-        if rel["ceremonial"] or max(rel["score"], stored) < RELEVANCE_MAIN_MIN:
-            continue
-        # Mục nền/current đa nguồn giữ để ba trục không trống; bài
-        # cũ tồn đọng của tạp chí vẫn im lặng và không tích lũy.
-        if (art.get("silent_backfill")
-                or art.get("is_new_publication") is False) \
-                and not art.get("source_id"):
-            continue
-        prev_recent.append({
-            **art,
-            "relevance_score": art.get("relevance_score", rel["score"]),
-            "relevance_priority": art.get(
-                "relevance_priority", rel["priority"]),
-            "relevance_reason": art.get(
-                "relevance_reason", rel["reason"]),
-            "primary_topic": art.get(
-                "primary_topic", rel["primary_topic"]),
-        })
+    # Kho cũ thanh lọc qua cổng sự kiện (5.6.5): chỉ mục/menu và
+    # mục cũ không mốc tương lai rời kho, không tích lũy rác.
+    prev_recent = clean_recent_articles(
+        prev_scan.get("recent_articles") or [], now)
     failed_sources = [x["name"] for x in multi_statuses if not x["ok"]]
     direct_text = (
         f" Fed trực tiếp lỗi: {fed_direct.get('error') or 'không rõ'} "
@@ -2788,7 +3058,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "recent_articles": merge_scan_recent(
             prev_recent, fresh_report + multi_matched[:45]),
         "relevance_version": 2,
-        "scan_version": 5,
+        "scan_version": 6,
         "fed_direct": fed_direct,
         "sources": multi_statuses + [{
             "id": "tapchinganhang", "name": "Tạp chí Ngân hàng",
@@ -2806,11 +3076,17 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "sources_total": len(multi_statuses) + 1,
         "multi_new_count": len(multi_new),
         "axis_counts": {
-            axis: sum(1 for a in multi_matched if a["axis"] == axis)
+            axis: sum(1 for a in multi_matched
+                      if a["axis"] == axis
+                      and (a.get("relevance_score") or 0)
+                      >= RELEVANCE_MAIN_MIN)
             for axis in ("data", "policy", "expectation")},
         "law_upcoming_count": sum(
             1 for a in multi_matched
-            if a.get("law_status") in ("draft", "upcoming")),
+            if has_future_milestone(
+                a.get("law_status") or "",
+                a.get("effective_date") or "",
+                a.get("comments_close") or "", now[:10])),
         "cluster_attached": cluster_attached,
         "prev_matched_count": prev_scan.get("matched_count"),
         "prev_new_count": prev_scan.get("new_count"),
