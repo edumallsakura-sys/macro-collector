@@ -1101,6 +1101,218 @@ def event_rank_key(art: dict, today: str) -> tuple:
     )
 
 
+# ---------- Cổng chất lượng câu quyết định (5.6.6) ----------
+# Lỗi máy thật 22:05 24/12/2026: Sự thật là chú thích PDF
+# "Bank of America \222s 3.0 . 1 - GSIB surcharge of percent...",
+# Ảnh hưởng suy hiệu lực 01/01/2028 từ "giữ tới 31/12/2027".
+# Nguyên nhân: pdf_text không giải mã escape octal, _key_sentences
+# chấm footnote (nhiều số + thuật ngữ vốn) cao hơn thân bài,
+# _effective_of quét cả đính kèm/chú thích và lấy hạn góp ý làm
+# hiệu lực. Sửa: giải mã escape, câu quyết định chỉ từ thân văn
+# bản sạch, ngày hiệu lực/góp ý chỉ khi văn bản nói rõ đúng ngày.
+_WINANSI = {
+    0x80: "€", 0x82: "‚", 0x83: "ƒ", 0x84: "„", 0x85: "…",
+    0x86: "†", 0x87: "‡", 0x88: "ˆ", 0x89: "‰", 0x8a: "Š",
+    0x8b: "‹", 0x8c: "Œ", 0x8e: "Ž", 0x91: "‘", 0x92: "’",
+    0x93: "“", 0x94: "”", 0x95: "•", 0x96: "–", 0x97: "—",
+    0x98: "˜", 0x99: "™", 0x9a: "š", 0x9b: "›", 0x9c: "œ",
+    0x9e: "ž", 0x9f: "Ÿ",
+}
+
+
+def decode_pdf_escapes(text: str) -> str:
+    """Giải mã escape chuỗi PDF: \\222 -> ’, \\( \\) \\\\, \\n\\r\\t."""
+    def octal(m):
+        code = int(m.group(1), 8)
+        return _WINANSI.get(code, chr(code))
+    out = re.sub(r"\\([0-7]{1,3})", octal, text or "")
+    out = re.sub(r"\\([()\\])", r"\1", out)
+    return out.replace("\\n", " ").replace("\\r", " ") \
+        .replace("\\t", " ")
+
+
+_FOOTNOTE_RES = [
+    re.compile(p, re.I) for p in (
+        r"https?://", r"\bwww\.", r"\bFR\s*Y\b", r"\b12\s*CFR\b",
+        r"Federal Register,?\s*Vol\.", r"\bVol\.\s*\d+",
+        r"Regulatory Capital Rule:", r"Systemic Risk Report",
+        r"\bsee\s+(also\s+)?(12|17|31)\s*(CFR|U\.S\.C)",
+        r"\bibid\b", r"\bsupra\b", r"footnote",
+    )]
+_MENU_RES = [
+    re.compile(p, re.I) for p in (
+        r"skip to (main )?content", r"here's how you know",
+        r"offices of foreign banks",
+        r"business finance commercial paper",
+        r"new security issues", r"\bG\.20\b",
+    )]
+_DECISION_VERBS = (
+    "announces", "announced", "decided", "maintain", "maintained",
+    "lower", "lowered", "raise", "raised", "adopt", "adopted",
+    "propose", "proposed", "approve", "approved", "release",
+    "released", "issue", "issued", "will", "is", "are", "was",
+    "were", "increased", "decreased", "rose", "fell", "remains",
+    "remained", "declined", "grew", "requires", "required",
+    "takes effect", "effective", "thông báo", "công bố",
+    "ban hành", "quyết định", "giữ nguyên", "tăng", "giảm",
+    "hiệu lực", "đề xuất", "phê duyệt", "điều chỉnh", "duy trì",
+)
+
+
+def clean_raw_text(text: str) -> str:
+    out = decode_pdf_escapes(text or "").lstrip("\ufeff")
+    out = re.sub(r"Skip to main content.*?Here's how you know\s*",
+                 "", out, flags=re.I)
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def clean_decisive_sentence(raw: str) -> str:
+    """Câu sạch để làm Sự thật, hoặc '' nếu footnote/menu/garbled."""
+    text = clean_raw_text(raw)
+    if len(text) < 25 or len(text) > 460:
+        return ""
+    if re.search(r"\\[0-9]{2,3}|\\[()\\]", text):
+        return ""
+    if any(r.search(text) for r in _FOOTNOTE_RES):
+        return ""
+    if any(r.search(text) for r in _MENU_RES):
+        return ""
+    if re.search(r"\d+\.\d+\s+\.\s*\d+\b", text):
+        return ""
+    if re.search(r"\bof percent\b", text, re.I):
+        return ""
+    if re.search(r"\bpercent\s+and\s+is\s+due\b", text, re.I):
+        return ""
+    if re.search(r"\bcalculation\s+\d+\s+[A-Z]", text):
+        return ""
+    if text.count("(") != text.count(")"):
+        return ""
+    if text.count("[") != text.count("]"):
+        return ""
+    letters = len(re.findall(r"[A-Za-zÀ-ỹ]", text))
+    if letters / max(1, len(text)) < 0.55:
+        return ""
+    words = text.split()
+    if len(words) < 5:
+        return ""
+    lower = text.lower()
+    has_verb = any(v in lower for v in _DECISION_VERBS)
+    cap = sum(1 for w in words if re.match(r"^[A-Z][a-z]+$", w))
+    if not has_verb and len(words) >= 8:
+        return ""
+    if not has_verb and cap / len(words) > 0.45:
+        return ""
+    if text[0].islower():
+        return ""
+    return text
+
+
+def split_sentences(text: str) -> list:
+    return [s.strip() for s in re.split(
+        r"(?<=[.!?])\s+(?=[A-ZÀ-Ỹ“\"])", clean_raw_text(text))
+        if s.strip()]
+
+
+def _sentence_score(s: str, position: int = 0) -> float:
+    lower = s.lower()
+    score = 0.0
+    for v in ("announces", "decided", "maintained", "adopted",
+              "proposed", "approved", "takes effect",
+              "will be maintained", "thông báo", "ban hành",
+              "quyết định", "hiệu lực"):
+        if v in lower:
+            score += 3
+    if re.search(r"\d", s):
+        score += 2
+    for t in ("capital", "liquidity", "federal funds", "inflation",
+              "reserve", "vốn", "thanh khoản", "lãi suất"):
+        if t in lower:
+            score += 1
+    if 60 <= len(s) <= 320:
+        score += 1
+    # Thân bài đầu văn bản là nơi quyết định được nêu; chú thích
+    # cuối văn bản/đính kèm không được thắng chỉ vì nhiều số.
+    score += max(0.0, 2.0 - position * 0.15)
+    return score
+
+
+def decisive_sentences_of(text: str, limit: int = 5) -> list:
+    scored = []
+    for i, s in enumerate(split_sentences(text)):
+        clean = clean_decisive_sentence(s)
+        if clean:
+            scored.append((_sentence_score(clean, i), i, clean))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [s for _, _, s in scored[:limit]]
+
+
+def clean_original_text(text: str) -> str:
+    joined = " ".join(
+        c for c in (clean_decisive_sentence(s)
+                    for s in split_sentences(text)) if c)
+    return joined if len(joined) >= 60 else ""
+
+
+_MONTH_NUM = {
+    "january": "01", "february": "02", "march": "03",
+    "april": "04", "may": "05", "june": "06", "july": "07",
+    "august": "08", "september": "09", "october": "10",
+    "november": "11", "december": "12",
+}
+
+
+def evidenced_milestones(text: str) -> tuple:
+    """(hiệu lực, hạn góp ý) chỉ khi thân văn bản nói rõ đúng
+    ngày. 'Giữ tới 31/12/2027' không suy thành hiệu lực
+    01/01/2028; hạn góp ý không bao giờ là ngày hiệu lực."""
+    hay = clean_raw_text(text)
+    effective = ""
+    m = re.search(
+        r"(?:effective(?:\s+date)?(?:\s+is)?\s+on|takes?\s+effect\s+on"
+        r"|becomes?\s+effective\s+on|effective\s+from)\s+"
+        r"([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})", hay, re.I)
+    if m and m.group(1).lower() in _MONTH_NUM:
+        effective = (f"{m.group(3)}-{_MONTH_NUM[m.group(1).lower()]}"
+                     f"-{int(m.group(2)):02d}")
+    else:
+        m = re.search(
+            r"(?:có\s+hiệu\s+lực|hiệu\s+lực)\s+(?:kể\s+)?từ\s+"
+            r"(?:ngày\s+)?(\d{1,2})/(\d{1,2})/(\d{4})", hay, re.I)
+        if m:
+            effective = (f"{m.group(3)}-{int(m.group(2)):02d}"
+                         f"-{int(m.group(1)):02d}")
+    comments = ""
+    m = re.search(
+        r"comments?\s+(?:are\s+)?due\s+(?:by\s+|on\s+)?"
+        r"([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})", hay, re.I)
+    if m and m.group(1).lower() in _MONTH_NUM:
+        comments = (f"{m.group(3)}-{_MONTH_NUM[m.group(1).lower()]}"
+                    f"-{int(m.group(2)):02d}")
+    else:
+        m = re.search(
+            r"(?:hạn\s+góp\s+ý|góp\s+ý\s+(?:tới|đến))\s+"
+            r"(?:ngày\s+)?(\d{1,2})/(\d{1,2})/(\d{4})", hay, re.I)
+        if m:
+            comments = (f"{m.group(3)}-{int(m.group(2)):02d}"
+                        f"-{int(m.group(1)):02d}")
+    return effective, comments
+
+
+def article_clean_fact(art: dict) -> str:
+    """Câu quyết định sạch của mục kho cũ/mới; '' = chưa đọc sạch."""
+    deep = ((art.get("fed_direct") or art.get("fed_mail") or {})
+            .get("deep") or {})
+    for cand in list(deep.get("decisive_sentences") or []) + [
+            deep.get("fact") or "", art.get("excerpt") or ""]:
+        clean = clean_decisive_sentence(cand)
+        if clean:
+            return clean
+    body = decisive_sentences_of(
+        art.get("original_excerpt") or deep.get("original_excerpt")
+        or "", limit=1)
+    return body[0] if body else ""
+
+
 SCAN_MAX_FETCH = int(os.environ.get("NARRATIVE_SCAN_MAX", "40"))
 SCAN_MAX_ATTACH = 20
 SCAN_SEEN_CAP = 800
@@ -1241,7 +1453,10 @@ def merge_scan_recent(existing: list, fresh: list,
         # trừ khi bản mới là Fed trực tiếp đã luận giải câu từ còn
         # bản cũ chỉ là RSS nông — bản giàu bằng chứng hơn thắng.
         old = existing_by_url.get(url)
-        if old is not None and art.get("fed_direct") \
+        if old is not None and article_clean_fact(art) \
+                and not article_clean_fact(old):
+            out.append(art)
+        elif old is not None and art.get("fed_direct") \
                 and not (old.get("fed_direct") or old.get("fed_mail")):
             out.append(art)
         else:
@@ -1876,9 +2091,8 @@ def classify_fed_doc(subject: str, body: str, url: str = "") -> str:
 
 
 def _sentences(text: str) -> list:
-    return [s.strip() for s in re.split(
-        r"(?<=[.!?])\s+(?=[A-Z“\"])", re.sub(r"\s+", " ", text or ""))
-        if 30 < len(s.strip()) < 600]
+    return [c for c in (clean_decisive_sentence(x)
+                        for x in split_sentences(text or "")) if c]
 
 
 def _lexicon_hits(text: str, lexicon: list) -> tuple:
@@ -1911,15 +2125,10 @@ def fed_tone(text: str) -> dict:
 
 
 def _key_sentences(text: str, limit: int = 5) -> list:
-    scored = []
-    for s in _sentences(text):
-        h, _ = _lexicon_hits(s, FED_HAWKISH)
-        d, _ = _lexicon_hits(s, FED_DOVISH)
-        policy = 1 if any(t in s.lower() for t in FED_POLICY_TERMS) else 0
-        numbers = 1 if re.search(r"\d", s) else 0
-        scored.append((abs(h - d) + policy + numbers, s))
-    scored.sort(key=lambda x: -x[0])
-    return [s[:600] for _, s in scored[:limit] if _ > 0]
+    """Câu quyết định sạch từ thân văn bản (5.6.6): footnote/menu/
+    garbled bị loại trước khi chấm, vị trí đầu thân bài được ưu
+    tiên để chú thích nhiều số không thắng quyết định chính."""
+    return decisive_sentences_of(text, limit=limit)
 
 
 def _assumption_sentences(text: str) -> list:
@@ -1988,13 +2197,9 @@ def _release_date_of(title: str, text: str, url: str = "") -> str:
 
 
 def _effective_of(text: str) -> str:
-    m = re.search(r"effective (?:on )?([A-Z][a-z]+ \d{1,2}, \d{4})",
-                  text or "", re.I)
-    if m:
-        return parse_pub_date(m.group(1))
-    m = re.search(r"comments? (?:are )?due (?:by |on )?"
-                  r"([A-Z][a-z]+ \d{1,2}, \d{4})", text or "", re.I)
-    return parse_pub_date(m.group(1)) if m else ""
+    """Chỉ ngày hiệu lực văn bản nói rõ (5.6.6); hạn góp ý tách
+    riêng ở evidenced_milestones, không lấy làm hiệu lực."""
+    return evidenced_milestones(text)[0]
 
 
 def pdf_text(data: bytes) -> str:
@@ -2012,7 +2217,7 @@ def pdf_text(data: bytes) -> str:
             parts = re.findall(rb"\((?:[^()\\]|\\.)*\)", arr)
             chunks.append("".join(
                 p[1:-1].decode("latin-1", "ignore") for p in parts))
-    return normalize(" ".join(chunks))
+    return normalize(decode_pdf_escapes(" ".join(chunks)))
 
 
 def attachment_text(filename: str, mime: str, data: bytes) -> str:
@@ -2087,19 +2292,32 @@ def deep_read_fed(category: str, subject: str, text: str,
     tone_delta = None
     if tone["score"] is not None and prev.get("tone_score") is not None:
         tone_delta = round(tone["score"] - prev["tone_score"], 1)
-    key = _key_sentences(full)
-    numbers = _number_lines(full)
+    # Thân văn bản chính trước; đính kèm chỉ bổ sung câu sạch khi
+    # thân bài chưa đủ, không để footnote PDF thành Sự thật.
+    key = _key_sentences(text)
+    if len(key) < 2:
+        for attach in attach_texts:
+            for cand in _key_sentences(attach):
+                if cand not in key:
+                    key.append(cand)
+            if len(key) >= 5:
+                break
+        key = key[:5]
+    numbers = _number_lines(text) or _number_lines(full)
     # Trích đoạn gốc liên tục quanh câu quyết định đầu tiên (5.6.4):
     # đủ ngữ cảnh để đọc/dịch trong app, vẫn là trích đoạn ngắn kèm
     # link gốc chứ không lưu toàn văn vào kho.
-    flat = re.sub(r"\s+", " ", full).strip()
-    anchor = flat.find(key[0][:80]) if key else -1
-    if anchor >= 0:
-        original_excerpt = flat[max(0, anchor - 400):anchor + 2000]
+    # Nguyên văn lưu chỉ gồm câu sạch quanh câu quyết định; đoạn
+    # chú thích/menu/garbled không vào kho để khuôn đọc lặp lại.
+    clean_body = clean_original_text(text)
+    if key and key[0] in clean_body:
+        anchor = clean_body.find(key[0])
+        original_excerpt = clean_body[
+            max(0, anchor - 400):anchor + 2000]
     else:
-        original_excerpt = flat[:2400]
-    assumptions = _assumption_sentences(full)
-    effective = _effective_of(full)
+        original_excerpt = (clean_body or " ".join(key))[:2400]
+    assumptions = _assumption_sentences(text)
+    effective, comments_close = evidenced_milestones(text)
     law_status = ""
     if category == "capital_liquidity_rule":
         low = full.lower()
@@ -2109,12 +2327,28 @@ def deep_read_fed(category: str, subject: str, text: str,
         # lai so với ngày văn bản.
         if effective and date and effective <= date:
             law_status = "in_force"
-        elif "proposed rule" in low or "request for comment" in low:
+        elif "proposed rule" in low or "request for comment" in low \
+                or comments_close:
             law_status = "draft"
         elif effective and date and effective > date:
             law_status = "upcoming"
         else:
             law_status = "enacted"
+    mandatory_specific = ""
+    for cand in _sentences(text):
+        low_c = cand.lower()
+        if any(w in low_c for w in ("must", "required", "shall",
+                                    "bắt buộc")) \
+                and re.search(r"\d", cand):
+            mandatory_specific = cand[:420]
+            break
+    if mandatory_specific:
+        mandatory = mandatory_specific
+    elif category == "capital_liquidity_rule":
+        mandatory = ("Chưa đo được dòng tiền bắt buộc cụ thể từ "
+                     "câu quyết định đọc sạch; không suy từ loại "
+                     "văn bản hay mốc hiệu lực không có trong "
+                     "văn bản.")
     interpretation = (
         f"Giọng từ điển {tone['score']:+.1f} ({tone['label']})"
         if tone["score"] is not None else
@@ -2132,8 +2366,9 @@ def deep_read_fed(category: str, subject: str, text: str,
         "category": category, "category_label": label,
         "speaker": _speaker_of(subject, full),
         "period": _period_of(subject, full, date),
-        "effective_date": effective, "law_status": law_status,
-        "fact": (key[0] if key else full[:280]),
+        "effective_date": effective,
+        "comments_close": comments_close, "law_status": law_status,
+        "fact": (key[0] if key else ""),
         "decisive_sentences": key,
         "numbers_tables": numbers,
         "assumptions_limits": assumptions or [
@@ -2177,7 +2412,8 @@ def process_fed_direct_items(items: list, state: dict, now: str,
     seen_events = list(state.get("seen_event_ids") or [])
     docs = state.setdefault("docs", {})
     counts = {"listed": len(items), "matched": 0, "rejected": 0,
-              "unverified": 0, "duplicates": 0, "new_count": 0}
+              "unverified": 0, "duplicates": 0, "new_count": 0,
+              "unread_clean": 0}
     # Lọc trước khi tải: đúng miền Fed + loại trọng yếu. Enforcement/
     # hành chính/lễ nghi bị loại ở classify_fed_doc.
     candidates = []
@@ -2287,7 +2523,18 @@ def process_fed_direct_items(items: list, state: dict, now: str,
             deep["law_status"], deep["effective_date"], now[:10])
         score, gate_note = apply_event_gate(
             score, date, is_new, law_status,
-            deep["effective_date"], "", now[:10])
+            deep["effective_date"],
+            deep.get("comments_close") or "", now[:10])
+        if not deep.get("fact"):
+            counts["rejected"] += 1
+            counts["unread_clean"] += 1
+            docs[category] = {
+                "date": date, "url": url,
+                "tone_score": deep["tone_score"],
+                "terms": deep["terms"], "topics": deep["topics"],
+                "sha256": original.get("sha256", ""),
+            }
+            continue
         if score < RELEVANCE_MAIN_MIN:
             counts["rejected"] += 1
             docs[category] = {
@@ -2328,7 +2575,7 @@ def process_fed_direct_items(items: list, state: dict, now: str,
             "source_tier": 1, "agency": deep["speaker"],
             "axis": axis, "law_status": law_status,
             "effective_date": deep["effective_date"],
-            "comments_close": "",
+            "comments_close": deep.get("comments_close") or "",
             "detected_at": now, "baseline": baseline,
             "is_new_publication": is_new,
             "silent_backfill": not is_new,
@@ -2439,7 +2686,7 @@ def scan_fed_direct(data: dict, now: str) -> tuple:
             "baseline": not state.get("baseline_done"),
             "latest_date": state.get("latest_date"),
             "listed": 0, "matched": 0, "rejected": 0, "unverified": 0,
-            "duplicates": 0, "new_count": 0,
+            "duplicates": 0, "new_count": 0, "unread_clean": 0,
             "feeds_ok": 0, "feeds_total": len(FED_DIRECT_FEEDS),
             "error": "; ".join(errors[:3]) or "Không quét được Fed",
         }, []
@@ -2458,7 +2705,9 @@ def attach_fed_direct(data: dict, now: str, multi_matched: list,
     """Gộp Fed trực tiếp vào luồng ba trục: trùng sự kiện với RSS
     nông thì bản đã đọc sâu thắng, bản lan ghi spread."""
     direct_articles, summary, lines = scan_fed_direct(data, now)
+    before = len(multi_matched) + len(direct_articles)
     combined = dedupe_spread(list(multi_matched) + direct_articles)
+    data["_funnel_fed_dedupe"] = before - len(combined)
     combined = [a for a in combined
                 if not is_index_page(a.get("url", ""),
                                      a.get("title", ""))]
@@ -2543,6 +2792,8 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
     matched_all = []
     statuses = []
     lines = []
+    funnel = {"listed": 0, "filtered": 0, "filtered_unread_clean": 0,
+              "matched_before_dedupe": 0, "duplicates_merged": 0}
     for src in MULTI_SOURCES:
         items, error = results[src["id"]]
         st = state.get(src["id"]) or {}
@@ -2551,6 +2802,7 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
         prev_latest = st.get("latest_date") or ""
         matched = []
         new_count = 0
+        funnel["listed"] += len(items)
         # Cửa sổ tươi 120 ngày: kho lưu trữ NY Fed/BEA chứa nhiều
         # năm, mục cũ không phải sự thật mới. Luật sắp hiệu lực giữ
         # bất kể ngày đăng. Nguồn không ngày (danh mục hiện tại
@@ -2561,11 +2813,13 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             item_date = raw_item.get("date") or ""
             if is_index_page(raw_item.get("url", ""),
                              raw_item.get("title", "")):
+                funnel["filtered"] += 1
                 continue
             if item_date and item_date < cutoff and not has_future_milestone(
                     raw_item.get("law_status") or "",
                     raw_item.get("effective_date") or "",
                     raw_item.get("comments_close") or "", now[:10]):
+                funnel["filtered"] += 1
                 continue
             title = raw_item.get("title", "")
             excerpt = raw_item.get("excerpt", "")
@@ -2590,6 +2844,7 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 # đáng theo dõi, nhưng không tự lên Đọc ngay.
                 score = max(score, 28)
             if rel["ceremonial"] or score < RELEVANCE_MAIN_MIN:
+                funnel["filtered"] += 1
                 continue
             date = raw_item.get("date") or ""
             is_new = bool(not baseline and raw_item["url"] not in seen
@@ -2603,7 +2858,48 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 raw_item.get("effective_date") or "",
                 raw_item.get("comments_close") or "", now[:10])
             if score < RELEVANCE_MAIN_MIN:
+                funnel["filtered"] += 1
                 continue
+            # Cổng câu quyết định sạch (5.6.6): excerpt garbled/menu
+            # thì tìm câu sạch trong nguyên văn; nguồn chỉ có tiêu
+            # đề (NHNN/Công báo/NY Fed) thì tải thân bài gốc. Không
+            # câu sạch -> ẩn mục, đếm tầng chưa đọc sạch.
+            original = raw_item.get("original_excerpt") or excerpt
+            fact = clean_decisive_sentence(excerpt)
+            if not fact:
+                body = decisive_sentences_of(original, limit=1)
+                fact = body[0] if body else ""
+            if not fact and src["id"] in (
+                    "sbv", "congbao", "nyfed-news"):
+                try:
+                    raw_html = fetch_text(raw_item["url"])
+                    paras = [normalize(x) for x in re.findall(
+                        r"(?is)<p(?:\s[^>]*)?>(.*?)</p>", raw_html)]
+                    body_text = " ".join(
+                        x for x in paras if len(x) > 60)
+                    body = decisive_sentences_of(body_text, limit=1)
+                    if body:
+                        fact = body[0]
+                        original = clean_original_text(
+                            body_text)[:2400] or fact
+                except Exception:
+                    pass
+            if not fact:
+                funnel["filtered"] += 1
+                funnel["filtered_unread_clean"] += 1
+                continue
+            excerpt = fact
+            original = clean_original_text(original)[:2400] or fact
+            # Ngày hiệu lực/góp ý chỉ khi văn bản nói rõ; Federal
+            # Register là nguồn cấu trúc effective_on của API gốc.
+            if src["id"] == "federal-register":
+                eff_date = raw_item.get("effective_date") or ""
+                com_date = raw_item.get("comments_close") or ""
+            else:
+                eff_date, com_date = evidenced_milestones(
+                    title + " " + fact + " " + original)
+            if law_status == "upcoming" and not eff_date:
+                law_status = "enacted"
             if is_new:
                 new_count += 1
             art = {
@@ -2611,8 +2907,7 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 "criteria": criteria,
                 "cluster_id": cluster_for(criteria, haystack),
                 "excerpt": excerpt,
-                "original_excerpt": (
-                    raw_item.get("original_excerpt") or excerpt)[:2400],
+                "original_excerpt": original[:2400],
                 "original_lang": raw_item.get("original_lang") or (
                     "vi" if src["id"] in (
                         "sbv", "congbao", "nso", "baochinhphu",
@@ -2630,8 +2925,8 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 "agency": raw_item.get("agency") or src["agency"],
                 "axis": classify_axis(raw_item, src),
                 "law_status": law_status,
-                "effective_date": raw_item.get("effective_date") or "",
-                "comments_close": raw_item.get("comments_close") or "",
+                "effective_date": eff_date,
+                "comments_close": com_date,
                 "detected_at": now, "baseline": baseline,
                 "is_new_publication": is_new,
                 "silent_backfill": not is_new,
@@ -2650,6 +2945,8 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 }, ensure_ascii=False))
         matched.sort(key=lambda a: event_rank_key(a, now[:10]),
                      reverse=True)
+        funnel["matched_before_dedupe"] += len(matched[:12])
+        funnel["filtered"] += max(0, len(matched) - 12)
         matched_all.extend(matched[:12])
         latest_date = max(
             [prev_latest] + [i.get("date") or "" for i in items])
@@ -2669,23 +2966,32 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             "new_count": new_count, "baseline": baseline,
             "latest_date": latest_date or None,
         })
+    before_dedupe = len(matched_all)
     matched_all = dedupe_spread(matched_all)
+    funnel["duplicates_merged"] = before_dedupe - len(matched_all)
+    data["_funnel_multi"] = funnel
     matched_all.sort(key=lambda a: event_rank_key(a, now[:10]),
                      reverse=True)
     return matched_all, statuses, lines
 
 
 
-def clean_recent_articles(prev_recent: list, now: str) -> list:
-    """Thanh lọc kho cũ mỗi lượt (5.6.5): trang chỉ mục/menu, bài lễ
-    nghi, mục cũ không mốc tương lai bị loại; điểm còn lại qua cổng
-    sự kiện theo ngày hôm nay để mục nền cũ tự rời Đọc ngay."""
+def clean_recent_articles_with_stats(prev_recent: list,
+                                     now: str) -> tuple:
+    """Thanh lọc kho cũ mỗi lượt (5.6.5 + cổng sạch 5.6.6): chỉ
+    mục/menu, lễ nghi, cũ không mốc tương lai và mục chưa đọc
+    sạch câu quyết định bị loại; fact garbled được thay bằng câu
+    sạch còn lưu, ngày hiệu lực không bằng chứng bị bỏ. Trả
+    (mục giữ lại, thống kê loại) cho phễu minh bạch."""
     today = now[:10]
     out = []
+    stats = {"filtered": 0, "filtered_unread_clean": 0}
     for art in prev_recent or []:
         if not isinstance(art, dict) or not art.get("url"):
+            stats["filtered"] += 1
             continue
         if is_index_page(art.get("url", ""), art.get("title", "")):
+            stats["filtered"] += 1
             continue
         rel = assess_relevance(
             art.get("title", ""), art.get("excerpt", ""),
@@ -2694,24 +3000,51 @@ def clean_recent_articles(prev_recent: list, now: str) -> list:
         score = stored if isinstance(stored, (int, float)) \
             else rel["score"]
         if rel["ceremonial"]:
+            stats["filtered"] += 1
             continue
-        law_status = normalize_law_status(
-            art.get("law_status") or "",
-            art.get("effective_date") or "", today)
+        fact = article_clean_fact(art)
+        if not fact:
+            stats["filtered"] += 1
+            stats["filtered_unread_clean"] += 1
+            continue
+        # Mốc ngày chỉ giữ khi văn bản nói rõ (trừ Federal
+        # Register cấu trúc); sắp hiệu lực suy diễn -> đã công bố.
+        if art.get("source_id") == "federal-register":
+            eff_date = art.get("effective_date") or ""
+            com_date = art.get("comments_close") or ""
+        else:
+            deep = ((art.get("fed_direct") or art.get("fed_mail")
+                     or {}).get("deep") or {})
+            eff_date, com_date = evidenced_milestones(" ".join([
+                art.get("title", ""), fact,
+                art.get("original_excerpt") or "",
+                deep.get("original_excerpt") or "",
+                " ".join(deep.get("decisive_sentences") or []),
+            ]))
+        law_status = art.get("law_status") or ""
+        if law_status == "upcoming" and not eff_date:
+            law_status = "enacted"
+        law_status = normalize_law_status(law_status, eff_date, today)
         score, gate_note = apply_event_gate(
             int(score), art.get("date") or "",
             bool(art.get("is_new_publication")
                  and art.get("detected_at") == now),
-            law_status, art.get("effective_date") or "",
-            art.get("comments_close") or "", today)
+            law_status, eff_date, com_date, today)
         if score < RELEVANCE_MAIN_MIN:
+            stats["filtered"] += 1
             continue
         if (art.get("silent_backfill")
                 or art.get("is_new_publication") is False) \
                 and not art.get("source_id"):
+            stats["filtered"] += 1
             continue
-        out.append({
+        repaired = {
             **art,
+            "excerpt": fact,
+            "original_excerpt": clean_original_text(
+                art.get("original_excerpt") or "")[:2400] or fact,
+            "effective_date": eff_date,
+            "comments_close": com_date,
             "relevance_score": score,
             "relevance_priority": (
                 "now" if score >= 55 else
@@ -2725,9 +3058,73 @@ def clean_recent_articles(prev_recent: list, now: str) -> list:
             "primary_topic": art.get("primary_topic")
             or rel["primary_topic"],
             "law_status": law_status,
-        })
+        }
+        fd = repaired.get("fed_direct") or repaired.get("fed_mail")
+        if isinstance(fd, dict) and isinstance(fd.get("deep"), dict):
+            deep = dict(fd["deep"])
+            deep["fact"] = fact
+            deep["decisive_sentences"] = [
+                c for c in (clean_decisive_sentence(x) for x in
+                            deep.get("decisive_sentences") or [])
+                if c]
+            deep["numbers_tables"] = [
+                c for c in (clean_decisive_sentence(x) for x in
+                            deep.get("numbers_tables") or []) if c]
+            deep["effective_date"] = eff_date
+            deep["comments_close"] = com_date
+            deep["law_status"] = law_status
+            deep["original_excerpt"] = clean_original_text(
+                deep.get("original_excerpt") or "")[:2400]
+            fd = dict(fd)
+            fd["deep"] = deep
+            if repaired.get("fed_direct"):
+                repaired["fed_direct"] = fd
+            else:
+                repaired["fed_mail"] = fd
+        out.append(repaired)
     out.sort(key=lambda a: event_rank_key(a, today), reverse=True)
-    return out
+    return out, stats
+
+
+def clean_recent_articles(prev_recent: list, now: str) -> list:
+    return clean_recent_articles_with_stats(prev_recent, now)[0]
+
+
+def build_scan_funnel(data: dict, fed_direct: dict,
+                      tapchi_listed: int, tapchi_matched: int,
+                      matched_this_run: int,
+                      recent_articles: list,
+                      clean_stats: dict) -> dict:
+    """Phễu minh bạch từng tầng (5.6.6): tổng liệt kê theo nguồn,
+    trùng/xào gộp, loại chỉ mục/lễ nghi/cũ/không đủ liên quan,
+    trong đó chưa đọc sạch, đủ liên quan lượt này và trong kho."""
+    multi = data.pop("_funnel_multi", {}) or {}
+    fed_dedupe = data.pop("_funnel_fed_dedupe", 0) or 0
+    listed = (multi.get("listed", 0)
+              + (fed_direct.get("listed") or 0) + tapchi_listed)
+    duplicates = (multi.get("duplicates_merged", 0) + fed_dedupe
+                  + (fed_direct.get("duplicates") or 0))
+    filtered = (multi.get("filtered", 0)
+                + (fed_direct.get("rejected") or 0)
+                + max(0, tapchi_listed - tapchi_matched)
+                + (clean_stats.get("filtered") or 0))
+    unread = (multi.get("filtered_unread_clean", 0)
+              + (fed_direct.get("unread_clean") or 0)
+              + (clean_stats.get("filtered_unread_clean") or 0))
+    relevant_in_store = sum(
+        1 for a in recent_articles
+        if (a.get("relevance_score") or 0) >= RELEVANCE_MAIN_MIN
+        and article_clean_fact(a))
+    return {
+        "listed_total": listed,
+        "duplicates_merged": duplicates,
+        "filtered_total": filtered,
+        "filtered_index_ceremonial_old": max(
+            0, filtered - unread),
+        "filtered_unread_clean": unread,
+        "relevant_matched_this_run": matched_this_run,
+        "relevant_in_store": relevant_in_store,
+    }
 
 
 def scan_new_articles(data: dict, now: str) -> tuple:
@@ -2774,8 +3171,11 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         multi_lines = multi_lines + direct_lines
         multi_fresh = [a for a in multi_matched
                        if a["is_new_publication"]][:30]
-        prev_recent = clean_recent_articles(
-            prev_scan.get("recent_articles") or [], now)
+        prev_recent, clean_stats = \
+            clean_recent_articles_with_stats(
+                prev_scan.get("recent_articles") or [], now)
+        recent_articles = merge_scan_recent(
+            prev_recent, multi_fresh + multi_matched[:45])
         data["scan"] = {
             **prev_scan,
             "checked_at": now,
@@ -2804,9 +3204,11 @@ def scan_new_articles(data: dict, now: str) -> tuple:
                     a.get("effective_date") or "",
                     a.get("comments_close") or "", now[:10])),
             "new_articles": multi_fresh,
-            "recent_articles": merge_scan_recent(
-                prev_recent, multi_fresh + multi_matched[:45]),
-            "scan_version": 6,
+            "recent_articles": recent_articles,
+            "funnel": build_scan_funnel(
+                data, fed_direct, 0, 0, len(multi_matched),
+                recent_articles, clean_stats),
+            "scan_version": 7,
         }
         return 0, multi_lines
     unseen = [u for u in listed if u not in known]
@@ -2881,7 +3283,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
 
     matched = [a for a in fetched
                if a["criteria"] and not a.get("ceremonial")
-               and a.get("relevance_score", 0) >= RELEVANCE_MAIN_MIN]
+               and a.get("relevance_score", 0) >= RELEVANCE_MAIN_MIN
+               and article_clean_fact(a)]
     matched.sort(key=lambda a: (a.get("relevance_score", 0),
                                 a["date"]), reverse=True)
     matched_new = [a for a in matched if a["is_new_publication"]]
@@ -3008,8 +3411,10 @@ def scan_new_articles(data: dict, now: str) -> tuple:
     } for a in matched_new[:20]] + multi_new[:30]
     # Kho cũ thanh lọc qua cổng sự kiện (5.6.5): chỉ mục/menu và
     # mục cũ không mốc tương lai rời kho, không tích lũy rác.
-    prev_recent = clean_recent_articles(
+    prev_recent, clean_stats = clean_recent_articles_with_stats(
         prev_scan.get("recent_articles") or [], now)
+    recent_articles = merge_scan_recent(
+        prev_recent, fresh_report + multi_matched[:45])
     failed_sources = [x["name"] for x in multi_statuses if not x["ok"]]
     direct_text = (
         f" Fed trực tiếp lỗi: {fed_direct.get('error') or 'không rõ'} "
@@ -3055,10 +3460,13 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "pending_count": pending_after,
         "latest_article": latest or None,
         "new_articles": fresh_report,
-        "recent_articles": merge_scan_recent(
-            prev_recent, fresh_report + multi_matched[:45]),
+        "recent_articles": recent_articles,
+        "funnel": build_scan_funnel(
+            data, fed_direct, len(listed), len(matched),
+            len(multi_matched) + len(matched_new),
+            recent_articles, clean_stats),
         "relevance_version": 2,
-        "scan_version": 6,
+        "scan_version": 7,
         "fed_direct": fed_direct,
         "sources": multi_statuses + [{
             "id": "tapchinganhang", "name": "Tạp chí Ngân hàng",
