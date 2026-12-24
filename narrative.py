@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kho lịch sử narrative trên GitHub (5.6.0: ba trục + mail Fed).
+"""Kho lịch sử narrative trên GitHub (5.6.1: ba trục + Fed trực tiếp).
 
 Người dùng chỉ thêm 2 file vào repo: narrative.py (gốc repo) và
 .github/workflows/narrative-history.yml, rồi Run workflow. Code tự
@@ -41,7 +41,6 @@ chỉ là metadata chờ đọc sâu, không tự đổi đèn/tỷ trọng.
 
 Chạy tay kiểm tra gieo hạt không cần mạng: python3 narrative.py --seed-only
 """
-import base64
 import hashlib
 import html
 import json
@@ -1096,11 +1095,11 @@ def merge_scan_recent(existing: list, fresh: list,
             continue
         seen_urls.add(url)
         # Trùng URL: giữ bản phát hiện đầu tiên (giờ phát hiện gốc),
-        # trừ khi bản mới là mail Fed đã luận giải câu từ còn bản cũ
-        # chỉ là RSS — bản giàu bằng chứng hơn thắng, không nhân đôi.
+        # trừ khi bản mới là Fed trực tiếp đã luận giải câu từ còn
+        # bản cũ chỉ là RSS nông — bản giàu bằng chứng hơn thắng.
         old = existing_by_url.get(url)
-        if old is not None and art.get("fed_mail") \
-                and not old.get("fed_mail"):
+        if old is not None and art.get("fed_direct") \
+                and not (old.get("fed_direct") or old.get("fed_mail")):
             out.append(art)
         else:
             out.append(old if old is not None else art)
@@ -1249,6 +1248,10 @@ def parse_pub_date(raw: str) -> str:
     if m and m.group(2).lower() in months:
         return (f"{m.group(3)}-{months[m.group(2).lower()]:02d}"
                 f"-{int(m.group(1)):02d}")
+    m = re.search(r"([A-Za-z]{3})[a-z]*\s+(\d{1,2}),\s*(\d{4})", text)
+    if m and m.group(1).lower() in months:
+        return (f"{m.group(3)}-{months[m.group(1).lower()]:02d}"
+                f"-{int(m.group(2)):02d}")
     return ""
 
 
@@ -1396,26 +1399,67 @@ def title_fingerprint(title: str) -> set:
             if len(w) > 2 and w not in stop}
 
 
-# ---------- Mail Fed qua Gmail OAuth (5.6.0) ----------
-# Kiến trúc đã chốt: collector trên GitHub là nơi DUY NHẤT chạm hộp
-# thư, bằng OAuth gmail.readonly; khóa chỉ nằm trong GitHub Secret
-# (GMAIL_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN), không mật khẩu mail
-# trong app/chat/repo. Mail chỉ là chuông báo: phải xác thực người
-# gửi, lấy link federalreserve.gov, tải TOÀN VĂN gốc + file đính kèm
-# và đọc sâu (bảng/số gốc, câu quyết định, giả định/giới hạn, điều
-# không nói, truyền dẫn, bên bị ràng buộc, dòng tiền bắt buộc) mới
-# thành mục trong kho. Không link gốc/không tải được gốc = chưa xác
-# thực, không vào luồng đọc, không badge. Kho chỉ giữ metadata +
-# hash + trích đoạn ngắn + hồ sơ đọc sâu; không lưu toàn bộ hộp thư,
-# không lưu toàn văn, không lưu người nhận. Nhận định máy ở đây là
-# từ điển/quy tắc công khai, KHÔNG phải AI và không đổi đèn/tỷ trọng.
-FED_MAIL_SECRETS = ("GMAIL_OAUTH_CLIENT_ID", "GMAIL_OAUTH_CLIENT_SECRET",
-                    "GMAIL_OAUTH_REFRESH_TOKEN")
-FED_SENDER_DOMAINS = ("announcements.federalreserve.gov",
-                      "federalreserve.gov")
-FED_MAIL_MAX_LIST = 100
-FED_MAIL_MAX_ATTACH = 3
-FED_MAIL_MAX_ATTACH_BYTES = 5_000_000
+# ---------- Fed trực tiếp: RSS + báo cáo gốc (5.6.1) ----------
+# Đơn giản tận gốc theo yêu cầu người dùng 24/12/2026: KHÔNG Gmail
+# OAuth, KHÔNG GitHub Secret mới, KHÔNG setup script. Collector tự
+# quét RSS công khai của Fed (thông cáo chính sách tiền tệ, quy định
+# ngân hàng, thông cáo khác, phát biểu, điều trần) + trang báo cáo
+# gốc (H.4.1, Z.1, SCOOS, Beige Book, G.17, G.19), tải TOÀN VĂN gốc
+# + file PDF đính kèm trên federalreserve.gov và đọc sâu (bảng/số
+# gốc, câu quyết định, giả định/giới hạn, điều không nói, truyền
+# dẫn, bên bị ràng buộc, dòng tiền bắt buộc). Không tải được gốc =
+# chưa xác thực, không vào luồng đọc, không badge. Kho chỉ giữ
+# metadata + hash + trích đoạn ngắn + hồ sơ đọc sâu; không lưu toàn
+# văn. Mail Fed (nếu người dùng còn nhận) chỉ là chuông báo tùy
+# chọn qua Muse đã kết nối — app/collector không đọc hộp thư.
+# Nhận định máy là từ điển/quy tắc công khai, KHÔNG phải AI và
+# không đổi đèn/tỷ trọng. Nguồn đã kiểm chứng thật 24/12/2026:
+# 5 feed dưới đây HTTP 200 có mục thật (FOMC/SEP 09/12/2026 đứng
+# đầu press_monetary); trang báo cáo HTTP 200.
+FED_DIRECT_FEEDS = [
+    ("Fed · thông cáo chính sách tiền tệ",
+     "https://www.federalreserve.gov/feeds/press_monetary.xml"),
+    ("Fed · quy định ngân hàng/tiêu dùng",
+     "https://www.federalreserve.gov/feeds/press_bcreg.xml"),
+    ("Fed · thông cáo khác",
+     "https://www.federalreserve.gov/feeds/press_other.xml"),
+    ("Fed · phát biểu",
+     "https://www.federalreserve.gov/feeds/speeches.xml"),
+    ("Fed · điều trần",
+     "https://www.federalreserve.gov/feeds/testimony.xml"),
+    ("Fed · FEDS working papers",
+     "https://www.federalreserve.gov/feeds/feds.xml"),
+    ("Fed · IFDP working papers",
+     "https://www.federalreserve.gov/feeds/ifdp.xml"),
+    ("Fed · FEDS Notes",
+     "https://www.federalreserve.gov/feeds/feds_notes.xml"),
+]
+# Trang báo cáo gốc: nội dung đổi (hash mới) mới là kỳ mới; cùng
+# hash là trùng, không badge lại. Beige Book theo link tóm tắt mới
+# nhất trên trang chỉ mục.
+FED_DIRECT_REPORTS = [
+    ("h41", "Factors Affecting Reserve Balances (H.4.1)",
+     "https://www.federalreserve.gov/releases/h41/current/"),
+    ("z1", "Financial Accounts of the United States (Z.1)",
+     "https://www.federalreserve.gov/releases/z1/default.htm"),
+    ("scoos", "Senior Credit Officer Opinion Survey (SCOOS)",
+     "https://www.federalreserve.gov/data/scoos.htm"),
+    ("beige_book", "Beige Book",
+     "https://www.federalreserve.gov/monetarypolicy/publications/"
+     "beige-book-default.htm"),
+    ("capital_liquidity_rule",
+     "All Regulations — tương đương FRRS Update",
+     "https://www.federalreserve.gov/supervisionreg/reglisting.htm"),
+    ("release_data", "Industrial Production (G.17)",
+     "https://www.federalreserve.gov/releases/g17/current/"),
+    ("sloos", "Senior Loan Officer Opinion Survey (SLOOS)",
+     "https://www.federalreserve.gov/data/sloos.htm"),
+    ("release_data", "Consumer Credit (G.19)",
+     "https://www.federalreserve.gov/releases/g19/current/"),
+]
+FED_DIRECT_MAX_ATTACH = 3
+FED_DIRECT_MAX_ATTACH_BYTES = 5_000_000
+FED_DIRECT_MAX_FETCH = 18
 
 FED_HAWKISH = [
     ("inflation remains elevated", 3), ("inflation is too high", 3),
@@ -1463,7 +1507,8 @@ FED_WATCH_TOPICS = {
 FED_POLICY_TERMS = (
     "monetary policy", "federal funds", "inflation", "interest rate",
     "policy rate", "price stability", "labor market", "fomc",
-    "balance sheet", "reserve balances", "financial conditions")
+    "balance sheet", "reserve balances", "financial conditions",
+    "financial stability")
 FED_REJECT_TERMS = (
     "enforcement action", "consent order", "civil money penalty",
     "cease and desist", "prohibition order", "appointed",
@@ -1534,8 +1579,8 @@ FED_CATEGORIES = {
         "Z.1 kỳ sau sửa ngược dấu dòng tín dụng quý này.",
         "Z.1 quý tới và H.8 tín dụng ngân hàng hằng tuần trong snapshot."),
     "scoos": (
-        "SCOOS khảo sát tín dụng", "expectation", 74, ["Tín dụng"],
-        "Điều kiện cho vay thắt/nới của ngân hàng truyền thẳng tới tín dụng thật quý sau.",
+        "SCOOS điều kiện tài trợ dealer", "expectation", 74, ["Tín dụng"],
+        "Điều kiện tài trợ dealer/đòn bẩy qua repo thắt hay nới cho thấy plumbing thị trường trái phiếu đang căng hay dễ thở.",
         "Ngân hàng cho vay và người vay doanh nghiệp/hộ gia đình.",
         "Chưa có dòng tiền bắt buộc; chuẩn cho vay đổi thì dòng vay quý tới đổi theo.",
         "Khảo sát ý kiến, mẫu ngân hàng lớn; chuẩn thắt có thể do cầu vay yếu chứ không phải cung.",
@@ -1575,6 +1620,23 @@ FED_CATEGORIES = {
         "Số bị sửa kỳ sau hoặc nhiễu mùa vụ.",
         "Kỳ sau sửa ngược dấu biến động này.",
         "Kỳ công bố kế tiếp cùng chuỗi trong snapshot."),
+    "sloos": (
+        "SLOOS chuẩn cho vay ngân hàng", "expectation", 76, ["Tín dụng"],
+        "Chuẩn cho vay thắt/nới và cầu vay của ngân hàng truyền thẳng tới tín dụng thật quý sau — gốc Credit Impulse phía cung.",
+        "Ngân hàng cho vay và người vay doanh nghiệp/hộ gia đình.",
+        "Chưa có dòng tiền bắt buộc; chuẩn đổi thì dòng vay quý tới đổi theo.",
+        "Khảo sát ý kiến ngân hàng lớn; chuẩn thắt có thể do cầu vay yếu chứ không phải cung.",
+        "Tín dụng H.8 quý sau tăng mạnh ngược tín hiệu thắt chuẩn.",
+        "SLOOS quý tới + TOTLL/BUSLOANS trong snapshot."),
+    "working_paper": (
+        "Working paper Fed (FEDS/IFDP/Notes)", "expectation", 42,
+        ["Kỳ vọng lãi suất"],
+        "Nghiên cứu của chuyên viên Fed lộ khung phân tích đang được cân nhắc; chỉ thành chính sách khi FOMC/văn bản chính thức dùng lại lập luận.",
+        "Chưa ràng buộc ai; quan điểm tác giả, không phải lập trường Board/FOMC.",
+        "Không dòng tiền bắt buộc.",
+        "Bài nghiên cứu có thể bị phản biện/bỏ; đọc như tín hiệu khung tư duy, không phải quyết định.",
+        "Tuyên bố/biên bản kỳ tới đi ngược lập luận, hoặc không văn bản chính thức nào nhắc lại.",
+        "Biên bản/tuyên bố FOMC kế tiếp có dùng cùng cơ chế/kết luận không."),
     "other_policy": (
         "Thông cáo chính sách Fed", "policy", 55,
         ["Kỳ vọng lãi suất"],
@@ -1587,124 +1649,6 @@ FED_CATEGORIES = {
 }
 
 
-def fed_mail_config(env=None) -> dict:
-    env = os.environ if env is None else env
-    cfg = {k: (env.get(k) or "").strip() for k in FED_MAIL_SECRETS}
-    cfg["label"] = (env.get("GMAIL_FED_LABEL") or "").strip()
-    cfg["configured"] = all(cfg[k] for k in FED_MAIL_SECRETS)
-    return cfg
-
-
-def _http_json(req, timeout=30) -> dict:
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return json.loads(res.read(4_000_000).decode("utf-8", "ignore"))
-
-
-def gmail_access_token(cfg: dict) -> str:
-    body = urllib.parse.urlencode({
-        "client_id": cfg["GMAIL_OAUTH_CLIENT_ID"],
-        "client_secret": cfg["GMAIL_OAUTH_CLIENT_SECRET"],
-        "refresh_token": cfg["GMAIL_OAUTH_REFRESH_TOKEN"],
-        "grant_type": "refresh_token",
-    }).encode()
-    data = _http_json(urllib.request.Request(
-        "https://oauth2.googleapis.com/token", data=body,
-        headers={"Content-Type": "application/x-www-form-urlencoded"}))
-    token = data.get("access_token") or ""
-    if not token:
-        raise RuntimeError("Gmail OAuth không trả access_token "
-                           "(refresh token có thể đã hết hạn/bị thu hồi)")
-    return token
-
-
-def gmail_api_get(token: str, path: str, params=None) -> dict:
-    url = "https://gmail.googleapis.com/gmail/v1/users/me/" + path
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
-    return _http_json(urllib.request.Request(
-        url, headers={"Authorization": f"Bearer {token}",
-                      "Accept": "application/json"}))
-
-
-def _b64url_decode(data: str) -> bytes:
-    raw = (data or "").replace("-", "+").replace("_", "/")
-    raw += "=" * (-len(raw) % 4)
-    try:
-        return base64.b64decode(raw)
-    except Exception:
-        return b""
-
-
-def parse_gmail_message(msg: dict) -> dict:
-    """Trích metadata/body/link/đính kèm từ Gmail API message.
-    Không giữ người nhận, không giữ message id thô (chỉ hash)."""
-    payload = msg.get("payload") or {}
-    headers = {}
-    for h in payload.get("headers") or []:
-        headers[(h.get("name") or "").lower()] = h.get("value") or ""
-    texts, htmls, attachments = [], [], []
-
-    def walk(part):
-        mime = (part.get("mimeType") or "").lower()
-        body = part.get("body") or {}
-        filename = part.get("filename") or ""
-        if filename:
-            attachments.append({
-                "filename": filename[:160], "mime": mime,
-                "size": int(body.get("size") or 0),
-                "attachment_id": body.get("attachmentId") or "",
-            })
-        elif body.get("data"):
-            decoded = _b64url_decode(body["data"]).decode(
-                "utf-8", "ignore")
-            if mime == "text/plain":
-                texts.append(decoded)
-            elif mime == "text/html":
-                htmls.append(decoded)
-        for sub in part.get("parts") or []:
-            walk(sub)
-
-    walk(payload)
-    body_text = "\n".join(texts)
-    body_html = "\n".join(htmls)
-    if not body_text and body_html:
-        body_text = normalize(body_html)
-    links = [html.unescape(u) for u in re.findall(
-        r"https?://[^\s\"'<>)\]]+", body_text + " " + body_html)]
-    internal = int(msg.get("internalDate") or 0)
-    received = (datetime.fromtimestamp(internal / 1000, timezone.utc)
-                .isoformat() if internal else "")
-    return {
-        "message_hash": hashlib.sha256(
-            (msg.get("id") or "").encode()).hexdigest(),
-        "from": headers.get("from", ""),
-        "subject": normalize(headers.get("subject", ""))[:300],
-        "auth_results": headers.get("authentication-results", ""),
-        "received_at": received,
-        "date": received[:10],
-        "body": body_text[:60000],
-        "links": links,
-        "attachments": attachments,
-    }
-
-
-def verify_fed_sender(mail: dict) -> tuple:
-    """(ok, domain, auth_status). Người gửi phải đúng miền Fed;
-    Authentication-Results có mà fail thì loại, vắng thì ghi chưa có
-    trong mail và dựa thêm vào link gốc federalreserve.gov."""
-    m = re.search(r"[\w.+-]+@([\w.-]+)", mail.get("from", ""))
-    domain = (m.group(1).lower().rstrip(".") if m else "")
-    if domain not in FED_SENDER_DOMAINS and not domain.endswith(
-            ".federalreserve.gov"):
-        return False, domain, "sender_not_fed"
-    auth = (mail.get("auth_results") or "").lower()
-    if re.search(r"(dkim|spf|dmarc)=fail", auth):
-        return False, domain, "auth_fail"
-    if "dkim=pass" in auth or "dmarc=pass" in auth:
-        return True, domain, "dkim/dmarc pass"
-    return True, domain, "mail không kèm Authentication-Results"
-
-
 def canonical_fed_url(url: str) -> str:
     u = html.unescape((url or "").strip()).rstrip(".,;")
     u = u.split("#")[0]
@@ -1714,32 +1658,13 @@ def canonical_fed_url(url: str) -> str:
     return f"https://{host}{path}"
 
 
-def fed_original_links(mail: dict) -> list:
-    out, seen = [], set()
-    for link in mail.get("links") or []:
-        parsed = urllib.parse.urlparse(link)
-        host = parsed.netloc.lower()
-        if host != "federalreserve.gov" and not host.endswith(
-                ".federalreserve.gov"):
-            continue
-        if any(t in link.lower() for t in (
-                "unsubscribe", "subscription", "preferences",
-                "mailto:")):
-            continue
-        canon = canonical_fed_url(link)
-        if canon not in seen:
-            seen.add(canon)
-            out.append(canon)
-    return out
-
-
-def classify_fed_mail(subject: str, body: str, url: str = "") -> str:
+def classify_fed_doc(subject: str, body: str, url: str = "") -> str:
     text = fold(subject + " " + body[:4000] + " " + url)
     subj = fold(subject)
     if any(t in subj for t in FED_REJECT_TERMS):
         return ""
     if "summary of economic projections" in text or "dot plot" in text \
-            or "economic projections of federal reserve" in text:
+            or "economic projections" in text:
         return "sep"
     if "minutes of the federal open market committee" in text \
             or "fomc minutes" in text:
@@ -1749,6 +1674,10 @@ def classify_fed_mail(subject: str, body: str, url: str = "") -> str:
                 t in text for t in ("statement", "decided to",
                                     "target range", "monetarypolicy"))):
         return "fomc_statement"
+    if "/econres/feds/" in url or "/econres/ifdp/" in url \
+            or "/econres/notes/" in url or "feds paper" in subj \
+            or "feds notes" in subj:
+        return "working_paper"
     if "beige book" in text or "summary of commentary on current economic" in text:
         return "beige_book"
     if "senior credit officer opinion survey" in text or "scoos" in text:
@@ -1759,7 +1688,8 @@ def classify_fed_mail(subject: str, body: str, url: str = "") -> str:
     if "factors affecting reserve balances" in text or "h 4 1" in subj \
             or "/releases/h41" in url:
         return "h41"
-    if "testimony" in subj or "statement before the" in text:
+    if "testimony" in subj or "/testimony/" in url \
+            or "statement before the" in text:
         return "testimony"
     if any(t in text for t in (
             "capital requirements", "liquidity requirements",
@@ -1775,7 +1705,8 @@ def classify_fed_mail(subject: str, body: str, url: str = "") -> str:
             "balance sheet", "quantitative tightening",
             "securities holdings", "runoff")):
         return "liquidity_facility"
-    if "speech" in subj or "remarks by" in text or "/speeches/" in url:
+    if "speech" in subj or "remarks by" in text or "/speech/" in url \
+            or "/speeches/" in url:
         if any(t in text for t in FED_POLICY_TERMS):
             return "speech"
         return ""
@@ -1870,8 +1801,9 @@ def _speaker_of(subject: str, text: str) -> str:
 def _period_of(subject: str, text: str, date: str) -> str:
     hay = subject + " " + (text or "")[:3000]
     m = re.search(r"(week ending [A-Z][a-z]+ \d{1,2}, \d{4}|"
-                  r"Q[1-4] \d{4}|[A-Z][a-z]+ \d{4}|"
-                  r"as of [A-Z][a-z]+ \d{1,2}, \d{4})", hay)
+                  r"Q[1-4] \d{4}|[A-Z][a-z]+ \d{1,2}, \d{4}|"
+                  r"[A-Z][a-z]+ \d{4}|"
+                  r"as of [A-Z][a-z]+ \d{1,2}, \d{4})", hay, re.I)
     return m.group(1) if m else (f"công bố {date}" if date else "chưa rõ kỳ")
 
 
@@ -1920,8 +1852,10 @@ def fetch_bytes(url: str, timeout: int = 30) -> bytes:
 
 
 def fetch_fed_original(url: str) -> dict:
-    """Tải toàn văn gốc federalreserve.gov (HTML hoặc PDF)."""
+    """Tải toàn văn gốc federalreserve.gov (HTML hoặc PDF) + liệt kê
+    file PDF đính kèm trên chính trang gốc để tải đọc kèm."""
     data = fetch_bytes(url)
+    links = []
     if url.lower().endswith(".pdf") or data[:4] == b"%PDF":
         text = pdf_text(data)
         title = ""
@@ -1929,9 +1863,21 @@ def fetch_fed_original(url: str) -> dict:
         raw = data.decode("utf-8", "ignore")
         text = normalize(raw)
         title = title_of(raw)
+        seen = set()
+        for href in re.findall(r'href=["\']([^"\']+\.pdf[^"\']*)["\']',
+                               raw, re.I):
+            full = urllib.parse.urljoin(url, html.unescape(href))
+            host = urllib.parse.urlparse(full).netloc.lower()
+            if host != "federalreserve.gov" and not host.endswith(
+                    ".federalreserve.gov"):
+                continue
+            canon = canonical_fed_url(full)
+            if canon not in seen and canon != canonical_fed_url(url):
+                seen.add(canon)
+                links.append(canon)
     if len(text) < 200:
         raise RuntimeError("văn bản gốc tải được nhưng trích chữ quá ngắn")
-    return {"title": title, "text": text,
+    return {"title": title, "text": text, "links": links[:6],
             "sha256": hashlib.sha256(
                 hashable(text).encode()).hexdigest()}
 
@@ -2004,9 +1950,9 @@ def deep_read_fed(category: str, subject: str, text: str,
         "falsify": falsify,
         "milestone": milestone,
         "expectation": ("Chưa đo consensus/futures riêng cho mục này "
-                        "trong kho mail; phần bất ngờ chỉ rõ khi đối "
-                        "chiếu futures/lợi suất trước–sau ở đèn Kỳ "
-                        "vọng, không suy từ tiêu đề mail."),
+                        "trong kho; phần bất ngờ chỉ rõ khi đối chiếu "
+                        "futures/lợi suất trước–sau ở đèn Kỳ vọng, "
+                        "không suy từ tiêu đề."),
         "interpretation": interpretation,
         "tone_score": tone["score"], "tone_label": tone["label"],
         "tone_delta": tone_delta,
@@ -2018,94 +1964,123 @@ def deep_read_fed(category: str, subject: str, text: str,
     }
 
 
-def process_fed_mail_messages(messages: list, state: dict, now: str,
-                              fetch_original=None,
-                              download_attachment=None) -> tuple:
-    """Xử lý mail đã parse (fixture kiểm chứng không cần mạng).
-    Trả (articles, summary, history_lines). State được cập nhật tại
-    chỗ: seen hash, event id, văn bản kỳ trước theo loại."""
+def process_fed_direct_items(items: list, state: dict, now: str,
+                             fetch_original=None,
+                             download_attachment=None) -> tuple:
+    """Đọc sâu mục Fed trực tiếp (RSS + báo cáo gốc). Fixture kiểm
+    chứng không cần mạng qua fetch_original/download_attachment.
+    Trả (articles, summary, history_lines). State cập nhật tại chỗ:
+    mã sự kiện đã thấy, văn bản kỳ trước theo loại để so câu từ."""
     fetch_original = fetch_original or fetch_fed_original
+    download_attachment = download_attachment or fetch_bytes
     baseline = not state.get("baseline_done")
-    prev_latest_at = state.get("latest_received_at") or ""
-    seen_hashes = list(state.get("seen_message_hashes") or [])
+    prev_latest_date = state.get("latest_date") or ""
     seen_events = list(state.get("seen_event_ids") or [])
     docs = state.setdefault("docs", {})
-    articles, lines = [], []
-    counts = {"listed": len(messages), "matched": 0, "rejected": 0,
+    counts = {"listed": len(items), "matched": 0, "rejected": 0,
               "unverified": 0, "duplicates": 0, "new_count": 0}
-    ordered = sorted(messages, key=lambda m: m.get("received_at") or "")
-    for mail in ordered:
-        if mail["message_hash"] in seen_hashes:
-            counts["duplicates"] += 1
-            continue
-        seen_hashes.append(mail["message_hash"])
-        ok, domain, auth = verify_fed_sender(mail)
-        if not ok:
+    # Lọc trước khi tải: đúng miền Fed + loại trọng yếu. Enforcement/
+    # hành chính/lễ nghi bị loại ở classify_fed_doc.
+    candidates = []
+    for item in items:
+        url = canonical_fed_url(item.get("url", ""))
+        host = urllib.parse.urlparse(url).netloc.lower()
+        if host != "federalreserve.gov" and not host.endswith(
+                ".federalreserve.gov"):
             counts["rejected"] += 1
             continue
-        links = fed_original_links(mail)
-        category = classify_fed_mail(
-            mail["subject"], mail["body"], links[0] if links else "")
+        category = item.get("category_hint") or classify_fed_doc(
+            item.get("title", ""), item.get("excerpt", ""), url)
         if not category:
             counts["rejected"] += 1
             continue
-        if not links:
-            counts["unverified"] += 1
-            continue
-        # Link gốc tốt nhất: ưu tiên đường dẫn khớp loại văn bản.
-        def link_rank(u):
-            low = u.lower()
-            bonus = 0
-            for token in ("monetarypolicy", "pressreleases", "speeches",
-                          "releases", "publications"):
-                if token in low:
-                    bonus += 2
-            return bonus - (3 if low.endswith(".pdf") else 0)
-        url = sorted(links, key=link_rank, reverse=True)[0]
-        event_id = hashlib.sha256(
-            f"{category}|{url}|{mail['date']}".encode()).hexdigest()[:24]
-        if event_id in seen_events:
+        candidates.append({**item, "url": url, "category": category})
+    # Mỗi lượt tải sâu tối đa FED_DIRECT_MAX_FETCH mục mới nhất chưa
+    # thấy; phần còn lại lượt sau xử tiếp, không badge hàng loạt.
+    fresh = []
+    for item in sorted(candidates, key=lambda x: (
+            FED_CATEGORIES[x["category"]][2], x.get("date") or ""),
+            reverse=True):
+        pre_id = hashlib.sha256(
+            f"{item['category']}|{item['url']}|{item.get('date','')}"
+            .encode()).hexdigest()[:24]
+        if pre_id in seen_events and not item.get("category_hint"):
             counts["duplicates"] += 1
             continue
+        fresh.append({**item, "pre_id": pre_id})
+        if len(fresh) >= FED_DIRECT_MAX_FETCH:
+            break
+    # Tải toàn văn gốc song song có giới hạn (6 luồng như quét đa
+    # nguồn); xử lý/so kỳ trước vẫn tuần tự theo ngày cho đúng Δ.
+    prefetched = {}
+    def _load(item):
         try:
-            original = fetch_original(url)
+            return item["url"], fetch_original(item["url"])
         except Exception:
+            return item["url"], None
+    if fresh:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for url_key, original in pool.map(_load, fresh):
+                prefetched[url_key] = original
+    articles, lines = [], []
+    latest_date = prev_latest_date
+    for item in sorted(fresh, key=lambda x: x.get("date") or ""):
+        category, url = item["category"], item["url"]
+        original = prefetched.get(url)
+        if original is None:
             counts["unverified"] += 1
+            continue
+        # Báo cáo gốc cùng URL mọi kỳ: mã sự kiện theo hash nội
+        # dung, kỳ mới hash mới; hash cũ là trùng.
+        event_id = hashlib.sha256(
+            f"{category}|{url}|{original.get('sha256','')}"
+            .encode()).hexdigest()[:24] if item.get("category_hint") \
+            else item["pre_id"]
+        if event_id in seen_events or (
+                item.get("category_hint")
+                and (docs.get(category) or {}).get("sha256")
+                == original.get("sha256")):
+            counts["duplicates"] += 1
             continue
         seen_events.append(event_id)
         attach_meta, attach_texts = [], []
-        for att in (mail.get("attachments") or [])[:FED_MAIL_MAX_ATTACH]:
-            meta = {"filename": att["filename"], "mime": att["mime"],
-                    "size": att["size"], "sha256": "",
-                    "text_chars": 0, "excerpt": ""}
-            if download_attachment and att.get("attachment_id") \
-                    and att["size"] <= FED_MAIL_MAX_ATTACH_BYTES:
-                try:
-                    data = download_attachment(mail, att)
-                    meta["sha256"] = hashlib.sha256(data).hexdigest()
+        for link in (original.get("links") or [])[:FED_DIRECT_MAX_ATTACH]:
+            meta = {"filename": link.rsplit("/", 1)[-1][:160],
+                    "mime": "application/pdf", "size": 0,
+                    "sha256": "", "text_chars": 0, "excerpt": "",
+                    "url": link}
+            try:
+                data = download_attachment(link)
+                meta["size"] = len(data)
+                meta["sha256"] = hashlib.sha256(data).hexdigest()
+                if len(data) <= FED_DIRECT_MAX_ATTACH_BYTES:
                     text = attachment_text(
-                        att["filename"], att["mime"], data)
+                        meta["filename"], meta["mime"], data)
                     meta["text_chars"] = len(text)
                     meta["excerpt"] = text[:280]
                     if text:
                         attach_texts.append(text)
-                except Exception:
-                    meta["excerpt"] = "Chưa tải/trích được file đính kèm."
+                else:
+                    meta["excerpt"] = "File gốc quá lớn, chỉ ghi hash."
+            except Exception:
+                meta["excerpt"] = "Chưa tải/trích được file đính kèm."
             attach_meta.append(meta)
+        date = item.get("date") or parse_pub_date(_period_of(
+            item.get("title", ""), original["text"], "")) or now[:10]
         prev_doc = docs.get(category)
-        deep = deep_read_fed(category, mail["subject"],
+        deep = deep_read_fed(category, item.get("title", ""),
                              original["text"], attach_texts,
-                             mail["date"], prev_doc)
+                             date, prev_doc)
         label, axis, score, criteria = FED_CATEGORIES[category][:4]
         is_new = bool(not baseline and (
-            not prev_latest_at
-            or (mail.get("received_at") or "") > prev_latest_at))
+            not prev_latest_date or date > prev_latest_date))
         if is_new:
             counts["new_count"] += 1
         counts["matched"] += 1
-        title = original.get("title") or mail["subject"]
+        latest_date = max(latest_date, date)
+        title = original.get("title") or item.get("title", "")
         art = {
-            "title": title[:300], "date": mail["date"], "url": url,
+            "title": title[:300], "date": date, "url": url,
             "criteria": criteria,
             "cluster_id": cluster_for(
                 criteria, fold(title + " " + deep["fact"])),
@@ -2113,13 +2088,15 @@ def process_fed_mail_messages(messages: list, state: dict, now: str,
             "relevance_score": score,
             "relevance_priority": "now" if score >= 55 else "watch",
             "relevance_reason": (
-                f"Mail Fed ({domain}) báo {label.lower()}; đã tải và "
-                f"đọc toàn văn gốc {deep['full_text_chars']} ký tự"
-                + (f" + {len(attach_texts)} file đính kèm trích được chữ"
-                   if attach_texts else "")
-                + ". Mail chỉ là chuông báo, văn bản gốc là nguồn sự thật."),
+                f"Quét trực tiếp {item.get('feed') or 'Fed'}: "
+                f"{label.lower()}; đã tải và đọc toàn văn gốc "
+                f"{deep['full_text_chars']} ký tự"
+                + (f" + {len(attach_texts)} file PDF đính kèm "
+                   "trích được chữ" if attach_texts else "")
+                + ". Không qua mail, không qua bản xào."),
             "primary_topic": criteria[0] if criteria else "Kỳ vọng lãi suất",
-            "source_id": "fed-mail", "source_name": "Mail Fed → văn bản gốc",
+            "source_id": "fed-direct",
+            "source_name": "Fed trực tiếp → văn bản gốc",
             "source_tier": 1, "agency": deep["speaker"],
             "axis": axis, "law_status": deep["law_status"],
             "effective_date": deep["effective_date"],
@@ -2129,20 +2106,18 @@ def process_fed_mail_messages(messages: list, state: dict, now: str,
             "silent_backfill": not is_new,
             "spread_sources": [], "dup_count": 0,
             "event_id": event_id,
-            "fed_mail": {
+            "fed_direct": {
                 "event_id": event_id,
-                "message_hash": mail["message_hash"][:16],
-                "sender_domain": domain, "auth_status": auth,
-                "received_at": mail.get("received_at") or "",
+                "feed": item.get("feed") or "Fed trực tiếp",
                 "original_url": url,
                 "original_sha256": original.get("sha256", ""),
                 "attachments": attach_meta,
                 "deep": {k: v for k, v in deep.items()
                          if k not in ("topics", "terms")},
                 "timeline": [
-                    {"stage": "Mail Fed báo", "at": mail.get("received_at") or ""},
-                    {"stage": "Văn bản gốc công bố", "at": mail["date"]},
-                    {"stage": "Collector đọc sâu", "at": now},
+                    {"stage": "Văn bản gốc công bố", "at": date},
+                    {"stage": "Collector quét trực tiếp + đọc sâu",
+                     "at": now},
                 ] + ([{"stage": "Hiệu lực/góp ý tới",
                        "at": deep["effective_date"]}]
                      if deep["effective_date"] else []),
@@ -2150,7 +2125,7 @@ def process_fed_mail_messages(messages: list, state: dict, now: str,
         }
         articles.append(art)
         docs[category] = {
-            "date": mail["date"], "url": url,
+            "date": date, "url": url,
             "tone_score": deep["tone_score"],
             "terms": deep["terms"], "topics": deep["topics"],
             "sha256": original.get("sha256", ""),
@@ -2158,23 +2133,21 @@ def process_fed_mail_messages(messages: list, state: dict, now: str,
         if is_new:
             lines.append(json.dumps({
                 "checked_at": now, "event_id": event_id,
-                "stage": "fed-mail", "url": url, "title": art["title"],
-                "date": mail["date"], "source": "fed-mail",
+                "stage": "fed-direct", "url": url, "title": art["title"],
+                "date": date, "source": "fed-direct",
                 "axis": axis, "category": category,
                 "status": "new-article", "relevance_score": score,
             }, ensure_ascii=False))
-    latest_received = max(
-        [prev_latest_at] + [m.get("received_at") or "" for m in messages])
-    state["seen_message_hashes"] = seen_hashes[-800:]
     state["seen_event_ids"] = seen_events[-800:]
-    state["latest_received_at"] = latest_received
-    state["latest_date"] = latest_received[:10]
+    state["latest_date"] = latest_date
     state["baseline_done"] = True
     state["last_checked_at"] = now
+    for legacy in ("seen_message_hashes", "latest_received_at"):
+        state.pop(legacy, None)
     summary = {
         "status": "partial" if counts["unverified"] else "ok",
         "configured": True, "checked_at": now,
-        "baseline": baseline, "latest_date": latest_received[:10] or None,
+        "baseline": baseline, "latest_date": latest_date or None,
         "error": None, **counts,
     }
     articles.sort(key=lambda a: (a["is_new_publication"],
@@ -2183,112 +2156,92 @@ def process_fed_mail_messages(messages: list, state: dict, now: str,
     return articles[:12], summary, lines
 
 
-def scan_fed_mail(data: dict, now: str) -> tuple:
-    """Đọc Gmail bằng OAuth từ GitHub Secret. Chưa cấu hình là trạng
-    thái riêng (không lỗi, không 0 tin); lỗi OAuth/API là lỗi nguồn
-    riêng, không nuốt các nguồn ba trục còn lại."""
-    cfg = fed_mail_config()
-    if not cfg["configured"]:
-        return [], {
-            "status": "not_configured", "configured": False,
-            "checked_at": now, "baseline": False, "latest_date": None,
-            "listed": 0, "matched": 0, "rejected": 0, "unverified": 0,
-            "duplicates": 0, "new_count": 0,
-            "error": None,
-            "setup": ("Chưa nối Gmail OAuth: thêm 3 GitHub Secret "
-                      "GMAIL_OAUTH_CLIENT_ID, GMAIL_OAUTH_CLIENT_SECRET, "
-                      "GMAIL_OAUTH_REFRESH_TOKEN (file fed-mail-setup.py "
-                      "ở Cài đặt tạo refresh token một lần)."),
-        }, []
-    state = data.setdefault("fed_mail_state", {})
-    try:
-        token = gmail_access_token(cfg)
-        query = "from:(federalreserve.gov) newer_than:180d"
-        if cfg["label"]:
-            query = f'label:"{cfg["label"]}" ' + query
-        listing = gmail_api_get(token, "messages", {
-            "q": query, "maxResults": FED_MAIL_MAX_LIST})
-        refs = listing.get("messages") or []
-        seen = set(state.get("seen_message_hashes") or [])
-        messages = []
-        for ref in refs:
-            digest = hashlib.sha256(
-                (ref.get("id") or "").encode()).hexdigest()
-            if digest in seen:
+def scan_fed_direct(data: dict, now: str) -> tuple:
+    """Quét thẳng RSS + báo cáo gốc Fed công khai. Không Gmail,
+    không Secret, không cấu hình. Một feed lỗi ghi lỗi riêng; chỉ
+    khi mọi nguồn Fed đều lỗi mới là trạng thái error."""
+    legacy = data.pop("fed_mail_state", None)
+    state = data.setdefault(
+        "fed_direct_state", legacy if isinstance(legacy, dict) else {})
+    items, errors = [], []
+    feeds_ok = 0
+    for name, url in FED_DIRECT_FEEDS:
+        try:
+            for item in parse_rss_items(fetch_text(url)):
+                items.append({**item, "feed": name})
+            feeds_ok += 1
+        except Exception as exc:
+            errors.append(f"{name}: {str(exc)[:120]}")
+    reports_ok = 0
+    for category, title, url in FED_DIRECT_REPORTS:
+        item_url = url
+        if category == "beige_book":
+            try:
+                raw = fetch_text(url)
+                found = re.findall(
+                    r"beigebook(\d{6})-summary\.htm", raw)
+                if found:
+                    item_url = ("https://www.federalreserve.gov/"
+                                "monetarypolicy/beigebook"
+                                f"{max(found)}-summary.htm")
+                reports_ok += 1
+            except Exception as exc:
+                errors.append(f"Beige Book: {str(exc)[:120]}")
                 continue
-            raw = gmail_api_get(
-                token, f"messages/{ref.get('id')}", {"format": "full"})
-            messages.append(parse_gmail_message(raw))
-
-        def download(mail, att):
-            # attachment_id chỉ sống trong lượt này; message id thô
-            # không lưu vào kho nên tải ngay khi còn trong bộ nhớ.
-            for ref in refs:
-                if hashlib.sha256((ref.get("id") or "").encode()
-                                  ).hexdigest() == mail["message_hash"]:
-                    got = gmail_api_get(
-                        token,
-                        f"messages/{ref['id']}/attachments/"
-                        f"{att['attachment_id']}")
-                    return _b64url_decode(got.get("data") or "")
-            return b""
-
-        articles, summary, lines = process_fed_mail_messages(
-            messages, state, now, download_attachment=download)
-        summary["listed"] = len(refs)
-        return articles, summary, lines
-    except Exception as exc:
+        items.append({"title": title, "url": item_url, "date": "",
+                      "excerpt": "", "feed": "Fed · báo cáo gốc",
+                      "category_hint": category})
+    if feeds_ok == 0 and reports_ok == 0 and not items:
         return [], {
             "status": "error", "configured": True, "checked_at": now,
             "baseline": not state.get("baseline_done"),
             "latest_date": state.get("latest_date"),
             "listed": 0, "matched": 0, "rejected": 0, "unverified": 0,
             "duplicates": 0, "new_count": 0,
-            "error": str(exc)[:300],
+            "feeds_ok": 0, "feeds_total": len(FED_DIRECT_FEEDS),
+            "error": "; ".join(errors[:3]) or "Không quét được Fed",
         }, []
+    articles, summary, lines = process_fed_direct_items(
+        items, state, now)
+    summary["feeds_ok"] = feeds_ok
+    summary["feeds_total"] = len(FED_DIRECT_FEEDS)
+    if errors:
+        summary["status"] = "partial"
+        summary["error"] = "; ".join(errors[:3])
+    return articles, summary, lines
 
 
-def attach_fed_mail(data: dict, now: str, multi_matched: list,
-                    multi_statuses: list) -> tuple:
-    """Gộp mail Fed vào luồng ba trục: trùng sự kiện với RSS thì bản
-    mail đã đọc sâu thắng, bản lan ghi spread; trạng thái nguồn mail
-    tách riêng (chưa nối / lỗi / một phần / ok)."""
-    mail_articles, summary, lines = scan_fed_mail(data, now)
-    combined = dedupe_spread(list(multi_matched) + mail_articles)
+def attach_fed_direct(data: dict, now: str, multi_matched: list,
+                      multi_statuses: list) -> tuple:
+    """Gộp Fed trực tiếp vào luồng ba trục: trùng sự kiện với RSS
+    nông thì bản đã đọc sâu thắng, bản lan ghi spread."""
+    direct_articles, summary, lines = scan_fed_direct(data, now)
+    combined = dedupe_spread(list(multi_matched) + direct_articles)
     combined.sort(key=lambda a: (
         a.get("is_new_publication", False),
         a.get("relevance_score", 0), a.get("date", "")), reverse=True)
     statuses = list(multi_statuses)
-    unscanned = list(UNSCANNED_SOURCES)
-    if summary["configured"]:
-        statuses.append({
-            "id": "fed-mail", "name": "Mail Fed → văn bản gốc",
-            "tier": 1, "axis": "policy",
-            "url": "https://www.federalreserve.gov/",
-            "ok": summary["status"] in ("ok", "partial"),
-            "error": summary.get("error"),
-            "listed": summary["listed"], "matched": summary["matched"],
-            "new_count": summary["new_count"],
-            "baseline": summary["baseline"],
-            "latest_date": summary["latest_date"],
-        })
-    else:
-        unscanned.append({
-            "name": "Mail Fed (Gmail OAuth)",
-            "url": "https://www.federalreserve.gov/",
-            "reason": summary["setup"] + " Chưa tính vào nguồn đang quét.",
-        })
-    return combined, statuses, unscanned, summary, lines
-
+    statuses.append({
+        "id": "fed-direct", "name": "Fed trực tiếp → văn bản gốc",
+        "tier": 1, "axis": "policy",
+        "url": "https://www.federalreserve.gov/",
+        "ok": summary["status"] in ("ok", "partial"),
+        "error": summary.get("error"),
+        "listed": summary["listed"], "matched": summary["matched"],
+        "new_count": summary["new_count"],
+        "baseline": summary["baseline"],
+        "latest_date": summary["latest_date"],
+    })
+    return combined, statuses, list(UNSCANNED_SOURCES), summary, lines
 
 
 def dedupe_spread(items: list) -> list:
     """Trùng/xào nấu: cùng URL gốc/mã sự kiện hoặc vân tay tiêu đề
-    gần nhau thì giữ một bản — bản mail Fed đã đọc sâu thắng RSS,
+    gần nhau thì giữ một bản — bản Fed trực tiếp đọc sâu thắng RSS,
     còn lại bản tầng gốc nhất. Bản lan ghi ai lan + tiêu đề bị đổi,
     không thành mục riêng, không badge riêng."""
     def richness(a):
-        return (1 if a.get("fed_mail") else 0,
+        return (1 if (a.get("fed_direct") or a.get("fed_mail")) else 0,
                 -a.get("source_tier", 9), a.get("relevance_score", 0))
     ordered = sorted(items, key=richness, reverse=True)
     kept = []
@@ -2498,10 +2451,10 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         # lại vẫn quét, lỗi ghi riêng từng nguồn, không gọi là 0 tin.
         multi_matched, multi_statuses, multi_lines = \
             scan_multi_sources(data, now)
-        multi_matched, multi_statuses, unscanned, fed_mail, \
-            mail_lines = attach_fed_mail(
+        multi_matched, multi_statuses, unscanned, fed_direct, \
+            direct_lines = attach_fed_direct(
                 data, now, multi_matched, multi_statuses)
-        multi_lines = multi_lines + mail_lines
+        multi_lines = multi_lines + direct_lines
         multi_fresh = [a for a in multi_matched
                        if a["is_new_publication"]][:30]
         prev_recent = [a for a in (prev_scan.get("recent_articles") or [])
@@ -2520,7 +2473,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "sources_ok": sum(1 for x in multi_statuses if x["ok"]),
             "sources_total": len(multi_statuses) + 1,
             "multi_new_count": len(multi_fresh),
-            "fed_mail": fed_mail,
+            "fed_direct": fed_direct,
             "axis_counts": {
                 axis: sum(1 for a in multi_matched if a["axis"] == axis)
                 for axis in ("data", "policy", "expectation")},
@@ -2530,7 +2483,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "new_articles": multi_fresh,
             "recent_articles": merge_scan_recent(
                 prev_recent, multi_fresh + multi_matched[:45]),
-            "scan_version": 3,
+            "scan_version": 4,
         }
         return 0, multi_lines
     unseen = [u for u in listed if u not in known]
@@ -2704,10 +2657,10 @@ def scan_new_articles(data: dict, now: str) -> tuple:
     # nhưng im lặng, không badge.
     multi_matched, multi_statuses, multi_lines = \
         scan_multi_sources(data, now)
-    multi_matched, multi_statuses, unscanned, fed_mail, mail_lines = \
-        attach_fed_mail(data, now, multi_matched, multi_statuses)
+    multi_matched, multi_statuses, unscanned, fed_direct, direct_lines = \
+        attach_fed_direct(data, now, multi_matched, multi_statuses)
     lines.extend(multi_lines)
-    lines.extend(mail_lines)
+    lines.extend(direct_lines)
     multi_new = [a for a in multi_matched if a["is_new_publication"]]
     tapchi_src = {"axis": "expectation"}
     fresh_report = [{
@@ -2755,25 +2708,24 @@ def scan_new_articles(data: dict, now: str) -> tuple:
                 "primary_topic", rel["primary_topic"]),
         })
     failed_sources = [x["name"] for x in multi_statuses if not x["ok"]]
-    mail_text = (
-        " Mail Fed chưa nối Gmail OAuth (chưa quét, không tính 0 tin)."
-        if fed_mail["status"] == "not_configured" else
-        f" Mail Fed lỗi: {fed_mail.get('error') or 'không rõ'} "
-        "(không kết luận 0 mail)."
-        if fed_mail["status"] == "error" else
-        f" Mail Fed: {fed_mail['matched']} mục đọc sâu từ văn bản gốc, "
-        f"{fed_mail['new_count']} mới thật, {fed_mail['rejected']} loại "
+    direct_text = (
+        f" Fed trực tiếp lỗi: {fed_direct.get('error') or 'không rõ'} "
+        "(không kết luận 0 tin)."
+        if fed_direct["status"] == "error" else
+        f" Fed trực tiếp: {fed_direct['matched']} mục đọc sâu từ văn "
+        f"bản gốc, {fed_direct['new_count']} mới thật, "
+        f"{fed_direct['rejected']} loại "
         f"(enforcement/hành chính/không chính sách), "
-        f"{fed_mail['unverified']} chưa xác thực gốc, "
-        f"{fed_mail['duplicates']} trùng"
-        + ("; lượt nền im lặng." if fed_mail["baseline"] else "."))
+        f"{fed_direct['unverified']} chưa tải được gốc, "
+        f"{fed_direct['duplicates']} trùng"
+        + ("; lượt nền im lặng." if fed_direct["baseline"] else "."))
     message += (
         f" Ba trục: quét {sum(1 for x in multi_statuses if x['ok']) + 1}"
         f"/{len(multi_statuses) + 1} nguồn trực tiếp, "
         f"{len(multi_new)} mục mới thật ngoài tạp chí"
         + (f"; nguồn lỗi: {', '.join(failed_sources)} "
            "(không kết luận 0 tin ở nguồn lỗi)" if failed_sources else "")
-        + "." + mail_text)
+        + "." + direct_text)
     cluster_attached = {}
     for a in matched_new[:SCAN_MAX_ATTACH]:
         if a["cluster_id"]:
@@ -2803,8 +2755,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "recent_articles": merge_scan_recent(
             prev_recent, fresh_report + multi_matched[:45]),
         "relevance_version": 2,
-        "scan_version": 3,
-        "fed_mail": fed_mail,
+        "scan_version": 4,
+        "fed_direct": fed_direct,
         "sources": multi_statuses + [{
             "id": "tapchinganhang", "name": "Tạp chí Ngân hàng",
             "tier": 2, "axis": "expectation",
