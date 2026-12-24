@@ -1013,6 +1013,12 @@ def article_meta(url: str, listing_title: str) -> dict:
         excerpt = normalize(m.group(1))[:280]
     if not excerpt:
         excerpt = normalize(raw)[:280]
+    # 5.6.4 khuôn đọc thực chiến: giữ trích đoạn thân bài đủ dài
+    # để đọc thật trong app, không chỉ meta description 280 ký tự.
+    paragraphs = [normalize(x) for x in re.findall(
+        r"(?is)<p(?:\s[^>]*)?>(.*?)</p>", raw)]
+    body = " ".join(x for x in paragraphs if len(x) > 60)
+    original_excerpt = (body or excerpt)[:2400]
     slug = url.rsplit("/", 1)[-1]
     haystack = fold(slug.replace("-", " ") + " " + title)
     criteria = [name for name, keys in SCAN_CRITERIA.items()
@@ -1030,6 +1036,7 @@ def article_meta(url: str, listing_title: str) -> dict:
     return {
         "url": url, "title": title, "date": published,
         "criteria": criteria, "excerpt": excerpt,
+        "original_excerpt": original_excerpt, "original_lang": "vi",
         "cluster_id": cluster_for(criteria, haystack),
         "relevance_score": relevance["score"],
         "relevance_priority": relevance["priority"],
@@ -1280,6 +1287,8 @@ def parse_rss_items(raw: str) -> list:
                 block, ("pubDate", "dc:date", "date", "published"))),
             "excerpt": _xml_field(
                 block, ("description", "summary"))[:280],
+            "original_excerpt": _xml_field(
+                block, ("description", "summary", "content:encoded"))[:2400],
         })
     return items
 
@@ -1319,6 +1328,9 @@ def fetch_source_items(src: dict) -> list:
                 "title": r.get("title") or "", "url": r.get("html_url") or "",
                 "date": r.get("publication_date") or "",
                 "excerpt": normalize(r.get("abstract") or "")[:280],
+                "original_excerpt": normalize(
+                    r.get("abstract") or "")[:2400],
+                "original_lang": "en",
                 "agency": agencies or src["agency"],
                 "law_status": status, "effective_date": effective,
                 "comments_close": r.get("comments_close_on") or "",
@@ -1754,7 +1766,7 @@ def fed_tone(text: str) -> dict:
             "hawkish_terms": h_hits, "dovish_terms": d_hits}
 
 
-def _key_sentences(text: str, limit: int = 3) -> list:
+def _key_sentences(text: str, limit: int = 5) -> list:
     scored = []
     for s in _sentences(text):
         h, _ = _lexicon_hits(s, FED_HAWKISH)
@@ -1763,7 +1775,7 @@ def _key_sentences(text: str, limit: int = 3) -> list:
         numbers = 1 if re.search(r"\d", s) else 0
         scored.append((abs(h - d) + policy + numbers, s))
     scored.sort(key=lambda x: -x[0])
-    return [s[:360] for _, s in scored[:limit] if _ > 0]
+    return [s[:600] for _, s in scored[:limit] if _ > 0]
 
 
 def _assumption_sentences(text: str) -> list:
@@ -1781,8 +1793,8 @@ def _number_lines(text: str) -> list:
     for s in _sentences(text):
         if re.search(r"(\$|percent|billion|trillion|basis points|"
                      r"target range)", s.lower()) and re.search(r"\d", s):
-            out.append(s[:320])
-        if len(out) >= 4:
+            out.append(s[:500])
+        if len(out) >= 6:
             break
     return out
 
@@ -1909,6 +1921,15 @@ def deep_read_fed(category: str, subject: str, text: str,
         tone_delta = round(tone["score"] - prev["tone_score"], 1)
     key = _key_sentences(full)
     numbers = _number_lines(full)
+    # Trích đoạn gốc liên tục quanh câu quyết định đầu tiên (5.6.4):
+    # đủ ngữ cảnh để đọc/dịch trong app, vẫn là trích đoạn ngắn kèm
+    # link gốc chứ không lưu toàn văn vào kho.
+    flat = re.sub(r"\s+", " ", full).strip()
+    anchor = flat.find(key[0][:80]) if key else -1
+    if anchor >= 0:
+        original_excerpt = flat[max(0, anchor - 400):anchor + 2000]
+    else:
+        original_excerpt = flat[:2400]
     assumptions = _assumption_sentences(full)
     effective = _effective_of(full)
     law_status = ""
@@ -1954,6 +1975,8 @@ def deep_read_fed(category: str, subject: str, text: str,
                         "futures/lợi suất trước–sau ở đèn Kỳ vọng, "
                         "không suy từ tiêu đề."),
         "interpretation": interpretation,
+        "original_excerpt": original_excerpt,
+        "original_lang": "en",
         "tone_score": tone["score"], "tone_label": tone["label"],
         "tone_delta": tone_delta,
         "new_terms": sorted(terms_now - prev_terms) if prev else [],
@@ -2057,7 +2080,7 @@ def process_fed_direct_items(items: list, state: dict, now: str,
                     text = attachment_text(
                         meta["filename"], meta["mime"], data)
                     meta["text_chars"] = len(text)
-                    meta["excerpt"] = text[:280]
+                    meta["excerpt"] = text[:800]
                     if text:
                         attach_texts.append(text)
                 else:
@@ -2085,6 +2108,8 @@ def process_fed_direct_items(items: list, state: dict, now: str,
             "cluster_id": cluster_for(
                 criteria, fold(title + " " + deep["fact"])),
             "excerpt": deep["fact"][:280],
+            "original_excerpt": deep.get("original_excerpt", ""),
+            "original_lang": "en",
             "relevance_score": score,
             "relevance_priority": "now" if score >= 55 else "watch",
             "relevance_reason": (
@@ -2354,6 +2379,12 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 "criteria": criteria,
                 "cluster_id": cluster_for(criteria, haystack),
                 "excerpt": excerpt,
+                "original_excerpt": (
+                    raw_item.get("original_excerpt") or excerpt)[:2400],
+                "original_lang": raw_item.get("original_lang") or (
+                    "vi" if src["id"] in (
+                        "sbv", "congbao", "nso", "baochinhphu",
+                        "thoibaonganhang") else "en"),
                 "relevance_score": score,
                 "relevance_priority": (
                     "now" if score >= 55 else
@@ -2483,7 +2514,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "new_articles": multi_fresh,
             "recent_articles": merge_scan_recent(
                 prev_recent, multi_fresh + multi_matched[:45]),
-            "scan_version": 4,
+            "scan_version": 5,
         }
         return 0, multi_lines
     unseen = [u for u in listed if u not in known]
@@ -2667,6 +2698,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "title": a["title"], "date": a["date"], "url": a["url"],
         "criteria": a["criteria"], "cluster_id": a["cluster_id"],
         "excerpt": a.get("excerpt", ""),
+        "original_excerpt": a.get("original_excerpt", ""),
+        "original_lang": "vi",
         "detected_at": now, "baseline": baseline,
         "relevance_score": a.get("relevance_score"),
         "relevance_priority": a.get("relevance_priority"),
@@ -2755,7 +2788,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "recent_articles": merge_scan_recent(
             prev_recent, fresh_report + multi_matched[:45]),
         "relevance_version": 2,
-        "scan_version": 4,
+        "scan_version": 5,
         "fed_direct": fed_direct,
         "sources": multi_statuses + [{
             "id": "tapchinganhang", "name": "Tạp chí Ngân hàng",
