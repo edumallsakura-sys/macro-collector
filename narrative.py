@@ -804,7 +804,7 @@ SCAN_CRITERIA = {
     "Plumbing": ["thanh toan", "iso 20022", "luu ky", "bu tru",
                  "ha tang thanh toan", "open api", "ekyc", "kyc"],
     "Trung tâm tài chính quốc tế": ["trung tam tai chinh quoc te",
-                                    "vifc", "sandbox"],
+                                    "vifc", "sandbox tai chinh"],
     "Tài sản số": ["tai san so", "tai san ma hoa", "stablecoin",
                    "tien ma hoa", "blockchain", "cbdc", "tien ky thuat so"],
 }
@@ -842,8 +842,8 @@ STRONG_SIGNALS = [
       "ekyc phi cu tru", "tai khoan da tien te",
       "he thong thanh toan"]),
     ("Trung tâm tài chính quốc tế", "IFC/VIFC",
-     ["trung tam tai chinh quoc te", "vifc", "sandbox",
-      "dong von toan cau"]),
+     ["trung tam tai chinh quoc te", "vifc", "sandbox tai chinh",
+      "co che thu nghiem co kiem soat", "dong von toan cau"]),
     ("Tài sản số", "thí điểm tài sản mã hóa/stablecoin/CBDC",
      ["thi diem thi truong tai san ma hoa", "tai san ma hoa",
       "stablecoin", "cbdc", "tien ma hoa", "tai san so"]),
@@ -864,14 +864,19 @@ STRONG_SIGNALS = [
       "pce price", "consumer price", "employment situation",
       "unemployment", "tinh hinh kinh te xa hoi", "chi so gia tieu dung",
       "san xuat cong nghiep", "tong san pham trong nuoc"]),
-    ("Luật & quy định", "luật/quy định đổi luật chơi",
+    # 5.6.10: hình thức văn bản ("luật số", "ban hành thông tư")
+    # không phải tín hiệu tài chính — Luật Tố tụng hình sự từng lọt
+    # kho + badge vì "luat so" +34. Chỉ chủ đề tài chính cụ thể.
+    ("Luật & quy định", "luật/quy định tài chính đổi luật chơi",
      ["final rule", "proposed rule", "adopts amendments",
-      "ban hanh thong tu", "ban hanh nghi dinh", "luat so",
-      "nghi dinh so", "thong tu so", "capital requirements",
-      "liquidity requirements", "margin requirements",
-      "disclosure requirements", "market structure",
-      "regulation nms", "basel iii", "du thao luat",
-      "du thao nghi dinh", "du thao thong tu"]),
+      "capital requirements", "liquidity requirements",
+      "margin requirements", "disclosure requirements",
+      "market structure", "regulation nms", "basel iii",
+      "luat chung khoan", "luat cac to chuc tin dung",
+      "luat ngan hang nha nuoc", "luat thue", "luat dau tu",
+      "luat bao hiem tien gui", "luat phong chong rua tien",
+      "thanh toan khong dung tien mat",
+      "quy dinh ve thanh toan", "an toan von", "ty le an toan von"]),
     ("Kỳ vọng thị trường", "kỳ vọng/tâm lý đo trực tiếp",
      ["inflation expectations", "survey of consumer expectations",
       "household finance expectations", "ky vong lam phat",
@@ -914,6 +919,12 @@ RELEVANCE_PENALTIES = [
      "ngoài trục dòng tiền/luật tài chính"),
     (["hoi thao", "hoi nghi tong ket", "gap mat"], 16,
      "hội thảo/tổng kết, tín hiệu chính sách gián tiếp"),
+    (["mat bang ban le", "hieu suat cho thue", "thi truong ban le"], 30,
+     "bất động sản bán lẻ/cho thuê, ngoài trục dòng tiền hệ thống"),
+    (["hoc vien ngan hang", "dao tao", "tuyen sinh"], 30,
+     "đào tạo/tuyển sinh, ngoài trục dòng tiền hệ thống"),
+    (["an ninh mang", "do thi thong minh"], 20,
+     "công nghệ/đô thị hẹp, chưa chạm dòng tiền hệ thống"),
 ]
 RELEVANCE_MAIN_MIN = 20
 RELEVANCE_REPORT_MIN = 28
@@ -934,6 +945,7 @@ def assess_relevance(title: str, excerpt: str, criteria: list) -> dict:
             t in title_f or t in excerpt_f for t in CEREMONIAL_TERMS):
         return {"score": 0, "priority": "reference",
                 "primary_topic": "Lễ nghi", "ceremonial": True,
+                "penalty_points": 0,
                 "reason": "Bài lễ nghi/tri ân, không liên quan dòng tiền."}
     score = 0
     hits = []
@@ -976,6 +988,7 @@ def assess_relevance(title: str, excerpt: str, criteria: list) -> dict:
         "primary_topic": hits[0][1] if hits else
         (criteria[0] if criteria else "Thông tin"),
         "ceremonial": False, "reason": reason,
+        "penalty_points": sum(points for points, _ in penalties),
     }
 
 # ---------- Cổng sự kiện thật (5.6.5, lỗi máy thật 24/12/2026) ----------
@@ -1180,7 +1193,10 @@ _DECISION_VERBS = (
 
 
 def clean_raw_text(text: str) -> str:
-    out = decode_pdf_escapes(text or "").lstrip("\ufeff")
+    # 5.6.10: RSS mã hóa hai lớp (&amp;nbsp;) còn nguyên trong kho;
+    # giải mã entity hai vòng trước khi chấm câu sạch.
+    out = html.unescape(html.unescape(text or ""))
+    out = decode_pdf_escapes(out).lstrip("\ufeff")
     out = re.sub(r"Skip to main content.*?Here's how you know\s*",
                  "", out, flags=re.I)
     return re.sub(r"\s+", " ", out).strip()
@@ -1239,7 +1255,8 @@ def _sentence_score(s: str, position: int = 0) -> float:
     for v in ("announces", "decided", "maintained", "adopted",
               "proposed", "approved", "takes effect",
               "will be maintained", "thông báo", "ban hành",
-              "quyết định", "hiệu lực"):
+              "quyết định", "hiệu lực", "tăng", "giảm", "chốt phiên",
+              "đạt", "giữ nguyên", "duy trì", "điều chỉnh"):
         if v in lower:
             score += 3
     if re.search(r"\d", s):
@@ -1325,15 +1342,22 @@ def article_clean_fact(art: dict) -> str:
     """Câu quyết định sạch của mục kho cũ/mới; '' = chưa đọc sạch."""
     deep = ((art.get("fed_direct") or art.get("fed_mail") or {})
             .get("deep") or {})
+    chosen = ""
     for cand in list(deep.get("decisive_sentences") or []) + [
             deep.get("fact") or "", art.get("excerpt") or ""]:
         clean = clean_decisive_sentence(cand)
         if clean:
-            return clean
+            chosen = clean
+            break
     body = decisive_sentences_of(
         art.get("original_excerpt") or deep.get("original_excerpt")
         or "", limit=1)
-    return body[0] if body else ""
+    # 5.6.10: câu thân bài có số liệu/quyết định rõ hơn hẳn câu
+    # excerpt yếu (vd tỷ giá USD/CNY 6,68139) thì thắng.
+    if body and (not chosen
+                 or _sentence_score(body[0]) >= _sentence_score(chosen) + 3):
+        return body[0]
+    return chosen
 
 
 SCAN_MAX_FETCH = int(os.environ.get("NARRATIVE_SCAN_MAX", "40"))
@@ -3057,6 +3081,12 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
               "matched_before_dedupe": 0, "duplicates_merged": 0}
     for src in MULTI_SOURCES:
         items, error = results[src["id"]]
+        if error is None and not items:
+            # 5.6.10: NHNN liệt kê 0 mục lượt 15:57 25/12/2026 mà
+            # báo ok/16-16 — trang nguồn không đọc được danh mục là
+            # lỗi nguồn, không kết luận 0 tin.
+            error = ("Liệt kê 0 mục — trang nguồn không đọc được "
+                     "danh mục trong lượt này")
         st = state.get(src["id"]) or {}
         baseline = not st.get("seen_urls")
         seen = list(st.get("seen_urls") or [])
@@ -3118,13 +3148,18 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             # NHNN/Công báo chạm tài chính thì không bị chìm vì thiếu
             # từ khóa tiếng Việt; vẫn phải qua lọc lễ nghi/penalty.
             title_f = fold(title)
-            if src["tier"] == 1 and not rel["ceremonial"]:
+            # 5.6.10: boost tầng nguồn không hồi sinh mục đã bị
+            # penalty nặng (dự toán nội bộ, học viện, bán lẻ...).
+            hard_penalty = (rel.get("penalty_points") or 0) >= 16
+            if src["tier"] == 1 and not rel["ceremonial"] \
+                    and not hard_penalty:
                 if any(t in title_f for t in LAW_FINANCE_TERMS):
                     score = max(score, 34)
                 if raw_item.get("law_status") or src["id"] == "congbao":
                     if any(t in haystack for t in LAW_FINANCE_TERMS):
                         score = max(score, 42)
-            if src["tier"] == 2 and not rel["ceremonial"] and any(
+            if src["tier"] == 2 and not rel["ceremonial"] \
+                    and not hard_penalty and any(
                     t in title_f for t in LAW_FINANCE_TERMS):
                 # Báo chính sách VN: chạm tài chính ở tiêu đề thì
                 # đáng theo dõi, nhưng không tự lên Đọc ngay.
@@ -3350,8 +3385,21 @@ def clean_recent_articles_with_stats(prev_recent: list,
             art.get("title", ""), art.get("excerpt", ""),
             art.get("criteria") or [])
         stored = art.get("relevance_score")
-        score = stored if isinstance(stored, (int, float)) \
-            else rel["score"]
+        # 5.6.10: điểm lưu sẵn không ghi đè chấm lại — mục cũ lọt
+        # vì luật chấm cũ (luật hình sự, dự toán nội bộ, sandbox
+        # đô thị) phải rời kho ở lượt thanh lọc này. Trần điểm =
+        # chấm lại, hoặc boost tầng nguồn khi chạm tài chính thật
+        # và không penalty nặng (gương đường quét mới).
+        haystack = fold(art.get("title", "") + " "
+                        + art.get("excerpt", "") + " "
+                        + (art.get("original_excerpt") or ""))
+        boost = 0
+        if (rel.get("penalty_points") or 0) < 16 and any(
+                t in haystack for t in LAW_FINANCE_TERMS):
+            boost = 42 if (art.get("source_tier") or 9) == 1 else 28
+        ceiling = max(rel["score"], boost)
+        score = min(stored, ceiling) \
+            if isinstance(stored, (int, float)) else rel["score"]
         if rel["ceremonial"]:
             stats["filtered"] += 1
             continue
@@ -3923,11 +3971,18 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         + (1 if pages_ok > 0 else 0),
         "sources_total": len(multi_statuses) + 1,
         "multi_new_count": len(multi_new),
+        # 5.6.10: gồm cả mục Tạp chí khớp lượt này (trước đây thiếu
+        # 1, tổng ba trục 66 ≠ 67 đủ liên quan).
         "axis_counts": {
             axis: sum(1 for a in multi_matched
                       if a["axis"] == axis
                       and (a.get("relevance_score") or 0)
                       >= RELEVANCE_MAIN_MIN)
+            + sum(1 for a in fresh_report
+                  if a.get("source_id") == "tapchinganhang"
+                  and a.get("axis") == axis
+                  and (a.get("relevance_score") or 0)
+                  >= RELEVANCE_MAIN_MIN)
             for axis in ("data", "policy", "expectation")},
         "law_upcoming_count": sum(
             1 for a in multi_matched
