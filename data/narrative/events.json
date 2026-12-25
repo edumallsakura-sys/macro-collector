@@ -273,11 +273,11 @@
      "change": "Bài sớm nhất trong cụm đo được: đóng khung vị thế, chưa lộ trình kỹ thuật.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, đọc ẩn ý.",
      "limit": "Là bài sớm nhất trong 7 bài đã đo, không khẳng định là bài đầu tiên toàn internet.",
-     "sha256": "f75c00f50d268467a49ad5d9b45db510523080a6d472356534cdf2eb361da90f",
+     "sha256": "c9a77de8d707e137ade006b3bfdc55c24cabf97ae6a0cb64404f10d3b41095ff",
      "seen_title": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu",
-     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ sáu 25/12/2026 08:29 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thàn",
+     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ sáu 25/12/2026 16:47 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thàn",
      "last_status": "ok",
-     "last_checked_at": "2026-12-25T01:29:14.411435+00:00"
+     "last_checked_at": "2026-12-25T09:47:39.240054+00:00"
     },
     {
      "stage": "analysis",
@@ -289,11 +289,11 @@
      "change": "Thêm lộ trình 3 giai đoạn và điều kiện rủi ro — phần quyết định tốc độ tiền thật.",
      "reliability": "Tầng 2 — phân tích chuyên môn, không phải văn bản điều hành.",
      "limit": "Lộ trình là đề xuất của tác giả, chưa phải cam kết chính thức có mốc pháp lý.",
-     "sha256": "71da63d555f4a0f47e1e466f717cb214ead1fce84d210ac63ed835a56241a30e",
+     "sha256": "99485c1d9ae53816fde4eba82b02708abba5a9775cee754158b4ad31bb6e58a7",
      "seen_title": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam",
-     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam Thứ sáu 25/12/2026 10:03 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng H",
+     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam Thứ sáu 25/12/2026 16:47 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng H",
      "last_status": "ok",
-     "last_checked_at": "2026-12-25T03:09:44.866146+00:00"
+     "last_checked_at": "2026-12-25T09:47:39.240054+00:00"
     },
     {
      "stage": "repost",
@@ -325,11 +325,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động Thứ sáu 25/12/2026 15:57 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ",
-     "sha256": "bff6d493b032c41647890df5d165d23aa924c3a68a73844f12dc2d52d9f1c72b",
+     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động Thứ sáu 25/12/2026 16:37 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ",
+     "sha256": "d95008a60a306a1d460d6e7913f55ed0214618a974eff596699ada74f2b73de0",
      "seen_title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
      "last_status": "ok",
-     "last_checked_at": "2026-12-25T08:57:22.244664+00:00"
+     "last_checked_at": "2026-12-25T09:47:39.240054+00:00"
     },
     {
      "stage": "scan",
@@ -357,11 +357,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam Thứ sáu 25/12/2026 15:54 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiệ",
-     "sha256": "50dc5c6a3e22c5a4fbbb232e92859759d63635f1522c706498fd5df7a6f72044",
+     "excerpt": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam Thứ sáu 25/12/2026 16:47 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàn",
+     "sha256": "37e12cfcb83a2ea85b2b53831f654d35df29b447154cd58607476e54f3f33a5e",
      "seen_title": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-25T08:57:22.244664+00:00"
+     "last_checked_at": "2026-12-25T09:47:39.240054+00:00"
     },
     {
      "stage": "scan",
@@ -530,8 +530,8 @@
      "sha256": "0a693ef0544dc01c61a98fde92dd8d902c7a9a9d066ecf1fd01e3467f40045aa",
      "seen_title": "Request Rejected",
      "excerpt": "Request Rejected The requested URL was rejected. Please consult with your administrator. Your support ID is: [Go Back]",
-     "last_status": "ok",
-     "last_checked_at": "2026-12-25T08:57:22.244664+00:00"
+     "last_status": "error: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+     "last_checked_at": "2026-12-25T09:47:39.240054+00:00"
     },
     {
      "stage": "first",
@@ -627,11 +627,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới Thứ sáu 25/12/2026 15:54 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự ki",
-     "sha256": "ae59cfb2d6c6744e2353057fa73bc99dc273ec8f620f08744f2dfb3381bd9965",
+     "excerpt": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới Thứ sáu 25/12/2026 16:48 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hà",
+     "sha256": "ee21538e0a03d3d4f512f47a78eeb8f65db706cce0838c3acc85460d64febf70",
      "seen_title": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới",
      "last_status": "ok",
-     "last_checked_at": "2026-12-25T08:57:22.244664+00:00"
+     "last_checked_at": "2026-12-25T09:47:39.240054+00:00"
     },
     {
      "stage": "scan",
@@ -1106,10 +1106,10 @@
    ]
   }
  ],
- "generated_at": "2026-12-25T08:57:22.244664+00:00",
+ "generated_at": "2026-12-25T09:47:39.240054+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+ "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
  "scan_seen_urls": [
   "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
   "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
@@ -1230,7 +1230,7 @@
   "https://tapchinganhang.gov.vn/tac-dong-cua-bat-on-dia-chinh-tri-den-su-on-dinh-cua-he-thong-ngan-hang-va-vai-tro-cua-cac-chinh-sach-vi-mo-17641.html"
  ],
  "scan": {
-  "checked_at": "2026-12-25T08:57:22.244664+00:00",
+  "checked_at": "2026-12-25T09:47:39.240054+00:00",
   "source": "tapchinganhang.gov.vn",
   "pages_ok": 9,
   "pages_total": 9,
@@ -1265,7 +1265,7 @@
     "excerpt": "Việc hình thành Trung tâm tài chính quốc tế (IFC) mở ra cơ hội để Việt Nam thu hút dòng vốn toàn cầu, nâng cao năng lực cạnh tranh tài chính khu vực, đồng thời đòi hỏi những đột phá về thể chế, hạ tầng, địa kinh tế và nguồn nhân lực chất lượng cao.",
     "original_excerpt": "Ngày 28/8/2026, Tổng Bí thư, Chủ tịch nước Tô Lâm ký ban hành Nghị quyết số 27-NQ/TW của Bộ Chính trị về phát triển các vùng và tổ chức không gian phát triển quốc gia trong giai đoạn mới. Đây không chỉ là một văn bản pháp lý thông thường, mà là một tuyên bố chiến lược về tham vọng và bước chuyển mình của Việt Nam trong kỷ nguyên mới. Nghị quyết đã xác định rõ tầm nhìn đến năm 2030: Vùng Đông Nam Bộ là vùng động lực tăng trưởng lớn nhất cả nước, trung tâm công nghiệp công nghệ cao và logistics quốc tế. Trong đó, Thành phố Hồ Chí Minh đóng vai trò là \"đô thị đặc biệt văn minh, hiện đại, IFC, cực tăng trưởng của vùng, giữ vai trò đầu tàu, dẫn dắt, lan tỏa\". Điều này không chỉ khẳng định vị thế của Thành phố Hồ Chí Minh mà còn đặt ra nhiệm vụ cấp bách: Làm thế nào để xây dựng thành công IFC tại Việt Nam (VIFC) giữa bối cảnh nền kinh tế toàn cầu đang trải qua những biến động sâu sắc chưa từng có tiền lệ, được định hình bởi căng thẳng địa chính trị leo thang, sự đứt gãy dai dẳng của các chuỗi cung ứng truyền thống và quá trình tái cấu trúc mạnh mẽ của dòng vốn quốc tế? VIFC được kỳ vọng là bệ phóng cho nền kinh tế, hướng đến mục tiêu tăng trưởng hai con số, thu hút dòng vốn đầu tư ước tính lên tới 1,5 nghìn tỉ USD cho các dự án hạ tầng và phát triển trọng điểm (Thời báo Ngân hàng, 2026). Đây không phải tham vọng trở thành \"thiên đường tài chính\" cho giới siêu giàu như Dubai hay Singapore, mà hướng đến mô hình một cửa ngõ hiệu quả để dẫn dòng vốn quốc tế vào phục vụ tăng trưởng kinh tế đất nước. Thời điểm hiện tại được đánh giá là cơ hội \"có một không hai\" cho Thành phố Hồ Chí Minh, khi ba yếu tố then chốt hội tụ: Sự quan tâm và định hướng mạnh mẽ từ Trung ương; khung pháp lý đột phá và vị thế địa - kinh tế ngày càng được củng cố. Cột mốc quan trọng nhất là Luật Phát triển đô thị (Luật số 18/2026/QH16), có hiệu lực từ ngày 01/10/2026, xác lập các cơ chế, chính sách đặc thù, vượt trội dành riêng cho Thành phố Hồ Chí Minh với tư cách là một đô thị đặc biệt. Luật này không chỉ mở ra không gian pháp lý để thành lập khu thương mại tự do, khu kinh tế đặc biệt mà quan trọng nhất là củng cố nền tảng vững chắc cho VIFC - một hành lang pháp lý riêng biệt, nơi các giao dịch tài chính quốc tế có thể vận hành với sự thông thoáng chưa từng có. Không dừng lại ở các ưu đãi tài chính, VIFC đã có những bước tiến vượt bậc về thể chế tư pháp - yếu tố được xem là \"xương sống\" của bất k",
     "original_lang": "vi",
-    "detected_at": "2026-12-25T08:57:22.244664+00:00",
+    "detected_at": "2026-12-25T09:47:39.240054+00:00",
     "baseline": true,
     "relevance_score": 50,
     "relevance_priority": "watch",
@@ -1283,34 +1283,6 @@
     "comments_close": "",
     "spread_sources": [],
     "dup_count": 0
-   },
-   {
-    "title": "Luật số 50/2026/QH16 bộ luật Tố tụng hình sự",
-    "date": "2026-11-21",
-    "url": "https://congbao.chinhphu.vn/van-ban/luat-so-50-2026-qh16-472144.htm",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Luật số 50/2026/QH16 bộ luật Tố tụng hình sự do Quốc hội ban hành ngày 21/11/2026. Văn bản có hiệu lực từ ngày 01/03/2027. Đăng Công báo số 659.",
-    "original_excerpt": "Luật số 50/2026/QH16 bộ luật Tố tụng hình sự do Quốc hội ban hành ngày 21/11/2026.",
-    "original_lang": "vi",
-    "relevance_score": 34,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp luật/quy định đổi luật chơi; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Luật & quy định",
-    "source_id": "congbao",
-    "source_name": "Công báo Chính phủ · văn bản luật",
-    "source_tier": 1,
-    "agency": "Quốc hội",
-    "axis": "policy",
-    "law_status": "enacted",
-    "effective_date": "2027-03-01",
-    "comments_close": "",
-    "detected_at": "2026-12-25T08:57:22.244664+00:00",
-    "baseline": false,
-    "is_new_publication": true,
-    "silent_backfill": false,
-    "spread_sources": [],
-    "dup_count": 0
    }
   ],
   "recent_articles": [
@@ -1325,7 +1297,7 @@
     "excerpt": "GDP 9 tháng tăng 9,01%, lạm phát trong mục tiêu Quốc hội đề ra, 11 tháng đầu năm 2026 CPI bình quân tăng 4,44% so với cùng kỳ.",
     "original_excerpt": "Nhận định về bối cảnh năm 2026, Phó Thống đốc Phạm Thanh Hà cho biết, đây là năm đầu triển khai Nghị quyết Đại hội XIV của Đảng, cũng là năm đầu triển khai Kế hoạch phát triển kinh tế - xã hội 5 năm 2026-2030, phấn đấu tăng trưởng hai con số gắn với giữ vững ổn định kinh tế vĩ mô, kiểm soát lạm phát và bảo đảm các cân đối lớn của nền kinh tế. GDP 9 tháng tăng 9,01%, lạm phát trong mục tiêu Quốc hội đề ra, 11 tháng đầu năm 2026 CPI bình quân tăng 4,44% so với cùng kỳ. Và cuối tháng 11, Moody's nâng xếp hạng tín nhiệm quốc gia của Việt Nam từ Ba2 lên Ba1 – Đây là sự ghi nhận cho bản lĩnh và khả năng chống chịu của nền kinh tế. Trên thế giới, kinh tế và thị trường tài chính biến động phức tạp dưới tác động tổng hợp từ xung đột địa chính trị, áp lực lạm phát toàn cầu gia tăng do giá năng lượng tăng cao, chuỗi cung ứng bị đình trệ, bảo hộ thương mại và chính sách thuế quan... Về điều hành chính sách tiền tệ, Phó Thống đốc Phạm Thanh Hà cho biết, NHNN đã điều hành đồng bộ, linh hoạt các công cụ chính sách tiền tệ, phối hợp chặt chẽ với chính sách tài khóa và các chính sách vĩ mô khác nhằm kiên định ưu tiên mục tiêu kiểm soát lạm phát, góp phần giữ vững ổn định kinh tế vĩ mô, hỗ trợ tăng trưởng kinh tế. Các công cụ hỗ trợ thanh khoản, hỗ trợ giảm mặt bằng lãi suất được sử dụng linh hoạt, kịp thời, đặc biệt trong các giai đoạn cuối quý, cuối năm, trước Tết Nguyên đán, khi nhu cầu thanh toán, chi trả tăng mạnh. Nghiệp vụ thị trường mở được thực hiện hàng ngày với kỳ hạn đa dạng. Bên cạnh đó, NHNN đã phối hợp chặt chẽ với Kho bạc Nhà nước trong điều hành ngân quỹ nhà nước nhằm ổn định thị trường liên ngân hàng; cho áp dụng trở lại và điều chỉnh tỷ lệ tiền gửi Kho bạc Nhà nước được tính vào tỷ lệ dư nợ cho vay so với tổng tiền gửi từ 20% lên 50%, hỗ trợ tăng cường khả năng cấp tín dụng của các NHTM Nhà nước. “Nhờ đó, n hu cầu thanh toán, chi trả của các TCTD được bảo đảm, thanh khoản hệ thống thông suốt, thị trường tiền tệ hoạt động ổn định, góp phần giảm áp lực lên mặt bằng lãi suất và tạo điều kiện cho các TCTD đáp ứng nhu cầu vốn của nền kinh tế”- Phó Thống đốc nhấn mạnh. Về điều hành lãi suất , Phó Thống đốc Phạm Thanh Hà cho biết, t rong bối cảnh nhiều ngân hàng trung ương lớn thắt chặt chính sách tiền tệ để kiểm soát lạm phát, NHNN tiếp tục giữ nguyên các mức lãi suất điều hành trong năm 2026, tạo điều kiện cho các TCTD tiếp cận nguồn vốn từ NHNN với chi ph",
     "original_lang": "vi",
-    "relevance_score": 50,
+    "relevance_score": 42,
     "relevance_priority": "watch",
     "relevance_reason": "Chạm trực tiếp lãi suất điều hành/chính sách tiền tệ; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
     "primary_topic": "Kỳ vọng lãi suất",
@@ -1353,7 +1325,7 @@
     "excerpt": "Ngày 17/12/2026, Ngân hàng Nhà nước Việt Nam (NHNN) ban hành Thông tư số 60/2026/TT-NHNN quy định về điều kiện, hồ sơ, thủ tục chấp thuận việc tổ chức lại tổ chức tài chính vi mô. Thông tư có hiệu lực thi hành từ ngày 05/02/2027.",
     "original_excerpt": "Ngày 17/12/2026, Ngân hàng Nhà nước Việt Nam (NHNN) ban hành Thông tư số 60/2026/TT-NHNN quy định về điều kiện, hồ sơ, thủ tục chấp thuận việc tổ chức lại tổ chức tài chính vi mô. Thông tư có hiệu lực thi hành từ ngày 05/02/2027.",
     "original_lang": "vi",
-    "relevance_score": 50,
+    "relevance_score": 42,
     "relevance_priority": "watch",
     "relevance_reason": "Chạm trực tiếp luật/quy định đổi luật chơi; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
     "primary_topic": "Luật & quy định",
@@ -1433,34 +1405,6 @@
     "dup_count": 0
    },
    {
-    "title": "Luật số 50/2026/QH16 bộ luật Tố tụng hình sự",
-    "date": "2026-11-21",
-    "url": "https://congbao.chinhphu.vn/van-ban/luat-so-50-2026-qh16-472144.htm",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Luật số 50/2026/QH16 bộ luật Tố tụng hình sự do Quốc hội ban hành ngày 21/11/2026. Văn bản có hiệu lực từ ngày 01/03/2027. Đăng Công báo số 659.",
-    "original_excerpt": "Luật số 50/2026/QH16 bộ luật Tố tụng hình sự do Quốc hội ban hành ngày 21/11/2026.",
-    "original_lang": "vi",
-    "relevance_score": 34,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp luật/quy định đổi luật chơi; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Luật & quy định",
-    "source_id": "congbao",
-    "source_name": "Công báo Chính phủ · văn bản luật",
-    "source_tier": 1,
-    "agency": "Quốc hội",
-    "axis": "policy",
-    "law_status": "enacted",
-    "effective_date": "2027-03-01",
-    "comments_close": "",
-    "detected_at": "2026-12-25T08:57:22.244664+00:00",
-    "baseline": false,
-    "is_new_publication": true,
-    "silent_backfill": false,
-    "spread_sources": [],
-    "dup_count": 0
-   },
-   {
     "title": "Văn bản hợp nhất số 123/2026/VBHN-NĐ-NHNN hợp nhất Nghị định Quy định về thanh toán không dùng tiền mặt",
     "date": "2026-12-18",
     "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-123-2026-vbhn-nd-nhnn-472225.htm",
@@ -1522,34 +1466,6 @@
     ]
    },
    {
-    "title": "Luật số 61/2026/QH16 luật sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ",
-    "date": "2026-11-21",
-    "url": "https://congbao.chinhphu.vn/van-ban/luat-so-61-2026-qh16-472155.htm",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Luật số 61/2026/QH16 luật sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ do Quốc hội ban hành ngày 21/11/2026. Văn bản có hiệu lực từ ngày 01/03/2027. Đăng Công báo số 657.",
-    "original_excerpt": "Luật số 61/2026/QH16 luật sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ do Quốc hội ban hành ngày 21/11/2026.",
-    "original_lang": "vi",
-    "relevance_score": 34,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp luật/quy định đổi luật chơi; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Luật & quy định",
-    "source_id": "congbao",
-    "source_name": "Công báo Chính phủ · văn bản luật",
-    "source_tier": 1,
-    "agency": "Quốc hội",
-    "axis": "policy",
-    "law_status": "enacted",
-    "effective_date": "2027-03-01",
-    "comments_close": "",
-    "detected_at": "2026-12-25T01:29:14.411435+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0
-   },
-   {
     "title": "Một số nét chính tình hình kinh tế – xã hội tháng 11 và 11 tháng năm 2026",
     "date": "2026-12-21",
     "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/12/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-thang-11-va-11-thang-nam-2026/",
@@ -1578,64 +1494,6 @@
     "dup_count": 0
    },
    {
-    "title": "Quyết định về việc công bố công khai dự toán ngân sách năm 2026 của Cục Thống kê",
-    "date": "2026-12-07",
-    "url": "https://www.nso.gov.vn/default/2026/12/quyet-dinh-ve-viec-cong-bo-cong-khai-du-toan-ngan-sach-nam-2026-cua-cuc-thong-ke-10/",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Ngày 01/12/2026 Cục trưởng Cục Thống kê đã ban hành Quyết định số 881/QĐ-CTK về việc công bố công khai dự toán ngân sách",
-    "original_excerpt": "Ngày 01/12/2026 Cục trưởng Cục Thống kê đã ban hành Quyết định số 881/QĐ-CTK về việc công bố công khai dự toán ngân sách",
-    "original_lang": "vi",
-    "relevance_score": 34,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
-    "primary_topic": "Thông tin",
-    "source_id": "nso",
-    "source_name": "Cục Thống kê · số liệu",
-    "source_tier": 1,
-    "agency": "Cục Thống kê",
-    "axis": "data",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-25T01:29:14.411435+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0
-   },
-   {
-    "title": "Ngân hàng tăng tốc tín dụng, giữ mặt bằng lãi suất cho vay hợp lý",
-    "date": "2026-12-24",
-    "url": "https://baochinhphu.vn/ngan-hang-tang-toc-tin-dung-giu-mat-bang-lai-suat-cho-vay-hop-ly-102261224154947323.htm",
-    "criteria": [
-     "Kỳ vọng lãi suất",
-     "Tín dụng"
-    ],
-    "cluster_id": "credit-rates-fx",
-    "excerpt": "(Chinhphu.vn) - Nhu cầu vốn của nền kinh tế tiếp tục tăng cao, trong khi huy động vốn năm 2027 được dự báo đối mặt nhiều sức ép. Bài toán đặt ra với các ngân hàng không chỉ là đẩy mạnh tín dụng, mà còn phải cân đối nguồn vốn, kiểm soát rủi ro và giữ lãi suất cho vay ở mức hợp lý,",
-    "relevance_score": 60,
-    "relevance_priority": "now",
-    "relevance_reason": "Chạm trực tiếp lãi suất điều hành/chính sách tiền tệ; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Kỳ vọng lãi suất",
-    "source_id": "baochinhphu",
-    "source_name": "Báo Chính phủ",
-    "source_tier": 2,
-    "agency": "Báo Chính phủ",
-    "axis": "policy",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-24T12:11:55.790153+00:00",
-    "baseline": true,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0,
-    "original_excerpt": "(Chinhphu.vn) - Nhu cầu vốn của nền kinh tế tiếp tục tăng cao, trong khi huy động vốn năm 2027 được dự báo đối mặt nhiều sức ép."
-   },
-   {
     "title": "Techcombank được chấp thuận thành lập ngân hàng tại VIFC",
     "date": "2026-12-25",
     "url": "https://baochinhphu.vn/techcombank-duoc-chap-thuan-thanh-lap-ngan-hang-tai-vifc-102261225114234847.htm",
@@ -1659,6 +1517,62 @@
     "effective_date": "",
     "comments_close": "",
     "detected_at": "2026-12-25T08:57:22.244664+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0
+   },
+   {
+    "title": "Sửa đổi quy định về xử lý nợ bị rủi ro tại Ngân hàng Chính sách xã hội",
+    "date": "2026-12-25",
+    "url": "https://baochinhphu.vn/sua-doi-quy-dinh-ve-xu-ly-no-bi-rui-ro-tai-ngan-hang-chinh-sach-xa-hoi-102261225114945769.htm",
+    "criteria": [],
+    "cluster_id": "",
+    "excerpt": "Phó Thủ tướng Nguyễn Văn Thắng ký Quyết định số 58/2026/QĐ-TTg ngày 24/12/2026 sửa đổi, bổ sung một số điều của Quy chế xử lý nợ bị rủi ro tại Ngân hàng Chính sách xã hội ban hành kèm theo Quyết định số 50/2010/QĐ-TTg (được sửa đổi, bổ sung bởi Quyết định số 08/2021/QĐ-TTg).",
+    "original_excerpt": "(Chinhphu.vn) - Phó Thủ tướng Nguyễn Văn Thắng ký Quyết định số 58/2026/QĐ-TTg ngày 24/12/2026 sửa đổi, bổ sung một số điều của Quy chế xử lý nợ bị rủi ro tại Ngân hàng Chính sách xã hội ban hành kèm theo Quyết định số 50/2010/QĐ-TTg (được sửa đổi, bổ sung bởi Quyết định số 08/2021/QĐ-TTg).",
+    "original_lang": "vi",
+    "relevance_score": 28,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
+    "primary_topic": "Thông tin",
+    "source_id": "baochinhphu",
+    "source_name": "Báo Chính phủ",
+    "source_tier": 2,
+    "agency": "Báo Chính phủ",
+    "axis": "policy",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-25T09:47:39.240054+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0
+   },
+   {
+    "title": "Kế hoạch triển khai thi hành Luật Ngân sách nhà nước",
+    "date": "2026-12-25",
+    "url": "https://baochinhphu.vn/ke-hoach-trien-khai-thi-hanh-luat-ngan-sach-nha-nuoc-102261225145051353.htm",
+    "criteria": [],
+    "cluster_id": "",
+    "excerpt": "Phó Thủ tướng Nguyễn Văn Thắng ký Quyết định số 2586/QĐ-TTg ngày 24/12/2026 của Thủ tướng Chính phủ ban hành Kế hoạch triển khai thi hành Luật Ngân sách nhà nước.",
+    "original_excerpt": "(Chinhphu.vn) - Phó Thủ tướng Nguyễn Văn Thắng ký Quyết định số 2586/QĐ-TTg ngày 24/12/2026 của Thủ tướng Chính phủ ban hành Kế hoạch triển khai thi hành Luật Ngân sách nhà nước.",
+    "original_lang": "vi",
+    "relevance_score": 28,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
+    "primary_topic": "Thông tin",
+    "source_id": "baochinhphu",
+    "source_name": "Báo Chính phủ",
+    "source_tier": 2,
+    "agency": "Báo Chính phủ",
+    "axis": "policy",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-25T09:47:39.240054+00:00",
     "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
@@ -1696,34 +1610,6 @@
     "dup_count": 0
    },
    {
-    "title": "Giải ngân vốn đầu tư công đạt 90,5% kế hoạch",
-    "date": "2026-12-24",
-    "url": "https://baochinhphu.vn/giai-ngan-von-dau-tu-cong-dat-905-ke-hoach-102261224172112608.htm",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Bộ Tài chính cho biết, số giải ngân vốn đầu tư công từ đầu năm đến hết ngày 17/12/2026 là 872.412,4 tỷ đồng, đạt 90,5% kế hoạch Thủ tướng Chính phủ giao.",
-    "original_excerpt": "(Chinhphu.vn) - Bộ Tài chính cho biết, số giải ngân vốn đầu tư công từ đầu năm đến hết ngày 17/12/2026 là 872.412,4 tỷ đồng, đạt 90,5% kế hoạch Thủ tướng Chính phủ giao.",
-    "original_lang": "vi",
-    "relevance_score": 28,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
-    "primary_topic": "Thông tin",
-    "source_id": "baochinhphu",
-    "source_name": "Báo Chính phủ",
-    "source_tier": 2,
-    "agency": "Báo Chính phủ",
-    "axis": "data",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-25T01:29:14.411435+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0
-   },
-   {
     "title": "Quản lý dự trữ ngoại hối sẽ linh hoạt hơn theo diễn biến thị trường",
     "date": "2026-12-25",
     "url": "https://thoibaonganhang.vn/quan-ly-du-tru-ngoai-hoi-se-linh-hoat-hon-theo-dien-bien-thi-truong-192664.html",
@@ -1734,8 +1620,8 @@
     "excerpt": "Ngân hàng Nhà nước Việt Nam NHNN đang xây dựng dự thảo Thông tư hướng dẫn việc tổ chức thực hiện hoạt động quản lý dự trữ ngoại hối nhà nước thay thế Thông tư số 01 2014 TT NHNN ngày 10 12 2014 và các thông tư sửa đổi bổ sung có liên quan Dự thảo đề xuất nhiều thay đổi về tiêu ch",
     "original_excerpt": "Ngân hàng Nhà nước Việt Nam NHNN đang xây dựng dự thảo Thông tư hướng dẫn việc tổ chức thực hiện hoạt động quản lý dự trữ ngoại hối nhà nước thay thế Thông tư số 01 2014 TT NHNN ngày 10 12 2014 và các thông tư sửa đổi bổ sung có liên quan Dự thảo đề xuất nhiều thay đổi về tiêu ch",
     "original_lang": "vi",
-    "relevance_score": 66,
-    "relevance_priority": "now",
+    "relevance_score": 50,
+    "relevance_priority": "watch",
     "relevance_reason": "Chạm trực tiếp tỷ giá/ngoại hối + luật/quy định đổi luật chơi; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
     "primary_topic": "Tỷ giá",
     "source_id": "thoibaonganhang",
@@ -1764,7 +1650,7 @@
     "excerpt": "Đây là ngân hàng thương mại đầu tiên được cấp phép thành lập tại trung tâm, với vốn điều lệ 3.000 tỷ đồng.",
     "original_excerpt": "Ngày 27/12 tới đây, tại TP. Hồ Chí Minh, Ngân hàng TMCP Quân đội (MB) dự kiến sẽ tổ chức lễ trao giấy phép thành lập và hoạt động Ngân hàng TNHH Một thành viên MB Toàn cầu (MB Global). Đây là ngân hàng thương mại đầu tiên được cấp phép thành lập tại trung tâm, với vốn điều lệ 3.000 tỷ đồng. Theo đó, cũng trong ngày 24/12, Techcombank đã được cơ quan có thẩm quyền chấp thuận thành lập Ngân hàng TNHH Một thành viên Kỹ Thương Quốc tế (Techcombank International), với vốn điều lệ dự kiến 3.000 tỷ đồng. Trong khi đó, HDBank cũng đã thông qua phương án góp 3.000 tỷ đồng thành lập HDBank Global, dự kiến triển khai trong giai đoạn 2026-2027 còn VPBank thì đang xúc tiến kế hoạch mở ngân hàng con tại VIFC-HCMC, hướng đến khai thác mạng lưới đối tác quốc tế, trong đó có cổ đông chiến lược SMBC của Nhật Bản. Theo thông tin từ VIFC-HCMC, một số ngân hàng khác như Vietcombank, MSB, SHB, TPBank, LPBank và Nam A Bank cũng đã công bố chủ trương hoặc xúc tiến các bước tham gia trung tâm. Riêng với MB, việc thành lập MB Global diễn ra chỉ sáu ngày sau khi ngân hàng khai trương Văn phòng đại diện tại Singapore ngày 18/12. Đây là nền tảng để MB tiếp tục mở rộng quan hệ đối tác, phát triển các kênh tiếp cận vốn quốc tế trong thời gian tới. Để tháo gỡ vướng mắc này, tại Quyết định số 07/QĐ-HĐĐHTTTC ngày 30/11/2026, VIFC-HCMC đã bổ sung cơ chế cho phép các thành viên sử dụng tài khoản tại ngân hàng ngoài trung tâm để thực hiện một số giao dịch đầu tư, cho vay theo quy định. Theo VIFC-HCMC, thời gian qua Trung tâm này đã giới thiệu 17 thành viên với tổng vốn dự kiến huy động và đầu tư khoảng 7,7 tỷ USD, tập trung vào các lĩnh vực hạ tầng, năng lượng, hàng hải, logistics, giáo dục và công nghệ tài chính. Đây cũng là cơ hội để các NHTM mở rộng thị trường, tăng nguồn thu dịch vụ và từng bước tham gia sâu hơn vào chuỗi cung ứng tài chính khu vực.",
     "original_lang": "vi",
-    "relevance_score": 50,
+    "relevance_score": 34,
     "relevance_priority": "watch",
     "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
     "primary_topic": "Trung tâm tài chính quốc tế",
@@ -1794,7 +1680,7 @@
     "excerpt": "Thị trường hiện đánh giá xác suất Fed nâng lãi suất trong tháng 1/2027 ở mức 85%, đồng thời dự báo hai đến ba đợt tăng lãi suất trong năm tới.",
     "original_excerpt": "Đồng USD quay đầu giảm trong phiên giao dịch ngày 24/12, khi hoạt động mua bán trầm lắng trước kỳ nghỉ lễ Giáng sinh. Chỉ số USD Index (DXY) giảm 0,30 điểm xuống 106,05 điểm. Đồng euro tăng lên 1,0708 USD/EUR, bảng Anh tăng lên 1,2798 USD/GBP, trong khi đồng yên Nhật tiếp tục suy yếu, với tỷ giá USD/JPY ở mức 161,85. Đáng chú ý, đồng nhân dân tệ tăng giá so với USD, với tỷ giá USD/CNY ở mức 6,682, sau khi Mỹ và Trung Quốc nhất trí gia hạn thỏa thuận đình chiến thương mại thêm sáu tháng. Mặc dù giảm trong phiên vừa qua, chỉ số DXY vẫn tăng khoảng 7,9% kể từ đầu năm, hướng tới năm tăng mạnh nhất kể từ năm 2022. Thị trường hiện đánh giá xác suất Fed nâng lãi suất trong tháng 1/2027 ở mức 85%, đồng thời dự báo hai đến ba đợt tăng lãi suất trong năm tới. Tuy nhiên, các chuyên gia tại LMAX Group nhận định kỳ vọng Fed tiếp tục thắt chặt chính sách tiền tệ đã được phản ánh phần lớn vào tỷ giá, khiến đồng USD khó duy trì đà tăng mạnh trong thời gian tới. Tại châu Âu, ông Yannis Stournaras, thành viên Hội đồng Thống đốc Ngân hàng Trung ương châu Âu (ECB), cho biết ECB nhiều khả năng sẽ tạm dừng nâng lãi suất tại cuộc họp tiếp theo. Theo ông, chính sách tiền tệ cần được điều chỉnh từng bước nhằm đưa lạm phát về mục tiêu mà không gây tổn hại đến nền kinh tế và hệ thống ngân hàng. Hiện ECB dự báo lạm phát khu vực đồng euro ở mức 3,1% trong cả năm 2026 và 2027, trước khi giảm xuống 2,3% vào năm 2028. Trong khi đó, số liệu công bố sáng 25/12 cho thấy lạm phát cơ bản tại Tokyo tăng 3,1% so với cùng kỳ trong tháng 12, mức cao nhất kể từ tháng 6/2025. Chi phí năng lượng tăng 12,9% là một trong những nguyên nhân chính. Ông Masato Koike, chuyên gia kinh tế cấp cao tại Sompo Institute Plus, nhận định lạm phát có thể tiếp tục tăng do chi phí tiền lương, giá năng lượng và sự suy yếu của đồng yên Nhật. Tuy nhiên, ông dự báo Ngân hàng Trung ương Nhật Bản (BOJ) sẽ chờ đến tháng 3/2027 mới tiếp tục nâng lãi suất, thay vì thực hiện ngay tại cuộc họp tháng 1. Đối với Trung Quốc, việc gia hạn thỏa thuận thương mại với Mỹ đến ngày 10/7/2027 cho phép hai nước tiếp tục duy trì mức thuế quan đã được hạ trước đó.",
     "original_lang": "vi",
-    "relevance_score": 50,
+    "relevance_score": 34,
     "relevance_priority": "watch",
     "relevance_reason": "Chạm trực tiếp tỷ giá/ngoại hối; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
     "primary_topic": "Tỷ giá",
@@ -1814,20 +1700,20 @@
     "dup_count": 0
    },
    {
-    "title": "Nhân dân tệ được hỗ trợ trong ngắn hạn triển vọng năm 2027 còn nhiều yếu tố chi phối",
+    "title": "Tiền bắt đáy kéo VN Index hồi nhẹ cổ phiếu thép hút tiền",
     "date": "2026-12-25",
-    "url": "https://thoibaonganhang.vn/nhan-dan-te-duoc-ho-tro-trong-ngan-han-trien-vong-nam-2027-con-nhieu-yeu-to-chi-phoi-192673.html",
+    "url": "https://thoibaonganhang.vn/tien-bat-day-keo-vn-index-hoi-nhe-co-phieu-thep-hut-tien-192687.html",
     "criteria": [
-     "Kỳ vọng lãi suất"
+     "Thanh khoản"
     ],
-    "cluster_id": "credit-rates-fx",
-    "excerpt": "Ngày 24/12, Bộ Thương mại Trung Quốc xác nhận việc gia hạn thỏa thuận và cho biết mỗi bên sẽ công bố các biện pháp triển khai tương ứng vào thời điểm thích hợp, theo thông báo của Bộ Thương mại Trung Quốc.",
-    "original_excerpt": "Theo dữ liệu thị trường Trung Quốc, tỷ giá USD/CNY trên thị trường trong nước chốt phiên giao dịch chính ngày 24/12/2026 ở mức 6,68139 nhân dân tệ/USD, giảm 239 điểm so với phiên trước, phản ánh đồng nhân dân tệ tăng giá. Ngày 23/12, Bộ trưởng Tài chính Mỹ Scott Bessent và Đại diện Thương mại Mỹ Jamieson Greer cho biết thỏa thuận thương mại (đạt được tại Busan, Hàn Quốc vào tháng 10/2025), trong đó giới hạn mức thuế quan và duy trì nguồn cung khoáng sản thiết yếu từ Trung Quốc sang Mỹ, sẽ được gia hạn đến ngày 10/7/2027, tức kéo dài thêm sáu tháng. Ngày 24/12, Bộ Thương mại Trung Quốc xác nhận việc gia hạn thỏa thuận và cho biết mỗi bên sẽ công bố các biện pháp triển khai tương ứng vào thời điểm thích hợp, theo thông báo của Bộ Thương mại Trung Quốc. “Hai bên sẽ tiếp tục duy trì trao đổi mang tính xây dựng thông qua cơ chế tham vấn kinh tế và thương mại Trung - Mỹ, nhằm cùng thúc đẩy sự phát triển ổn định của quan hệ kinh tế và thương mại song phương”, Bộ Thương mại Trung Quốc cho biết. Trước giờ mở cửa thị trường ngày 24/12, Trung tâm Giao dịch ngoại hối Trung Quốc (CFETS), theo ủy quyền của Ngân hàng Nhân dân Trung Quốc (PBoC), công bố tỷ giá tham chiếu ở mức 6,7040 nhân dân tệ/USD, tăng so với mức 6,7081 của ngày 23/12. Sau khi bước vào phiên giao dịch cùng ngày, tỷ giá giao ngay của nhân dân tệ trên thị trường trong nước mở cửa ở mức 6,7000 nhân dân tệ/USD, sau đó giảm xuống dưới ngưỡng 6,68 và có thời điểm chạm 6,67960 nhân dân tệ/USD, phản ánh đồng nội tệ tiếp tục tăng giá. Nhân dân tệ chốt phiên giao dịch chính ở mức 6,68139 và tiếp tục mạnh lên trong phiên đêm, kết thúc ở 6,67850 nhân dân tệ/USD. Diễn biến này cho thấy nhân dân tệ được hỗ trợ bởi tâm lý thị trường cải thiện, trong bối cảnh tỷ giá tham chiếu cũng được điều chỉnh theo hướng đồng nội tệ mạnh lên. Tại Hàn Quốc, đồng won chốt phiên giao dịch chính ngày 24/12 ở mức 1.335,4 won/USD, tăng khoảng 0,26% so với phiên trước. Đồng ringgit Malaysia tăng giá phiên thứ tư liên tiếp, kết thúc ngày giao dịch ở mức 4,1570-4,1615 ringgit/USD, so với 4,1660-4,1705 ringgit/USD một ngày trước đó. Tại Thái Lan, tỷ giá tham chiếu giảm từ 34,104 xuống 34,012 baht/USD, tương ứng baht mạnh lên khoảng 0,27%. Ngày 23/12, Reuters đưa tin Trung Quốc đang cân nhắc khả năng tăng cường kiểm soát xuất khẩu khoáng sản đất hiếm nếu Mỹ triển khai các hạn chế mới đối với chíp tiên tiến và thiết bị sản xuất bán dẫn.",
+    "cluster_id": "global-plumbing",
+    "excerpt": "So với thời điểm kết thúc phiên sáng, rổ VN30 ghi nhận 24 mã tăng giá và 6 mã giảm, thanh khoản tăng gần 51%.",
+    "original_excerpt": "Sau chuỗi phiên giảm mạnh, thị trường chứng khoán trong nước đã có nhịp hồi phục đáng kể vào phiên chiều 25/12. Dù vậy, VN-Index chỉ đóng cửa tăng 2,03 điểm, lên 1.573,14 điểm, trong khi dòng tiền chưa trở lại đủ mạnh để tạo sự bứt phá. Trong phiên sáng, áp lực bán tiếp tục đè nặng lên thị trường, kéo VN-Index giảm 13,08 điểm, tương đương 0,83%. Sang phiên chiều, lực cầu bắt đáy gia tăng, có thời điểm đưa chỉ số lên mức tăng 12,8 điểm, tương đương 0,82%. Tuy nhiên, sức ép chốt lời tại vùng giá cao khiến chỉ số thu hẹp đáng kể đà tăng khi đóng cửa. So với thời điểm kết thúc phiên sáng, rổ VN30 ghi nhận 24 mã tăng giá và 6 mã giảm, thanh khoản tăng gần 51%. VN30-Index đóng cửa tăng 0,4%, với 16 mã tăng và 14 mã giảm, cải thiện rõ rệt so với mức giảm 0,89% vào buổi sáng. Đáng chú ý, CTG từ mức giảm 2,7% trong phiên sáng đã đảo chiều tăng 2,16% khi đóng cửa. Riêng phiên chiều, thị giá CTG phục hồi gần 5%, thanh khoản tăng 77%. FPT tiếp tục giữ vai trò dẫn dắt khi tăng 3,52%, trong khi VHM tăng 1%, MSN tăng 0,99%. VIC vẫn có ảnh hưởng lớn tới chỉ số nhờ quy mô vốn hóa, dù chỉ tăng 0,34%. Nhóm ngân hàng phân hóa mạnh. Cổ phiếu chứng khoán cũng chưa đồng thuận khi VND giảm 1,65%, VPX giảm 2,29%, SSI giảm 0,59%. Trên HoSE, từ trạng thái chỉ có 56 mã tăng và 241 mã giảm vào cuối phiên sáng, số cổ phiếu tăng khi đóng cửa lên 180 mã, so với 146 mã giảm. Nhiều cổ phiếu dù chưa lấy lại giá tham chiếu cũng phục hồi khá mạnh từ đáy, như PDR tăng 6,09% so với mức thấp nhất trong phiên, NVL hồi 3,28%. Tuy nhiên, tổng giá trị giao dịch toàn thị trường chỉ đạt hơn 13.100 tỷ đồng, với chưa đầy 740 triệu cổ phiếu được sang tay. Quy mô giao dịch khiêm tốn cho thấy dòng tiền mới vẫn thận trọng, chủ yếu tập trung vào những cổ phiếu đã giảm sâu. Trong bức tranh hồi phục còn phân hóa, nhóm thép thu hút sự chú ý khi lực mua gia tăng mạnh sau giờ nghỉ trưa. NKG từ dưới tham chiếu vươn lên đóng cửa ở giá trần 10.300 đồng, tăng 6,74%. HSG tăng 2,89%, còn HPG tăng 0,27% lên 18.350 đồng, chấm dứt chuỗi 5 phiên giảm liên tiếp. HPG có thời điểm tăng 3,3% lên 18.900 đồng, trong khi HSG và NKG cùng chạm trần. HPG dẫn đầu HoSE về giá trị khớp lệnh, đạt gần 397 tỷ đồng. Riêng NKG có phiên tăng trần đầu tiên kể từ ngày 14/10, giá trị giao dịch đạt 65 tỷ đồng, gần gấp đôi phiên trước. Chứng khoán MB (MBS) dự báo tiêu thụ thép trong nước năm 2027 tăng 10%, lên 34 triệu tấn.",
     "original_lang": "vi",
-    "relevance_score": 32,
+    "relevance_score": 34,
     "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp kỳ vọng/tâm lý đo trực tiếp + lãi suất điều hành/chính sách tiền tệ; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Kỳ vọng thị trường",
+    "relevance_reason": "Chạm trực tiếp thanh khoản hệ thống/thị trường mở; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Thanh khoản",
     "source_id": "thoibaonganhang",
     "source_name": "Thời báo Ngân hàng",
     "source_tier": 2,
@@ -1836,7 +1722,7 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-25T08:57:22.244664+00:00",
+    "detected_at": "2026-12-25T09:47:39.240054+00:00",
     "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
@@ -1856,7 +1742,7 @@
     "original_lang": "vi",
     "detected_at": "2026-12-25T01:29:14.411435+00:00",
     "baseline": true,
-    "relevance_score": 50,
+    "relevance_score": 34,
     "relevance_priority": "watch",
     "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
     "primary_topic": "Trung tâm tài chính quốc tế",
@@ -1979,6 +1865,34 @@
     "source_name": "NY Fed · tin/số liệu",
     "source_tier": 1,
     "agency": "Federal Reserve Bank of New York",
+    "axis": "data",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-25T01:29:14.411435+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0
+   },
+   {
+    "title": "Giải ngân vốn đầu tư công đạt 90,5% kế hoạch",
+    "date": "2026-12-24",
+    "url": "https://baochinhphu.vn/giai-ngan-von-dau-tu-cong-dat-905-ke-hoach-102261224172112608.htm",
+    "criteria": [],
+    "cluster_id": "",
+    "excerpt": "Bộ Tài chính cho biết, số giải ngân vốn đầu tư công từ đầu năm đến hết ngày 17/12/2026 là 872.412,4 tỷ đồng, đạt 90,5% kế hoạch Thủ tướng Chính phủ giao.",
+    "original_excerpt": "(Chinhphu.vn) - Bộ Tài chính cho biết, số giải ngân vốn đầu tư công từ đầu năm đến hết ngày 17/12/2026 là 872.412,4 tỷ đồng, đạt 90,5% kế hoạch Thủ tướng Chính phủ giao.",
+    "original_lang": "vi",
+    "relevance_score": 28,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
+    "primary_topic": "Thông tin",
+    "source_id": "baochinhphu",
+    "source_name": "Báo Chính phủ",
+    "source_tier": 2,
+    "agency": "Báo Chính phủ",
     "axis": "data",
     "law_status": "",
     "effective_date": "",
@@ -2859,8 +2773,8 @@
     "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
     "criteria": [],
     "cluster_id": "",
-    "excerpt": "The Securities and Exchange Commission’s&nbsp;Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its&nbsp;2026 staff report that serves as a comprehensive and data-rich resource on capital-raising…",
-    "original_excerpt": "The Securities and Exchange Commission’s&nbsp;Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its&nbsp;2026 staff report that serves as a comprehensive and data-rich resource on capital-raising…",
+    "excerpt": "The Securities and Exchange Commission’s Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its 2026 staff report that serves as a comprehensive and data-rich resource on capital-raising…",
+    "original_excerpt": "The Securities and Exchange Commission’s Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its 2026 staff report that serves as a comprehensive and data-rich resource on capital-raising…",
     "original_lang": "en",
     "relevance_score": 34,
     "relevance_priority": "watch",
@@ -3274,18 +3188,20 @@
     "dup_count": 0
    },
    {
-    "title": "Nhận diện một số xu hướng và rủi ro an ninh mạng trong lĩnh vực ngân hàng năm 2027",
+    "title": "Nhân dân tệ được hỗ trợ trong ngắn hạn triển vọng năm 2027 còn nhiều yếu tố chi phối",
     "date": "2026-12-25",
-    "url": "https://thoibaonganhang.vn/nhan-dien-mot-so-xu-huong-va-rui-ro-an-ninh-mang-trong-linh-vuc-ngan-hang-nam-2027-192682.html",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Năm 2027 an ninh bảo mật sẽ phải đối mặt với nhiều thách thức mới trước sự phát triển mạnh mẽ của AI điện toán đám mây dữ liệu lớn và các hình thức tấn công mạng ngày càng tự động hóa Đối với ngành Ngân hàng bảo đảm an ninh bảo mật có ý nghĩa then chốt trong việc duy trì an toàn",
-    "original_excerpt": "Năm 2027 an ninh bảo mật sẽ phải đối mặt với nhiều thách thức mới trước sự phát triển mạnh mẽ của AI điện toán đám mây dữ liệu lớn và các hình thức tấn công mạng ngày càng tự động hóa Đối với ngành Ngân hàng bảo đảm an ninh bảo mật có ý nghĩa then chốt trong việc duy trì an toàn",
+    "url": "https://thoibaonganhang.vn/nhan-dan-te-duoc-ho-tro-trong-ngan-han-trien-vong-nam-2027-con-nhieu-yeu-to-chi-phoi-192673.html",
+    "criteria": [
+     "Kỳ vọng lãi suất"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Theo dữ liệu thị trường Trung Quốc, tỷ giá USD/CNY trên thị trường trong nước chốt phiên giao dịch chính ngày 24/12/2026 ở mức 6,68139 nhân dân tệ/USD, giảm 239 điểm so với phiên trước, phản ánh đồng nhân dân tệ tăng giá.",
+    "original_excerpt": "Theo dữ liệu thị trường Trung Quốc, tỷ giá USD/CNY trên thị trường trong nước chốt phiên giao dịch chính ngày 24/12/2026 ở mức 6,68139 nhân dân tệ/USD, giảm 239 điểm so với phiên trước, phản ánh đồng nhân dân tệ tăng giá. Ngày 23/12, Bộ trưởng Tài chính Mỹ Scott Bessent và Đại diện Thương mại Mỹ Jamieson Greer cho biết thỏa thuận thương mại (đạt được tại Busan, Hàn Quốc vào tháng 10/2025), trong đó giới hạn mức thuế quan và duy trì nguồn cung khoáng sản thiết yếu từ Trung Quốc sang Mỹ, sẽ được gia hạn đến ngày 10/7/2027, tức kéo dài thêm sáu tháng. Ngày 24/12, Bộ Thương mại Trung Quốc xác nhận việc gia hạn thỏa thuận và cho biết mỗi bên sẽ công bố các biện pháp triển khai tương ứng vào thời điểm thích hợp, theo thông báo của Bộ Thương mại Trung Quốc. “Hai bên sẽ tiếp tục duy trì trao đổi mang tính xây dựng thông qua cơ chế tham vấn kinh tế và thương mại Trung - Mỹ, nhằm cùng thúc đẩy sự phát triển ổn định của quan hệ kinh tế và thương mại song phương”, Bộ Thương mại Trung Quốc cho biết. Trước giờ mở cửa thị trường ngày 24/12, Trung tâm Giao dịch ngoại hối Trung Quốc (CFETS), theo ủy quyền của Ngân hàng Nhân dân Trung Quốc (PBoC), công bố tỷ giá tham chiếu ở mức 6,7040 nhân dân tệ/USD, tăng so với mức 6,7081 của ngày 23/12. Sau khi bước vào phiên giao dịch cùng ngày, tỷ giá giao ngay của nhân dân tệ trên thị trường trong nước mở cửa ở mức 6,7000 nhân dân tệ/USD, sau đó giảm xuống dưới ngưỡng 6,68 và có thời điểm chạm 6,67960 nhân dân tệ/USD, phản ánh đồng nội tệ tiếp tục tăng giá. Nhân dân tệ chốt phiên giao dịch chính ở mức 6,68139 và tiếp tục mạnh lên trong phiên đêm, kết thúc ở 6,67850 nhân dân tệ/USD. Diễn biến này cho thấy nhân dân tệ được hỗ trợ bởi tâm lý thị trường cải thiện, trong bối cảnh tỷ giá tham chiếu cũng được điều chỉnh theo hướng đồng nội tệ mạnh lên. Tại Hàn Quốc, đồng won chốt phiên giao dịch chính ngày 24/12 ở mức 1.335,4 won/USD, tăng khoảng 0,26% so với phiên trước. Đồng ringgit Malaysia tăng giá phiên thứ tư liên tiếp, kết thúc ngày giao dịch ở mức 4,1570-4,1615 ringgit/USD, so với 4,1660-4,1705 ringgit/USD một ngày trước đó. Tại Thái Lan, tỷ giá tham chiếu giảm từ 34,104 xuống 34,012 baht/USD, tương ứng baht mạnh lên khoảng 0,27%. Ngày 23/12, Reuters đưa tin Trung Quốc đang cân nhắc khả năng tăng cường kiểm soát xuất khẩu khoáng sản đất hiếm nếu Mỹ triển khai các hạn chế mới đối với chíp tiên tiến và thiết bị sản xuất bán dẫn.",
     "original_lang": "vi",
     "relevance_score": 28,
     "relevance_priority": "watch",
-    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
-    "primary_topic": "Thông tin",
+    "relevance_reason": "Chạm trực tiếp kỳ vọng/tâm lý đo trực tiếp + lãi suất điều hành/chính sách tiền tệ; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Kỳ vọng thị trường",
     "source_id": "thoibaonganhang",
     "source_name": "Thời báo Ngân hàng",
     "source_tier": 2,
@@ -3302,13 +3218,13 @@
     "dup_count": 0
    },
    {
-    "title": "Mặt bằng bán lẻ 2027 kỳ vọng nâng cao hiệu suất cho thuê",
+    "title": "Công đoàn Ngân hàng Việt Nam Nâng cao chất lượng hoạt động đồng hành cùng sự phát triển của Ngành",
     "date": "2026-12-25",
-    "url": "https://thoibaonganhang.vn/mat-bang-ban-le-2027-ky-vong-nang-cao-hieu-suat-cho-thue-192671.html",
+    "url": "https://thoibaonganhang.vn/cong-doan-ngan-hang-viet-nam-nang-cao-chat-luong-hoat-dong-dong-hanh-cung-su-phat-trien-cua-nganh-192689.html",
     "criteria": [],
     "cluster_id": "",
-    "excerpt": "Theo Sở Du lịch TP.HCM, thành phố ước đón hơn 10,23 triệu lượt khách quốc tế và gần 47,58 triệu lượt khách nội địa, với tổng thu đạt hơn 330,4 nghìn tỷ đồng, tăng 29,54% so với cùng kỳ.",
-    "original_excerpt": "Báo cáo 2027 Global Occupier Outlook của Savills, công bố vào tháng 12/2026, tổng hợp đánh giá của đội ngũ chuyên gia tại 41 thị trường về triển vọng hoạt động thuê bất động sản thương mại trong năm 2027. Đáng chú ý, Việt Nam dẫn đầu toàn cầu về triển vọng thuê mặt bằng bán lẻ, với chỉ số tâm lý thị trường đạt +0,83 trên thang điểm từ -1 đến +1. Với 79% chuyên gia tham gia khảo sát dự báo giá thuê mặt bằng bán lẻ tăng nhẹ trong năm 2027, thị trường đang cho thấy triển vọng tăng trưởng tích cực trong bối cảnh nhu cầu thuê tiếp tục được củng cố. Phần lớn động lực đến từ sự cải thiện của quy mô tiêu dùng, gia tăng tốc độ đô thị hóa và quá trình mở rộng của các thương hiệu quốc tế tại thị trường Châu Á, đặc biệt ở các quốc gia như Việt Nam, Ấn Độ và Malaysia. Tại Việt Nam, nguồn cung mới chưa theo kịp nhu cầu thuê, trong khi công suất tại các trung tâm thương mại hiện hữu vẫn duy trì ở mức cao. Theo các báo cáo thị trường Quý 3/2026 của Savills Việt Nam, cả TP.HCM và Hà Nội đều ghi nhận tỷ lệ lấp đầy trên 90%, dù nguồn cung mới còn hạn chế. Bên cạnh sức mua nội địa, lượng khách du lịch và nhu cầu chi tiêu cho dịch vụ đang đóng vai trò là nguồn cầu bổ sung giúp duy trì sức hút của mặt bằng bán lẻ tại các đô thị lớn. Theo Sở Du lịch TP.HCM, thành phố ước đón hơn 10,23 triệu lượt khách quốc tế và gần 47,58 triệu lượt khách nội địa, với tổng thu đạt hơn 330,4 nghìn tỷ đồng, tăng 29,54% so với cùng kỳ. Theo Sở Văn hóa, Thể thao và Du lịch, Hà Nội cũng ước đón 8,57 triệu lượt khách quốc tế và 24,98 triệu lượt khách nội địa, với tổng thu ước đạt 139,18 nghìn tỷ đồng, tăng 13,7% so với cùng kỳ. Cùng với đó, thị trường bán lẻ sẽ hưởng lợi lớn từ mùa mua sắm cuối năm nhờ đà tăng trưởng của tiêu dùng cá nhân.” Lượng khách du lịch ổn định trong năm tại các thành phố trọng điểm giúp giữ được tần suất ghé thăm đều đặn, hỗ trợ doanh thu các cửa hàng bán lẻ và gia tăng nhu cầu thuê ở nhóm ngành ẩm thực (F&B), giải trí cùng các dịch vụ trải nghiệm. Theo Cục Thống kê (Bộ Tài chính), tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 11 tháng đầu năm 2026 ước đạt 7.343 nghìn tỷ đồng, tăng 13,9% so với cùng kỳ năm trước, tương ứng mức tăng thực tế 8,4% sau khi loại trừ yếu tố giá. Trong cơ cấu này, doanh thu dịch vụ lưu trú và ăn uống tăng 17,3%, vượt mức tăng 13,2% của nhóm bán lẻ hàng hóa. Tại TP.HCM trong Quý III/2026, báo cáo thị trường của Savills Việt Nam ghi nhận F&B d",
+    "excerpt": "Tính đến ngày 21/12/2026, dư nợ tín dụng đối với nền kinh tế đạt khoảng 21,49 triệu tỷ đồng, tăng 15,5% so với cuối năm 2025; giao dịch thanh toán không dùng tiền mặt tăng 33,78% về số lượng và 14,11% về giá trị .",
+    "original_excerpt": "Đây là năm đầu tiên triển khai Nghị quyết Đại hội XIV của Đảng, Kế hoạch phát triển kinh tế – xã hội 5 năm (2026–2030), năm diễn ra Đại hội lần thứ XIV Công đoàn Việt Nam, đồng thời là năm đầu tiên thực hiện Nghị quyết Đại hội VIII Công đoàn Ngân hàng Việt Nam và kỷ niệm 75 năm thành lập ngành Ngân hàng . Trong bối cảnh kinh tế, tài chính, tiền tệ thế giới có nhiều diễn biến phức tạp, ngành Ngân hàng đã chủ động, linh hoạt điều hành chính sách tiền tệ, phối hợp chặt chẽ với chính sách tài khóa nhằm kiểm soát lạm phát, ổn định kinh tế vĩ mô và hỗ trợ tăng trưởng . Tính đến ngày 21/12/2026, dư nợ tín dụng đối với nền kinh tế đạt khoảng 21,49 triệu tỷ đồng, tăng 15,5% so với cuối năm 2025; giao dịch thanh toán không dùng tiền mặt tăng 33,78% về số lượng và 14,11% về giá trị . Việc làm, thu nhập và đời sống của người lao động được bảo đảm; quan hệ lao động duy trì hài hòa, ổn định, không phát sinh ngừng việc tập thể hay tranh chấp lao động tập thể . Công tác chăm lo, đại diện, bảo vệ quyền và lợi ích hợp pháp, chính đáng của đoàn viên, người lao động tiếp tục là điểm sáng xuyên suốt . Đặc biệt, chương trình “Tháng nghe đoàn viên, người lao động nói” được triển khai tại 799 công đoàn cơ sở (đạt 91,84%), tiếp nhận, phân loại và xem xét giải quyết 2.821 lượt ý kiến, kiến nghị . Công tác thực hiện dân chủ ở cơ sở đạt kết quả cao với 100% cơ quan hành chính tổ chức hội nghị cán bộ, công chức và trên 98,7% đơn vị doanh nghiệp tổ chức hội nghị người lao động . Ước tính trong năm 2026, các cấp Công đoàn đã phối hợp với chuyên môn thực hiện các hoạt động an sinh xã hội với tổng kinh phí trên 1.200 tỷ đồng . Bên cạnh những kết quả đạt được, Phó Thống đốc Phạm Tiến Dũng chỉ rõ, yêu cầu đặt ra trong năm 2026 và 2027 là không nhỏ . Trong khi đó, năng lực quản trị các cấp công đoàn và chất lượng hoạt động tại một số công đoàn cơ sở vẫn cần tiếp tục được nâng cao . Trọng tâm được đặt vào việc đổi mới công tác đào tạo, bồi dưỡng cán bộ theo chức danh và nhóm đối tượng; phấn đấu tổ chức hai hội nghị vận động thành lập công đoàn tại khu vực có yếu tố nước ngoài ở Hà Nội và TP.",
     "original_lang": "vi",
     "relevance_score": 28,
     "relevance_priority": "watch",
@@ -3322,7 +3238,37 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-25T08:57:22.244664+00:00",
+    "detected_at": "2026-12-25T09:47:39.240054+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0
+   },
+   {
+    "title": "Nợ xấu giảm nhiệt ngân hàng tiếp tục củng cố bộ đệm dự phòng",
+    "date": "2026-12-25",
+    "url": "https://thoibaonganhang.vn/no-xau-giam-nhiet-ngan-hang-tiep-tuc-cung-co-bo-dem-du-phong-192685.html",
+    "criteria": [
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "MBS Research dự báo chi phí dự phòng của 13 ngân hàng trong quý IV/2026 tăng 13,1% so với cùng kỳ năm trước, dù giảm 11,6% so với quý III.",
+    "original_excerpt": "Theo báo cáo ngành Ngân hàng công bố ngày 24/12/2026 của MBS Research, tỷ lệ nợ xấu bình quân tại 13 ngân hàng niêm yết trong phạm vi theo dõi dự kiến giảm 10 điểm cơ bản so với quý trước, xuống còn 2,02% vào cuối quý IV/2026. Cùng với việc đẩy mạnh thu hồi và xử lý các khoản nợ có vấn đề, các ngân hàng cũng tăng cường trích lập dự phòng rủi ro tín dụng. MBS Research dự báo chi phí dự phòng của 13 ngân hàng trong quý IV/2026 tăng 13,1% so với cùng kỳ năm trước, dù giảm 11,6% so với quý III. Tính chung cả năm 2026, chi phí này dự kiến tăng 29,7%. Ở nhóm NHTM nhà nước được dự báo tăng chi phí trích lập dự phòng 84,8% trong quý IV/2026 so với cùng kỳ. Ở nhóm NHTM cổ phần, chi phí trích lập dự kiến giảm khoảng 8% so với cùng kỳ, chủ yếu do mức nền cao của Sacombank trong quý IV/2025. Nếu loại trừ ngân hàng này, chi phí dự phòng của nhóm vẫn tăng khoảng 19%. Việc gia tăng trích lập có thể tạo sức ép lên lợi nhuận trong ngắn hạn, nhưng giúp các ngân hàng củng cố bộ đệm tài chính, nâng cao khả năng hấp thụ tổn thất và chủ động hơn trong xử lý các khoản nợ có vấn đề. Tiếp tục cơ cấu lại hệ thống, kiểm soát nợ xấu phát sinh mới Bên cạnh nỗ lực của từng TCTD, công tác xử lý nợ xấu còn được thúc đẩy thông qua quá trình cơ cấu lại hệ thống ngân hàng. Tại Hội nghị tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027 ngành Ngân hàng ngày 24/12, NHNN đánh giá công tác cơ cấu lại hệ thống các TCTD gắn với xử lý nợ xấu tiếp tục đạt nhiều kết quả tích cực. Đặc biệt, việc triển khai phương án chuyển giao bắt buộc đối với 4 ngân hàng đã bước đầu tạo chuyển biến tích cực về quản trị, tài chính, kết quả kinh doanh và xử lý nợ xấu. Tại Hội nghị, Thủ tướng Chính phủ Lê Minh Hưng yêu cầu ngành Ngân hàng tiếp tục cơ cấu lại thực chất, toàn diện hệ thống TCTD, tập trung xử lý nợ xấu và các TCTD yếu kém. Trong đó, cần tiếp tục nâng cao chất lượng tín dụng, kiểm soát chặt chẽ các lĩnh vực tiềm ẩn rủi ro, đẩy mạnh cơ cấu lại TCTD gắn với xử lý nợ xấu và hạn chế tối đa nợ xấu phát sinh mới. Tuy nhiên, tỷ lệ nợ xấu được dự báo giảm trong quý cuối năm không đồng nghĩa áp lực rủi ro đã được giải quyết căn bản. Theo MBS Research, quy mô nợ xấu của 13 ngân hàng trong phạm vi theo dõi vẫn tăng 29,6% so với cùng kỳ, gần gấp đôi tốc độ tăng dư nợ. Trong khi đó, tỷ lệ bao phủ nợ xấu bình quân dự kiến đạt 79,1% vào cuối quý IV, cải thiện so với mức 76% cuối quý III nhưng vẫn thấp hơn đáng kể mứ",
+    "original_lang": "vi",
+    "relevance_score": 28,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
+    "primary_topic": "Tín dụng",
+    "source_id": "thoibaonganhang",
+    "source_name": "Thời báo Ngân hàng",
+    "source_tier": 2,
+    "agency": "Thời báo Ngân hàng",
+    "axis": "policy",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-25T09:47:39.240054+00:00",
     "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
@@ -3360,34 +3306,6 @@
     "dup_count": 0
    },
    {
-    "title": "Học viện Ngân hàng tiên phong số hóa minh bạch dữ liệu giáo dục",
-    "date": "2026-12-25",
-    "url": "https://thoibaonganhang.vn/hoc-vien-ngan-hang-tien-phong-so-hoa-minh-bach-du-lieu-giao-duc-192662.html",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Trong đó, hệ thống giám sát, đánh giá việc thực hiện Nghị quyết số 57-NQ/TW hỗ trợ cập nhật thông tin, theo dõi tiến độ và cung cấp dữ liệu phục vụ công tác chỉ đạo, điều hành trên môi trường số.",
-    "original_excerpt": "Giải pháp góp phần đơn giản hóa quy trình tra cứu, giảm thời gian xử lý yêu cầu xác minh và mở rộng khả năng tiếp cận thông tin trên môi trường số. Người học, cựu người học có thể chủ động kiểm tra thông tin khi thực hiện các thủ tục học tập, tuyển dụng hoặc công tác. Trong khi đó, nhà tuyển dụng, doanh nghiệp và các tổ chức liên quan có thêm một kênh tra cứu trực tiếp, giúp rút ngắn thời gian xác minh, hạn chế việc phải thực hiện các thủ tục xác nhận thủ công. Đây cũng là cơ sở để từng bước giảm thiểu các thao tác hành chính, nâng cao chất lượng phục vụ người học và các bên liên quan. Đây là một trong những biểu hiện cho thấy định hướng chuyển đổi số được Học viện cụ thể hóa bằng các giải pháp công nghệ gắn với yêu cầu thực tiễn, góp phần nâng cao hiệu quả quản trị, đồng thời tăng cường sự kết nối giữa hoạt động đào tạo, nghiên cứu khoa học và ứng dụng công nghệ. Trong đó, hệ thống giám sát, đánh giá việc thực hiện Nghị quyết số 57-NQ/TW hỗ trợ cập nhật thông tin, theo dõi tiến độ và cung cấp dữ liệu phục vụ công tác chỉ đạo, điều hành trên môi trường số. Giải thưởng là sự ghi nhận đối với những nỗ lực của Học viện trong nghiên cứu, phát triển và ứng dụng các giải pháp công nghệ vào hoạt động quản lý, đào tạo và điều hành.",
-    "original_lang": "vi",
-    "relevance_score": 28,
-    "relevance_priority": "watch",
-    "relevance_reason": "Để tham khảo: ngoài trục dòng tiền/luật tài chính.",
-    "primary_topic": "Thông tin",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "expectation",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-25T08:57:22.244664+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0
-   },
-   {
     "title": "Đề xuất dùng dữ liệu số thay giấy tờ trong chấp thuận nhân sự ngân hàng",
     "date": "2026-12-25",
     "url": "https://thoibaonganhang.vn/de-xuat-dung-du-lieu-so-thay-giay-to-trong-chap-thuan-nhan-su-ngan-hang-192661.html",
@@ -3414,114 +3332,6 @@
     "silent_backfill": true,
     "spread_sources": [],
     "dup_count": 0
-   },
-   {
-    "title": "Federal Reserve Board - Federal Reserve issues FOMC statement",
-    "date": "2026-12-09",
-    "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-    "criteria": [
-     "Kỳ vọng lãi suất"
-    ],
-    "cluster_id": "credit-rates-fx",
-    "excerpt": "The Committee will deliver price stability.",
-    "relevance_score": 95,
-    "relevance_priority": "now",
-    "relevance_reason": "Quét trực tiếp Fed · thông cáo chính sách tiền tệ: tuyên bố fomc; đã tải và đọc toàn văn gốc 12307 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
-    "primary_topic": "Kỳ vọng lãi suất",
-    "source_id": "fed-direct",
-    "source_name": "Fed trực tiếp → văn bản gốc",
-    "source_tier": 1,
-    "agency": "Federal Reserve (cơ quan)",
-    "axis": "policy",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-24T12:11:55.790153+00:00",
-    "baseline": true,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [
-     "Fed · thông cáo"
-    ],
-    "dup_count": 4,
-    "event_id": "724174bfd0ca04468f195a8f",
-    "fed_direct": {
-     "event_id": "724174bfd0ca04468f195a8f",
-     "feed": "Fed · thông cáo chính sách tiền tệ",
-     "original_url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-     "original_sha256": "ecc5a63f387c044ecc7f61f93474c655bfba4c87fd570dd8b8e18bcdf378963c",
-     "attachments": [
-      {
-       "filename": "monetary20261209a1.pdf",
-       "mime": "application/pdf",
-       "size": 221705,
-       "sha256": "fc05338b5f8579576f9dbbf3015367b745f7b5e939f60b20e55208fef424c030",
-       "text_chars": 2642,
-       "excerpt": "For release at 2 : 00 p .m. E S T December 9 , 2026 The Federal Open Market Committee approved the following statement for release by a 12 - 0 vote: T he Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4 - Committee is contin",
-       "url": "https://federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"
-      }
-     ],
-     "deep": {
-      "category": "fomc_statement",
-      "category_label": "Tuyên bố FOMC",
-      "speaker": "Federal Reserve (cơ quan)",
-      "period": "of 1934",
-      "effective_date": "",
-      "law_status": "",
-      "fact": "The Committee will deliver price stability.",
-      "decisive_sentences": [
-       "The Committee will deliver price stability.",
-       "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
-       "December 09, 2026 Federal Reserve issues FOMC statement For release at 2:00 p.m."
-      ],
-      "numbers_tables": [
-       "EST Share The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
-       "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
-       "E S T December 9 , 2026 The Federal Open Market Committee approved the following statement for release by a 12 - 0 vote: T he Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4 - Committee is continuing its policy of maintaining ample reserves in the banking system"
-      ],
-      "assumptions_limits": [
-       "While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient.",
-       "While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient."
-      ],
-      "silence": [],
-      "transmission": "Khung lãi suất + câu chữ đường đi lãi suất đổi chi phí vốn ngắn hạn, kỳ vọng futures và điều kiện tài chính; bảng cân đối (nếu nhắc) đổi dự trữ trực tiếp.",
-      "constrained": "Ngân hàng/tổ chức vay qua thị trường tiền tệ; người vay lãi thả nổi.",
-      "mandatory_flow": "Không có dòng tiền bắt buộc ngay ngoài lãi suất thị trường tiền tệ neo theo khung; mua/bán chứng khoán chỉ khi tuyên bố đổi chính sách bảng cân đối.",
-      "alternative": "Câu chữ có thể chỉ giữ nguyên lập trường để chờ số liệu, không phải cam kết đường lãi suất.",
-      "falsify": "SEP/futures kỳ tới đi ngược hẳn cách đọc này, hoặc tuyên bố kỳ sau bỏ câu quyết định vừa thêm.",
-      "milestone": "Biên bản FOMC (3 tuần sau), SEP kỳ tới và số CPI/PCE/lao động trước kỳ họp kế.",
-      "expectation": "Chưa đo consensus/futures riêng cho mục này trong kho; phần bất ngờ chỉ rõ khi đối chiếu futures/lợi suất trước–sau ở đèn Kỳ vọng, không suy từ tiêu đề.",
-      "interpretation": "Giọng từ điển +3.4 (rất hawkish), đổi -0.5 so kỳ trước (2026-10-28).",
-      "tone_score": 3.4,
-      "tone_label": "rất hawkish",
-      "tone_delta": -0.5,
-      "new_terms": [],
-      "removed_terms": [],
-      "prev_date": "2026-10-28",
-      "prev_url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-      "full_text_chars": 12307,
-      "comments_close": "",
-      "original_excerpt": ""
-     },
-     "timeline": [
-      {
-       "stage": "Văn bản gốc công bố",
-       "at": "2026-12-09"
-      },
-      {
-       "stage": "Collector quét trực tiếp + đọc sâu",
-       "at": "2026-12-24T12:11:55.790153+00:00"
-      },
-      {
-       "stage": "Hiệu lực/góp ý tới",
-       "at": "2026-12-10"
-      }
-     ]
-    },
-    "spread_titles": [
-     "Federal Reserve issues FOMC statement"
-    ],
-    "original_excerpt": "The Committee will deliver price stability."
    },
    {
     "title": "Federal Reserve Board - Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
@@ -3629,6 +3439,174 @@
     "original_excerpt": "Federal Reserve Board - Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting Official websites use .gov A .gov website belongs to an official government organization in the United States."
    },
    {
+    "title": "Federal Reserve Board - Federal Reserve issues FOMC statement",
+    "date": "2026-12-09",
+    "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "criteria": [
+     "Kỳ vọng lãi suất"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "The Committee will deliver price stability.",
+    "relevance_score": 68,
+    "relevance_priority": "now",
+    "relevance_reason": "Quét trực tiếp Fed · thông cáo chính sách tiền tệ: tuyên bố fomc; đã tải và đọc toàn văn gốc 12307 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
+    "primary_topic": "Kỳ vọng lãi suất",
+    "source_id": "fed-direct",
+    "source_name": "Fed trực tiếp → văn bản gốc",
+    "source_tier": 1,
+    "agency": "Federal Reserve (cơ quan)",
+    "axis": "policy",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-24T12:11:55.790153+00:00",
+    "baseline": true,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [
+     "Fed · thông cáo"
+    ],
+    "dup_count": 4,
+    "event_id": "724174bfd0ca04468f195a8f",
+    "fed_direct": {
+     "event_id": "724174bfd0ca04468f195a8f",
+     "feed": "Fed · thông cáo chính sách tiền tệ",
+     "original_url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "original_sha256": "ecc5a63f387c044ecc7f61f93474c655bfba4c87fd570dd8b8e18bcdf378963c",
+     "attachments": [
+      {
+       "filename": "monetary20261209a1.pdf",
+       "mime": "application/pdf",
+       "size": 221705,
+       "sha256": "fc05338b5f8579576f9dbbf3015367b745f7b5e939f60b20e55208fef424c030",
+       "text_chars": 2642,
+       "excerpt": "For release at 2 : 00 p .m. E S T December 9 , 2026 The Federal Open Market Committee approved the following statement for release by a 12 - 0 vote: T he Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4 - Committee is contin",
+       "url": "https://federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"
+      }
+     ],
+     "deep": {
+      "category": "fomc_statement",
+      "category_label": "Tuyên bố FOMC",
+      "speaker": "Federal Reserve (cơ quan)",
+      "period": "of 1934",
+      "effective_date": "",
+      "law_status": "",
+      "fact": "The Committee will deliver price stability.",
+      "decisive_sentences": [
+       "The Committee will deliver price stability.",
+       "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
+       "December 09, 2026 Federal Reserve issues FOMC statement For release at 2:00 p.m."
+      ],
+      "numbers_tables": [
+       "EST Share The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
+       "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
+       "E S T December 9 , 2026 The Federal Open Market Committee approved the following statement for release by a 12 - 0 vote: T he Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4 - Committee is continuing its policy of maintaining ample reserves in the banking system"
+      ],
+      "assumptions_limits": [
+       "While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient.",
+       "While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient."
+      ],
+      "silence": [],
+      "transmission": "Khung lãi suất + câu chữ đường đi lãi suất đổi chi phí vốn ngắn hạn, kỳ vọng futures và điều kiện tài chính; bảng cân đối (nếu nhắc) đổi dự trữ trực tiếp.",
+      "constrained": "Ngân hàng/tổ chức vay qua thị trường tiền tệ; người vay lãi thả nổi.",
+      "mandatory_flow": "Không có dòng tiền bắt buộc ngay ngoài lãi suất thị trường tiền tệ neo theo khung; mua/bán chứng khoán chỉ khi tuyên bố đổi chính sách bảng cân đối.",
+      "alternative": "Câu chữ có thể chỉ giữ nguyên lập trường để chờ số liệu, không phải cam kết đường lãi suất.",
+      "falsify": "SEP/futures kỳ tới đi ngược hẳn cách đọc này, hoặc tuyên bố kỳ sau bỏ câu quyết định vừa thêm.",
+      "milestone": "Biên bản FOMC (3 tuần sau), SEP kỳ tới và số CPI/PCE/lao động trước kỳ họp kế.",
+      "expectation": "Chưa đo consensus/futures riêng cho mục này trong kho; phần bất ngờ chỉ rõ khi đối chiếu futures/lợi suất trước–sau ở đèn Kỳ vọng, không suy từ tiêu đề.",
+      "interpretation": "Giọng từ điển +3.4 (rất hawkish), đổi -0.5 so kỳ trước (2026-10-28).",
+      "tone_score": 3.4,
+      "tone_label": "rất hawkish",
+      "tone_delta": -0.5,
+      "new_terms": [],
+      "removed_terms": [],
+      "prev_date": "2026-10-28",
+      "prev_url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "full_text_chars": 12307,
+      "comments_close": "",
+      "original_excerpt": ""
+     },
+     "timeline": [
+      {
+       "stage": "Văn bản gốc công bố",
+       "at": "2026-12-09"
+      },
+      {
+       "stage": "Collector quét trực tiếp + đọc sâu",
+       "at": "2026-12-24T12:11:55.790153+00:00"
+      },
+      {
+       "stage": "Hiệu lực/góp ý tới",
+       "at": "2026-12-10"
+      }
+     ]
+    },
+    "spread_titles": [
+     "Federal Reserve issues FOMC statement"
+    ],
+    "original_excerpt": "The Committee will deliver price stability."
+   },
+   {
+    "title": "Ngân hàng tăng tốc tín dụng, giữ mặt bằng lãi suất cho vay hợp lý",
+    "date": "2026-12-24",
+    "url": "https://baochinhphu.vn/ngan-hang-tang-toc-tin-dung-giu-mat-bang-lai-suat-cho-vay-hop-ly-102261224154947323.htm",
+    "criteria": [
+     "Kỳ vọng lãi suất",
+     "Tín dụng"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "(Chinhphu.vn) - Nhu cầu vốn của nền kinh tế tiếp tục tăng cao, trong khi huy động vốn năm 2027 được dự báo đối mặt nhiều sức ép. Bài toán đặt ra với các ngân hàng không chỉ là đẩy mạnh tín dụng, mà còn phải cân đối nguồn vốn, kiểm soát rủi ro và giữ lãi suất cho vay ở mức hợp lý,",
+    "relevance_score": 60,
+    "relevance_priority": "now",
+    "relevance_reason": "Chạm trực tiếp lãi suất điều hành/chính sách tiền tệ; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Kỳ vọng lãi suất",
+    "source_id": "baochinhphu",
+    "source_name": "Báo Chính phủ",
+    "source_tier": 2,
+    "agency": "Báo Chính phủ",
+    "axis": "policy",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-24T12:11:55.790153+00:00",
+    "baseline": true,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0,
+    "original_excerpt": "(Chinhphu.vn) - Nhu cầu vốn của nền kinh tế tiếp tục tăng cao, trong khi huy động vốn năm 2027 được dự báo đối mặt nhiều sức ép."
+   },
+   {
+    "title": "Techcombank International một trong những ngân hàng đầu tiên được chấp thuận thành lập tại Trung tâm Tài chính Quốc tế Việt Nam",
+    "date": "2026-12-24",
+    "url": "https://thoibaonganhang.vn/techcombank-international-mot-trong-nhung-ngan-hang-dau-tien-duoc-chap-thuan-thanh-lap-tai-trung-tam-tai-chinh-quoc-te-viet-nam-192648.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam Techcombank HOSE TCB công bố đã được cơ quan có thẩm quyền chấp thuận thành lập Ngân hàng TNHH MTV Kỹ Thương Quốc tế Techcombank International ngân hàng do Techcombank sở hữu 100 vốn sẽ hoạt động tại Trung tâm Tài chính Quốc tế tại",
+    "original_excerpt": "Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam Techcombank HOSE TCB công bố đã được cơ quan có thẩm quyền chấp thuận thành lập Ngân hàng TNHH MTV Kỹ Thương Quốc tế Techcombank International ngân hàng do Techcombank sở hữu 100 vốn sẽ hoạt động tại Trung tâm Tài chính Quốc tế tại",
+    "original_lang": "vi",
+    "relevance_score": 50,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Trung tâm tài chính quốc tế",
+    "source_id": "thoibaonganhang",
+    "source_name": "Thời báo Ngân hàng",
+    "source_tier": 2,
+    "agency": "Thời báo Ngân hàng",
+    "axis": "expectation",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-24T12:52:08.477325+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0
+   },
+   {
     "title": "Federal Reserve Board - Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
     "date": "2026-12-21",
     "url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
@@ -3638,8 +3616,8 @@
     ],
     "cluster_id": "credit-rates-fx",
     "excerpt": "Federal Reserve Board - Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect Official w",
-    "relevance_score": 85,
-    "relevance_priority": "now",
+    "relevance_score": 50,
+    "relevance_priority": "watch",
     "relevance_reason": "Quét trực tiếp Fed · quy định ngân hàng/tiêu dùng: quy định vốn/thanh khoản; đã tải và đọc toàn văn gốc 18833 ký tự + 2 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
     "primary_topic": "Plumbing",
     "source_id": "fed-direct",
@@ -3742,240 +3720,107 @@
     "original_excerpt": "Federal Reserve Board - Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect Official w"
    },
    {
-    "title": "Federal Reserve Board - Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
-    "date": "2026-12-10",
-    "url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+    "title": "Federal Reserve Board - Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
+    "date": "2026-11-20",
+    "url": "https://federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
     "criteria": [
-     "Plumbing",
-     "Tín dụng"
+     "Kỳ vọng lãi suất"
     ],
     "cluster_id": "credit-rates-fx",
-    "excerpt": "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB.",
-    "relevance_score": 85,
-    "relevance_priority": "now",
-    "relevance_reason": "Quét trực tiếp Fed · quy định ngân hàng/tiêu dùng: quy định vốn/thanh khoản; đã tải và đọc toàn văn gốc 377944 ký tự + 2 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
-    "primary_topic": "Plumbing",
+    "excerpt": "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m.",
+    "original_excerpt": "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m. EST Share The Federal Reserve Board on Friday released results from a survey of senior financial officers at banks about their strategies and practices for managing reserve balances. The Senior Financial Officer Survey is used by the Board to obtain information about banks' reserve balance management strategies and practices, their expectations around the size of their balance sheets and deposit balances their activity in money markets, and their views on other matters, such as operations on weekends and holidays. The survey was conducted in collaboration with the Federal Reserve Bank of New York between September 18, 2026, and September 28, 2026, and includes responses from banks that held around three-fourths of total banking system reserve balances at the time of the survey.",
+    "original_lang": "en",
+    "relevance_score": 50,
+    "relevance_priority": "watch",
+    "relevance_reason": "Quét trực tiếp Fed · thông cáo khác: thông cáo chính sách fed; đã tải và đọc toàn văn gốc 42925 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào. Văn bản ngày 20/11/2026 không phải mới đăng ở lượt này nên tối đa Theo dõi, không Đọc ngay.",
+    "primary_topic": "Kỳ vọng lãi suất",
     "source_id": "fed-direct",
     "source_name": "Fed trực tiếp → văn bản gốc",
     "source_tier": 1,
     "agency": "Federal Reserve (cơ quan)",
     "axis": "policy",
-    "law_status": "draft",
+    "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-24T12:11:55.790153+00:00",
-    "baseline": true,
+    "detected_at": "2026-12-24T14:04:10.129600+00:00",
+    "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
     "spread_sources": [
      "Fed · thông cáo"
     ],
     "dup_count": 1,
-    "event_id": "e6e027f17524ab51f287ad78",
+    "event_id": "db66f9a7ddfc7448476d5741",
     "fed_direct": {
-     "event_id": "e6e027f17524ab51f287ad78",
-     "feed": "Fed · quy định ngân hàng/tiêu dùng",
-     "original_url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
-     "original_sha256": "cac291ba1c86fe96b62c003650b873d890ee576daa18ae8eebbbb34060bd7a64",
+     "event_id": "db66f9a7ddfc7448476d5741",
+     "feed": "Fed · thông cáo khác",
+     "original_url": "https://federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
+     "original_sha256": "442dbf69227d7c079c6bd4188562255d22ddbf379d80e8ae9bc1951ae793a434",
      "attachments": [
       {
-       "filename": "frn-risk-based-capital-20261210.pdf",
+       "filename": "senior-financial-officer-survey-202609.pdf",
        "mime": "application/pdf",
-       "size": 8000000,
-       "sha256": "85ba0135415dbfa84e9cc70c274ff59d89ee0acd8778ae5a22431f265841278e",
-       "text_chars": 0,
-       "excerpt": "File gốc quá lớn, chỉ ghi hash.",
-       "url": "https://federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf"
-      },
-      {
-       "filename": "frn-gsib-20261210.pdf",
-       "mime": "application/pdf",
-       "size": 1297301,
-       "sha256": "1b6c0cdf93ac20a7061f31d959c8cfc09ae1a03bf159a6a7cc8ffa70f3c04702",
-       "text_chars": 333319,
-       "excerpt": "Page 1 of 186 FEDERAL RESERVE SYSTEM 12 CFR Part 217 Regulation Q ; Docket No. R - 1889 RIN 7100 - AH22 Regulatory Capital Rule: Risk - Based Capital Surcharges for Global Systemically Important Bank Holding Companies; Systemic Risk Report \\(FR Y - 15 \\) AGENCY: Board of Governor",
-       "url": "https://federalreserve.gov/aboutthefed/boardmeetings/files/frn-gsib-20261210.pdf"
-      },
-      {
-       "filename": "board-memo-risk-based-capital-gsib-surcharge-20261210.pdf",
-       "mime": "application/pdf",
-       "size": 2434437,
-       "sha256": "78efcb82d1f4fa4267853a502b894e910d1b3614141976f6494f27b78e476306",
-       "text_chars": 32802,
-       "excerpt": "Page 1 of 16 B G F EDERAL R ESERVE S YSTEM Date: November 25, 2026 To: Board of Governors From: Staff 1 Subject: 2 The draft 1 2 2026 \\(see \\) and Page 1 of 16 BOARD OF OVERNORS OF THE Risk-based capital draft final rule and GSIB surcharge draft final rule ACTIONS REQUESTED: Appr",
-       "url": "https://federalreserve.gov/aboutthefed/boardmeetings/files/board-memo-risk-based-capital-gsib-surcharge-20261210.pdf"
+       "size": 1953830,
+       "sha256": "6f91addf08aaf8a5cb2d83515253d4205596c8a6480194924da4e4b8f0e95991",
+       "text_chars": 33110,
+       "excerpt": "\u0003 \u0003 \u001a\\r \u0002\\) \u0001\u0002\u0003\u0002\u0004\u0001\u0005\u0006\u0007\b\u0007\u0004 \u0004\\n \u0003\\r\u000e\u000f\u0010\u0011\u0007\u0012 \u000f\u000e\u0013\u000e\u0014\u000f\u0013\u0015\u0007\u0016\u0017\u0018\u0014\\r\u0011\u0007\u0003\u0019\u0011 \u001b\u0007\u0001\\r \u0019\u0015 \u0003\\r \\r \\r\u0011\u0007!\"!# $\u0016\u0004\u0001%\u0007\u0016\u0012\u0007&\u0016 '\u0002\u0001 \u0016\u0001\u0003\u0007\u0016\u0012\u0007\\(\u0006\u0002 \u0012\u0002%\u0002\u0001\u0004\\n\u0007\u0001\u0002\u0003\u0002\u0001 '\u0002\u0007\u0003 \u0003\\( \\(*\\r\u0007\u0012 \\r+\\r\u0011\u0013\u0015\u0007\u0001\\r \\r\u0011 \u001a\\r\u0007\u000f \u0007 *\\r\u0007\u0014\\r\u000e \u0011\u0013\u0015\u0007 \u0013\u000e,\u0007\u0010\u0017 *\\r\u0007-\u000e\u000f \\r+\u0007\u0003 \u0013 \\r .\u0007 \u0007 \\r\u0011\u0017\u0010\u0011 \u0007\u0018 \u001a\\r\u0007, \\r \u001b \u0017\u0019\u000e\u0014 \u000f\u0010\u000e \u0007 \u0010\u0007 \u0011\u0010 \u0010 \\r\u0007 *\\r\u0007\\r\u0017\u0017\\r\u0014 \u000f \u001a\\r\u0007\u0010 \\r\u0011\u0013 \u000f\u0010\u000e \u0010\u0017\u0007 *\\r\u0007-.\u0003.\u0007\\r\u0014\u0010\u000e\u0010 \u001b\u0007\u0013\u000e+/\u0007 \u0010\u0011\\r\u00070\\r\u000e\\r\u0011\u0013\u0015\u0015 \u001b / *\\r\u0007 \u0019 \u0015\u000f\u0014\u0007\u000f\u000e \\r\u0011\\r . \\(*\\r\u0007\u0012 \\r+\\r\u0011\u0013\u0015\u0007\u0001\\r \\r\u0011 \u001a\\r \u0001 \u0001\u0002\u0003\u0004\u0005\u0001\u0006\u0007\b\u0006 \\n\b\u0003 \u0006 \u0002\u0003\\r \u0007\b\u000e\u0002\u0003\\n\u0006 \u000f \u0010\b\u0011\u0002\u0012 \u0001\u0010 \u0010\u0007 \u0011\u0010 \u0010 \\r\u0007 \u00131\u000f \u0019 \u0007\\r \u0015\u0010 \u001b \\r\u000e \u0013\u000e+\u0007 \u0013 \u0015\\r\u0007 \u0011\u000f\u0014\\r \u0007\u000f\u000e\u0007 *\\r\u0007-.\u0003.\u0007\\r\u0014\u0010\u000e\u0010 \u001b2 \u0001 \u0011\u000f\u0002\u000e\u0002\u0006\\n\u0007\b\u0006 \\n\b\u0007\u0006 \u0013 \u0012 \u0006\u0010\b\u0002\u0014\b\u0006 \\n\b\u0015\u0003 \u0003\u0001 \u0012\b\u0007\u0010\u0007\u0006\\n\u000e \u0013\u000e+\u0007 \\r\\r, \u0007 \u0010\u0007 \u000f\u000e\u000f \u000f3\\r \u0013\u000e+\u0007\u0014\u0010\u000e \u0013\u000f\u000e\u0007 \u001b \\r \u000f\u0014\u0007\u0011\u000f , \u0007 *\u0011\u0010\u00190*\u0007\u0013\u0014 \u000f \u001a\\r\u0007 \u0010\u000e\u000f \u0010\u0011\u000f\u000e0\u0007\u0013\u000e+\u0007\\r\u000e0\u00130\\r \\r\u000e \u0007\u000f\u000e *\\r\u0007-.\u0003.\u0007\u0013\u000e+\u0007\u0013 \u0011\u0010\u0013+2 \u0001 \u0011\u000f\u0002\u000e\u0002\u0006\\n\u0007\b\u0006 \\n\b\u0007 \u0014\\n\u0006\u0010\b \u0003\u0004\b\u0007\u0002\u0005\u0003\u0004\u0003\\n\u0007\u0007\b\u0002\u0014\b \u0003\u0004 \u0016 \u0004\u0005 \u0012\b\u0015\u0003 \u0003\u0001 \u0012\b \u0003\u0007\u0006 \u0006\u0005\u0006 \u0002\u0003\u0007 \u0013\u000e+\u0007 \u0010\u000e\u000f \u0010\u0011 \u0007 *\\r\u000f\u0011\u0007\u000f \u0013\u0014 \u0007\u0010\u000e\u0007 *\\r\u0007\u0018\u000e\u0013\u000e\u0014\u000f\u0013\u0015\u0007 \u001b \\",
+       "url": "https://federalreserve.gov/data/sfos/files/senior-financial-officer-survey-202609.pdf"
       }
      ],
      "deep": {
-      "category": "capital_liquidity_rule",
-      "category_label": "Quy định vốn/thanh khoản",
+      "category": "other_policy",
+      "category_label": "Thông cáo chính sách Fed",
       "speaker": "Federal Reserve (cơ quan)",
       "period": "of 1934",
       "effective_date": "",
-      "law_status": "draft",
-      "fact": "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB.",
-      "decisive_sentences": [
-       "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB.",
-       "By contrast, over the same period, the method 1 scores of the eight GSIBs were relatively stable, decreasing by 3 percent, in aggregate, which is equivalent to a 0.6 percent annual decrease."
-      ],
-      "numbers_tables": [
-       "For banks with $100 billion or more in assets, the rule requires unrealized gains and losses on certain securities to be reflected in regulatory capital, subject to a transition period for banks newly subject to this requirement.",
-       "Since the financial crisis, large banks have more than doubled their pre-crisis capital levels, an increase of more than $1 trillion."
-      ],
-      "assumptions_limits": [
-       "The rule improves the calibration of the framework to better capture credit, market, and operational risks.",
-       "Estimated Changes in GSIB Scores and Surcharges i.",
-       "Estimated Impact of Changes to Systemic Indicators ii."
-      ],
-      "silence": [
-       "Kỳ trước nhắc “thị trường lao động”, kỳ này bỏ hẳn."
-      ],
-      "transmission": "Ngưỡng vốn/thanh khoản đổi khả năng cho vay, nắm trái phiếu và chi phí tuân thủ của ngân hàng — dòng tiền bắt buộc khi hiệu lực.",
-      "constrained": "Ngân hàng/tổ chức thuộc phạm vi quy định ghi trong văn bản gốc.",
-      "mandatory_flow": "Bắt buộc giữ thêm vốn/tài sản thanh khoản hoặc cắt hoạt động khi tới mốc hiệu lực/thực thi.",
-      "alternative": "Dự thảo có thể bị pha loãng/bỏ; final rule vẫn có lộ trình chuyển đổi dài.",
-      "falsify": "Tới mốc hiệu lực mà không có hướng dẫn thực thi, hoặc ngưỡng bị hạ rõ trong bản cuối.",
-      "milestone": "Mốc góp ý/hiệu lực ghi trong văn bản; Federal Register cùng chủ đề.",
-      "expectation": "Chưa đo consensus/futures riêng cho mục này trong kho; phần bất ngờ chỉ rõ khi đối chiếu futures/lợi suất trước–sau ở đèn Kỳ vọng, không suy từ tiêu đề.",
-      "interpretation": "Giọng từ điển -3.8 (rất dovish), đổi -0.2 so kỳ trước (2026-09-30). Điểm im lặng: Kỳ trước nhắc “thị trường lao động”, kỳ này bỏ hẳn.",
-      "tone_score": -3.8,
-      "tone_label": "rất dovish",
-      "tone_delta": -0.2,
-      "new_terms": [],
-      "removed_terms": [
-       "lower rates",
-       "too high"
-      ],
-      "prev_date": "2026-09-30",
-      "prev_url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20260930a.htm",
-      "full_text_chars": 377944,
-      "comments_close": "",
-      "original_excerpt": ""
-     },
-     "timeline": [
-      {
-       "stage": "Văn bản gốc công bố",
-       "at": "2026-12-10"
-      },
-      {
-       "stage": "Collector quét trực tiếp + đọc sâu",
-       "at": "2026-12-24T12:11:55.790153+00:00"
-      },
-      {
-       "stage": "Hiệu lực/góp ý tới",
-       "at": "2028-01-01"
-      }
-     ]
-    },
-    "spread_titles": [
-     "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system"
-    ],
-    "original_excerpt": "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB."
-   },
-   {
-    "title": "Testimony by Vice Chair for Supervision Bowman on supervision and regulation - Federal Reserve Board",
-    "date": "2026-12-14",
-    "url": "https://federalreserve.gov/newsevents/testimony/bowman20261215a.htm",
-    "criteria": [
-     "Kỳ vọng lãi suất"
-    ],
-    "cluster_id": "credit-rates-fx",
-    "excerpt": "In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act.",
-    "original_excerpt": "We also published new third-party risk-management guidance with a compliance guide tailored specifically for community banks that primarily focus on traditional banking activities, recognizing their specific challenges in negotiating with large service providers. In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act. The Federal Reserve Board (Board) will also consider broader structural reforms to asset-based thresholds, including the outdated $10 billion asset size definition for community banks, which has remained fixed for the past 15 years. Finalizing Capital Reforms Last week, the Board finalized the risk-based capital and global systemically important bank (GSIB) surcharge rules, completing reforms to all four pillars of the capital framework: stress testing, the enhanced supplementary leverage ratio, risk-based capital requirements, and the GSIB surcharge. We developed these changes through a bottom-up, risk-based review rather than working toward a predetermined aggregate capital target. The risk-based capital rule also aligns capital requirements with the risk of traditional lending activities for banking organizations subject to the standardized approach. Taken together, the reforms eliminate duplicative calculations, better align requirements with actual risk, reduce volatility in requirements, and largely restore leverage ratios to their intended role as a backstop. Stress testing remains an essential component of the regulatory capital framework, helping ensure that our largest banks can continue lending even under severe stress. The final rule requires detailed information on the stress test models and scenario design to be published annually, providing opportunity for public comment. The final rule reduces volatility in",
-    "original_lang": "en",
-    "relevance_score": 72,
-    "relevance_priority": "now",
-    "relevance_reason": "Quét trực tiếp Fed · điều trần: điều trần fed; đã tải và đọc toàn văn gốc 32157 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
-    "primary_topic": "Kỳ vọng lãi suất",
-    "source_id": "fed-direct",
-    "source_name": "Fed trực tiếp → văn bản gốc",
-    "source_tier": 1,
-    "agency": "Vice Chair",
-    "axis": "expectation",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-24T12:52:08.477325+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 5,
-    "event_id": "ed19d10c4cde1e3b30fd967f",
-    "fed_direct": {
-     "event_id": "ed19d10c4cde1e3b30fd967f",
-     "feed": "Fed · điều trần",
-     "original_url": "https://federalreserve.gov/newsevents/testimony/bowman20261215a.htm",
-     "original_sha256": "e2c9db1a83a92d7a2dabe2122c659f9ed6227f8b895592812b530cb35abece8b",
-     "attachments": [
-      {
-       "filename": "bowman20261215b.pdf",
-       "mime": "application/pdf",
-       "size": 157758,
-       "sha256": "69c3212f05b6de150f685ffd92a15fd8012971402eff4f5b4cead387131a0740",
-       "text_chars": 11627,
-       "excerpt": "Scheduled for delivery at: 10:00 a.m. EST December 1 5 , 202 6 Statement by Michelle W. Bowman Vice Chair for Supervision Board of Governors of the Federal Reserve System before the Senate Committee on Banking, Housing , and Urban Affairs December 15 , 202 6 Good morning, and thank you Chairman Scott , Ranking Member Warren , and Members of the Committee for the opportunity to speak with you today. Since I last appeared before this Committee in February , we have continued to advance our work to moderniz e supervision and regulation , and I would like to update the Committee on several key developments. In addition to moving forward on our community banking agenda , we have finalized Basel III reforms and revisions to the stress testing framework. T wo interim reports from t he ongoing ind",
-       "url": "https://federalreserve.gov/newsevents/testimony/files/bowman20261215b.pdf"
-      }
-     ],
-     "deep": {
-      "category": "testimony",
-      "category_label": "Điều trần Fed",
-      "speaker": "Vice Chair",
-      "period": "of 1934",
-      "effective_date": "",
       "law_status": "",
-      "fact": "In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act.",
+      "fact": "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m.",
       "decisive_sentences": [
-       "In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act.",
-       "In September, the federal banking agencies issued an interim final rule to expand 18 - month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21 st Century ROAD to Housing Act.",
-       "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
-       "December 15, 2026 Supervision and Regulation Vice Chair for Supervision Michelle W."
+       "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m.",
+       "The survey was conducted in collaboration with the Federal Reserve Bank of New York between September 18, 2026, and September 28, 2026, and includes responses from banks that held around three-fourths of total banking system reserve balances at the time of the survey.",
+       "Federal Reserve Board - Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances Official websites use .gov A .gov website belongs to an official government organization in the United States.",
+       "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S."
       ],
-      "numbers_tables": [
-       "In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act.",
-       "The Federal Reserve Board (Board) will also consider broader structural reforms to asset-based thresholds, including the outdated $10 billion asset size definition for community banks, which has remained fixed for the past 15 years.",
-       "In September, the federal banking agencies issued an interim final rule to expand 18 - month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21 st Century ROAD to Housing Act."
-      ],
+      "numbers_tables": [],
       "assumptions_limits": [
-       "The changes are designed to focus supervisory attention on risks that could materially affect an institution's financial condition and to make the ratings process more transparent.",
-       "By introducing clearer, more specific rating factors, the update modernizes CAMELS and helps both supervisors and institutions concentrate on the material risks that threaten a bank's safety and soundness.",
-       "The principles encourage authorities to modernize these frameworks on an ongoing basis, tailor requirements to risk, focus on material risks, and preserve or enhance resilience."
+       "Văn bản không nêu giả định/giới hạn riêng trong phần trích được; đọc mục phương pháp/ghi chú bảng ở link gốc."
       ],
       "silence": [],
-      "transmission": "Điều trần chốt lập trường trước Quốc hội; câu chữ về luật/quy định có thể mở đường thay đổi ràng buộc.",
-      "constrained": "Chưa ràng buộc trực tiếp; cơ quan lập pháp nhận tín hiệu.",
-      "mandatory_flow": "Không dòng tiền bắt buộc trừ khi kèm đề xuất quy định.",
-      "alternative": "Câu trả lời điều trần mang tính chính trị, ít cam kết vận hành.",
-      "falsify": "Văn bản quy định/tuyên bố sau đó không theo hướng điều trần.",
-      "milestone": "Dự thảo quy định hoặc tuyên bố chính sách kế tiếp cùng chủ đề.",
+      "transmission": "Thông cáo chính sách đổi ràng buộc/kỳ vọng tùy nội dung văn bản gốc.",
+      "constrained": "Đối tượng ghi trong văn bản gốc.",
+      "mandatory_flow": "Chỉ bắt buộc khi văn bản đặt ngưỡng/mốc hiệu lực cụ thể.",
+      "alternative": "Có thể là thông cáo kỹ thuật, tác động dòng tiền nhỏ.",
+      "falsify": "Không có văn bản thực thi/số liệu xác nhận sau mốc nêu trong thông cáo.",
+      "milestone": "Văn bản thực thi hoặc số liệu cùng chủ đề kỳ tới.",
       "expectation": "Chưa đo consensus/futures riêng cho mục này trong kho; phần bất ngờ chỉ rõ khi đối chiếu futures/lợi suất trước–sau ở đèn Kỳ vọng, không suy từ tiêu đề.",
       "interpretation": "Chưa đủ cụm từ chính sách để chấm giọng bằng từ điển; kỳ trước chưa chấm được giọng nên không so Δ.",
-      "original_excerpt": "We also published new third-party risk-management guidance with a compliance guide tailored specifically for community banks that primarily focus on traditional banking activities, recognizing their specific challenges in negotiating with large service providers. In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act. The Federal Reserve Board (Board) will also consider broader structural reforms to asset-based thresholds, including the outdated $10 billion asset size definition for community banks, which has remained fixed for the past 15 years. Finalizing Capital Reforms Last week, the Board finalized the risk-based capital and global systemically important bank (GSIB) surcharge rules, completing reforms to all four pillars of the capital framework: stress testing, the enhanced supplementary leverage ratio, risk-based capital requirements, and the GSIB surcharge. We developed these changes through a bottom-up, risk-based review rather than working toward a predetermined aggregate capital target. The risk-based capital rule also aligns capital requirements with the risk of traditional lending activities for banking organizations subject to the standardized approach. Taken together, the reforms eliminate duplicative calculations, better align requirements with actual risk, reduce volatility in requirements, and largely restore leverage ratios to their intended role as a backstop. Stress testing remains an essential component of the regulatory capital framework, helping ensure that our largest banks can continue lending even under severe stress. The final rule requires detailed information on the stress test models and scenario design to be published annually, providing opportunity for public comment. The final rule reduces volatility in",
+      "original_excerpt": "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m. EST Share The Federal Reserve Board on Friday released results from a survey of senior financial officers at banks about their strategies and practices for managing reserve balances. The Senior Financial Officer Survey is used by the Board to obtain information about banks' reserve balance management strategies and practices, their expectations around the size of their balance sheets and deposit balances their activity in money markets, and their views on other matters, such as operations on weekends and holidays. The survey was conducted in collaboration with the Federal Reserve Bank of New York between September 18, 2026, and September 28, 2026, and includes responses from banks that held around three-fourths of total banking system reserve balances at the time of the survey.",
       "original_lang": "en",
       "tone_score": null,
       "tone_label": "chưa đủ cụm từ chính sách để chấm giọng",
       "tone_delta": null,
       "new_terms": [],
-      "removed_terms": [],
-      "prev_date": "2026-11-30",
-      "prev_url": "https://federalreserve.gov/newsevents/testimony/bowman20261201a.htm",
-      "full_text_chars": 32157,
+      "removed_terms": [
+       "price stability"
+      ],
+      "prev_date": "2026-07-09",
+      "prev_url": "https://federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
+      "full_text_chars": 42925,
       "comments_close": ""
      },
      "timeline": [
       {
        "stage": "Văn bản gốc công bố",
-       "at": "2026-12-14"
+       "at": "2026-11-20"
       },
       {
        "stage": "Collector quét trực tiếp + đọc sâu",
-       "at": "2026-12-24T12:52:08.477325+00:00"
+       "at": "2026-12-24T14:04:10.129600+00:00"
       }
      ]
     },
     "spread_titles": [
-     "Testimony by Vice Chair for Supervision Barr on supervision and regulation - Federal Reserve Board"
+     "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances"
     ]
    },
    {
@@ -3989,8 +3834,8 @@
     "excerpt": "As I mentioned at the outs et of m remarks he labor market has improved since last year but inflation remains elevated and more persistent than I expected t is important that price pressures do not intensify or spread more broadly across the economy As I l ook ahead, I will be paying close attention to how inflation pressures evolve.",
     "original_excerpt": "As I mentioned at the outs et of m remarks he labor market has improved since last year but inflation remains elevated and more persistent than I expected t is important that price pressures do not intensify or spread more broadly across the economy As I l ook ahead, I will be paying close attention to how inflation pressures evolve. The job finding rate remains very low, especially for new labor force entr",
     "original_lang": "en",
-    "relevance_score": 68,
-    "relevance_priority": "now",
+    "relevance_score": 42,
+    "relevance_priority": "watch",
     "relevance_reason": "Quét trực tiếp Fed · phát biểu: phát biểu chính sách fed; đã tải và đọc toàn văn gốc 111437 ký tự + 3 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
     "primary_topic": "Kỳ vọng lãi suất",
     "source_id": "fed-direct",
@@ -4119,6 +3964,111 @@
     ]
    },
    {
+    "title": "Federal Reserve Board - Industrial Production and Capacity Utilization - G.17",
+    "date": "2026-12-16",
+    "url": "https://federalreserve.gov/releases/g17/current",
+    "criteria": [
+     "Số liệu vĩ mô"
+    ],
+    "cluster_id": "",
+    "excerpt": "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
+    "original_excerpt": "Share sensitive information only on official, secure websites.",
+    "original_lang": "en",
+    "relevance_score": 42,
+    "relevance_priority": "watch",
+    "relevance_reason": "Quét trực tiếp Fed · báo cáo gốc: số liệu fed công bố; đã tải và đọc toàn văn gốc 82676 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
+    "primary_topic": "Số liệu vĩ mô",
+    "source_id": "fed-direct",
+    "source_name": "Fed trực tiếp → văn bản gốc",
+    "source_tier": 1,
+    "agency": "Federal Reserve (cơ quan)",
+    "axis": "data",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-24T14:04:10.129600+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0,
+    "event_id": "c661f8b3961437064a1d085c",
+    "fed_direct": {
+     "event_id": "c661f8b3961437064a1d085c",
+     "feed": "Fed · báo cáo gốc",
+     "original_url": "https://federalreserve.gov/releases/g17/current",
+     "original_sha256": "e292477861134fbe4513d53709ea14a07fe35414004e7893fd3f34a98db67187",
+     "attachments": [
+      {
+       "filename": "g17.pdf",
+       "mime": "application/pdf",
+       "size": 146907,
+       "sha256": "6833843256a64c3b565f808478bdccf30e5295dd690746560990d2a470ac37d8",
+       "text_chars": 65221,
+       "excerpt": "November 16, 2001 74.8 percent, a level 7.3 percentage points below its 1967\\2612000 average. Market Groups goods included sizable declines in the output of automotive products, appliances, furniture and carpeting goods, and consumer nondurables to a 0.2 percent gain for the month. \\(over\\) July r Aug. r Sept. r Oct. p July r Aug. r Sept. r Oct. p Oct. '01 Major market groups Major industry groups Capacity utilization r Aug. r Sept. r Oct. p Oct. '01 FEDERAL RESERVE statistical release G.17 \\(419\\) For release at 9:15 a.m. \\(EST\\) INDUSTRIAL PRODUCTION AND CAPACITY UTILIZATION In October, industrial production fell 1.1 percent, to 139.3 percent of its 1992 average, and was 6.3 percent below its level a year ago. Manufacturing output decreased 1.2 percent in October, mining output decreased",
+       "url": "https://federalreserve.gov/releases/g17/g17.pdf"
+      }
+     ],
+     "deep": {
+      "category": "release_data",
+      "category_label": "Số liệu Fed công bố",
+      "speaker": "Federal Reserve (cơ quan)",
+      "period": "công bố 2026-12-16",
+      "effective_date": "",
+      "law_status": "",
+      "fact": "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
+      "decisive_sentences": [
+       "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
+       "Data referred to in the release dated November 17, 2025, have been superseded by the data issued at the time of the annual revision.",
+       "As announced on July 16, the Build Your Package function in the Data Download Program has been retired."
+      ],
+      "numbers_tables": [
+       "Current Release PDF ASCII RSS Data Download FRED XML Release Date: December 16, 2026 Revision of Industrial Production and Capacity Utilization Notice Below Industrial production (IP) edged down 0.1 percent in November after falling 0.4 percent in October.",
+       "Manufacturing output declined 0.2 percent in November; manufacturing output excluding motor vehicles and parts ticked down 0.1 percent.",
+       "Mining output rose 2.1 percent while utilities output fell 2.2 percent.",
+       "At 102.3 percent of its 2022 average, total IP in November was 1.8 percent above its year-earlier level.",
+       "Capacity utilization moved down to 76.7 percent in November, a rate that is 2.7 percentage points below its long-run (1972–2025) average.",
+       "The production of consumer goods declined 0.5 percent, with negative contributions from both its durable and its nondurable components."
+      ],
+      "assumptions_limits": [
+       "Capacity and capacity utilization will be revised to incorporate preliminary data from the 2000 Survey of Plant Capacity of the Bureau of the Census, which covers manufacturing, along with other new statistics on the industrial use of electric power will incorporate additional information received from utilities for th",
+       "Quarterly changes are at annual rates.",
+       "Table 14 ISTORICAL TATISTICS FOR NDUSTRIAL RODUCTION, APACITY, TILIZATION: High-Technology Industries Seasonally adjusted Year Jan."
+      ],
+      "silence": [],
+      "transmission": "Số gốc vào chẩn đoán chế độ; một kỳ chỉ đổi nhận định khi lệch kỳ vọng và giữ hướng kỳ sau.",
+      "constrained": "Không ràng buộc trực tiếp.",
+      "mandatory_flow": "Không dòng tiền bắt buộc.",
+      "alternative": "Số bị sửa kỳ sau hoặc nhiễu mùa vụ.",
+      "falsify": "Kỳ sau sửa ngược dấu biến động này.",
+      "milestone": "Kỳ công bố kế tiếp cùng chuỗi trong snapshot.",
+      "expectation": "Chưa đo consensus/futures riêng cho mục này trong kho; phần bất ngờ chỉ rõ khi đối chiếu futures/lợi suất trước–sau ở đèn Kỳ vọng, không suy từ tiêu đề.",
+      "interpretation": "Chưa đủ cụm từ chính sách để chấm giọng bằng từ điển; chưa có kỳ trước trong kho để so câu từ.",
+      "original_excerpt": "Share sensitive information only on official, secure websites.",
+      "original_lang": "en",
+      "tone_score": null,
+      "tone_label": "chưa đủ cụm từ chính sách để chấm giọng",
+      "tone_delta": null,
+      "new_terms": [],
+      "removed_terms": [],
+      "prev_date": "",
+      "prev_url": "",
+      "full_text_chars": 82676,
+      "comments_close": ""
+     },
+     "timeline": [
+      {
+       "stage": "Văn bản gốc công bố",
+       "at": "2026-12-16"
+      },
+      {
+       "stage": "Collector quét trực tiếp + đọc sâu",
+       "at": "2026-12-24T14:04:10.129600+00:00"
+      }
+     ]
+    }
+   },
+   {
     "title": "Introductory remarks by Vice Chair for Supervision Bowman at the Financial Stability Board virtual outreach event on the consultation report for regulatory and supervisory modernisation - Federal Reserve Board",
     "date": "2026-12-15",
     "url": "https://federalreserve.gov/newsevents/speech/bowman20261215a.htm",
@@ -4129,8 +4079,8 @@
     "excerpt": "Good morning, good afternoon, and good evening to everyone joining us today. 1 Welcome and thank you for participating in this virtual outreach event on the Financial Stability Board's (FSB) consultation report on regulatory and supervisory modernization.",
     "original_excerpt": "December 15, 2026 Introductory Remarks Vice Chair for Supervision Michelle W. Good morning, good afternoon, and good evening to everyone joining us today. 1 Welcome and thank you for participating in this virtual outreach event on the Financial Stability Board's (FSB) consultation report on regulatory and supervisory modernization. Regulatory and supervisory modernization has been a priority for the Federal Reserve and at the FSB. This modernization work ensures that our supervisory and regulatory frameworks function effectively and efficiently, preserve financial stability and safety and soundness, and promote sustainable economic growth. I am pleased that there are so many participants from across the official sector, the financial industry, and the public who are joining us here today. I would also like to thank several FSB representatives for joining this event, including the co-chairs of the FSB's Working Group on Regulatory and Supervisory Modernization, Peter Routledge of the Office of the Superintendent of Financial Institutions in Canada and Denis Beau of the Banque de France, who will moderate today's event. We will also hear from two members of the FSB's modernization working group, Fundi Tshazibana of the South African Reserve Bank and Arthur Yuen of the Hong Kong Monetary Authority. Thanks to you both for joining us. In October, the FSB published this consultation report at the request of the U.S.",
     "original_lang": "en",
-    "relevance_score": 68,
-    "relevance_priority": "now",
+    "relevance_score": 42,
+    "relevance_priority": "watch",
     "relevance_reason": "Quét trực tiếp Fed · phát biểu: phát biểu chính sách fed; đã tải và đọc toàn văn gốc 24524 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
     "primary_topic": "Kỳ vọng lãi suất",
     "source_id": "fed-direct",
@@ -4218,6 +4168,112 @@
     }
    },
    {
+    "title": "Testimony by Vice Chair for Supervision Bowman on supervision and regulation - Federal Reserve Board",
+    "date": "2026-12-14",
+    "url": "https://federalreserve.gov/newsevents/testimony/bowman20261215a.htm",
+    "criteria": [
+     "Kỳ vọng lãi suất"
+    ],
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act.",
+    "original_excerpt": "We also published new third-party risk-management guidance with a compliance guide tailored specifically for community banks that primarily focus on traditional banking activities, recognizing their specific challenges in negotiating with large service providers. In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act. The Federal Reserve Board (Board) will also consider broader structural reforms to asset-based thresholds, including the outdated $10 billion asset size definition for community banks, which has remained fixed for the past 15 years. Finalizing Capital Reforms Last week, the Board finalized the risk-based capital and global systemically important bank (GSIB) surcharge rules, completing reforms to all four pillars of the capital framework: stress testing, the enhanced supplementary leverage ratio, risk-based capital requirements, and the GSIB surcharge. We developed these changes through a bottom-up, risk-based review rather than working toward a predetermined aggregate capital target. The risk-based capital rule also aligns capital requirements with the risk of traditional lending activities for banking organizations subject to the standardized approach. Taken together, the reforms eliminate duplicative calculations, better align requirements with actual risk, reduce volatility in requirements, and largely restore leverage ratios to their intended role as a backstop. Stress testing remains an essential component of the regulatory capital framework, helping ensure that our largest banks can continue lending even under severe stress. The final rule requires detailed information on the stress test models and scenario design to be published annually, providing opportunity for public comment. The final rule reduces volatility in",
+    "original_lang": "en",
+    "relevance_score": 42,
+    "relevance_priority": "watch",
+    "relevance_reason": "Quét trực tiếp Fed · điều trần: điều trần fed; đã tải và đọc toàn văn gốc 32157 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
+    "primary_topic": "Kỳ vọng lãi suất",
+    "source_id": "fed-direct",
+    "source_name": "Fed trực tiếp → văn bản gốc",
+    "source_tier": 1,
+    "agency": "Vice Chair",
+    "axis": "expectation",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-24T12:52:08.477325+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 5,
+    "event_id": "ed19d10c4cde1e3b30fd967f",
+    "fed_direct": {
+     "event_id": "ed19d10c4cde1e3b30fd967f",
+     "feed": "Fed · điều trần",
+     "original_url": "https://federalreserve.gov/newsevents/testimony/bowman20261215a.htm",
+     "original_sha256": "e2c9db1a83a92d7a2dabe2122c659f9ed6227f8b895592812b530cb35abece8b",
+     "attachments": [
+      {
+       "filename": "bowman20261215b.pdf",
+       "mime": "application/pdf",
+       "size": 157758,
+       "sha256": "69c3212f05b6de150f685ffd92a15fd8012971402eff4f5b4cead387131a0740",
+       "text_chars": 11627,
+       "excerpt": "Scheduled for delivery at: 10:00 a.m. EST December 1 5 , 202 6 Statement by Michelle W. Bowman Vice Chair for Supervision Board of Governors of the Federal Reserve System before the Senate Committee on Banking, Housing , and Urban Affairs December 15 , 202 6 Good morning, and thank you Chairman Scott , Ranking Member Warren , and Members of the Committee for the opportunity to speak with you today. Since I last appeared before this Committee in February , we have continued to advance our work to moderniz e supervision and regulation , and I would like to update the Committee on several key developments. In addition to moving forward on our community banking agenda , we have finalized Basel III reforms and revisions to the stress testing framework. T wo interim reports from t he ongoing ind",
+       "url": "https://federalreserve.gov/newsevents/testimony/files/bowman20261215b.pdf"
+      }
+     ],
+     "deep": {
+      "category": "testimony",
+      "category_label": "Điều trần Fed",
+      "speaker": "Vice Chair",
+      "period": "of 1934",
+      "effective_date": "",
+      "law_status": "",
+      "fact": "In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act.",
+      "decisive_sentences": [
+       "In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act.",
+       "In September, the federal banking agencies issued an interim final rule to expand 18 - month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21 st Century ROAD to Housing Act.",
+       "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
+       "December 15, 2026 Supervision and Regulation Vice Chair for Supervision Michelle W."
+      ],
+      "numbers_tables": [
+       "In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act.",
+       "The Federal Reserve Board (Board) will also consider broader structural reforms to asset-based thresholds, including the outdated $10 billion asset size definition for community banks, which has remained fixed for the past 15 years.",
+       "In September, the federal banking agencies issued an interim final rule to expand 18 - month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21 st Century ROAD to Housing Act."
+      ],
+      "assumptions_limits": [
+       "The changes are designed to focus supervisory attention on risks that could materially affect an institution's financial condition and to make the ratings process more transparent.",
+       "By introducing clearer, more specific rating factors, the update modernizes CAMELS and helps both supervisors and institutions concentrate on the material risks that threaten a bank's safety and soundness.",
+       "The principles encourage authorities to modernize these frameworks on an ongoing basis, tailor requirements to risk, focus on material risks, and preserve or enhance resilience."
+      ],
+      "silence": [],
+      "transmission": "Điều trần chốt lập trường trước Quốc hội; câu chữ về luật/quy định có thể mở đường thay đổi ràng buộc.",
+      "constrained": "Chưa ràng buộc trực tiếp; cơ quan lập pháp nhận tín hiệu.",
+      "mandatory_flow": "Không dòng tiền bắt buộc trừ khi kèm đề xuất quy định.",
+      "alternative": "Câu trả lời điều trần mang tính chính trị, ít cam kết vận hành.",
+      "falsify": "Văn bản quy định/tuyên bố sau đó không theo hướng điều trần.",
+      "milestone": "Dự thảo quy định hoặc tuyên bố chính sách kế tiếp cùng chủ đề.",
+      "expectation": "Chưa đo consensus/futures riêng cho mục này trong kho; phần bất ngờ chỉ rõ khi đối chiếu futures/lợi suất trước–sau ở đèn Kỳ vọng, không suy từ tiêu đề.",
+      "interpretation": "Chưa đủ cụm từ chính sách để chấm giọng bằng từ điển; kỳ trước chưa chấm được giọng nên không so Δ.",
+      "original_excerpt": "We also published new third-party risk-management guidance with a compliance guide tailored specifically for community banks that primarily focus on traditional banking activities, recognizing their specific challenges in negotiating with large service providers. In September, the federal banking agencies issued an interim final rule to expand 18-month exam cycle eligibility by increasing the applicable asset threshold from $3 billion to $6 billion as required by the 21st Century ROAD to Housing Act. The Federal Reserve Board (Board) will also consider broader structural reforms to asset-based thresholds, including the outdated $10 billion asset size definition for community banks, which has remained fixed for the past 15 years. Finalizing Capital Reforms Last week, the Board finalized the risk-based capital and global systemically important bank (GSIB) surcharge rules, completing reforms to all four pillars of the capital framework: stress testing, the enhanced supplementary leverage ratio, risk-based capital requirements, and the GSIB surcharge. We developed these changes through a bottom-up, risk-based review rather than working toward a predetermined aggregate capital target. The risk-based capital rule also aligns capital requirements with the risk of traditional lending activities for banking organizations subject to the standardized approach. Taken together, the reforms eliminate duplicative calculations, better align requirements with actual risk, reduce volatility in requirements, and largely restore leverage ratios to their intended role as a backstop. Stress testing remains an essential component of the regulatory capital framework, helping ensure that our largest banks can continue lending even under severe stress. The final rule requires detailed information on the stress test models and scenario design to be published annually, providing opportunity for public comment. The final rule reduces volatility in",
+      "original_lang": "en",
+      "tone_score": null,
+      "tone_label": "chưa đủ cụm từ chính sách để chấm giọng",
+      "tone_delta": null,
+      "new_terms": [],
+      "removed_terms": [],
+      "prev_date": "2026-11-30",
+      "prev_url": "https://federalreserve.gov/newsevents/testimony/bowman20261201a.htm",
+      "full_text_chars": 32157,
+      "comments_close": ""
+     },
+     "timeline": [
+      {
+       "stage": "Văn bản gốc công bố",
+       "at": "2026-12-14"
+      },
+      {
+       "stage": "Collector quét trực tiếp + đọc sâu",
+       "at": "2026-12-24T12:52:08.477325+00:00"
+      }
+     ]
+    },
+    "spread_titles": [
+     "Testimony by Vice Chair for Supervision Barr on supervision and regulation - Federal Reserve Board"
+    ]
+   },
+   {
     "title": "Speech by Governor Cook on continuous improvement in financial stability analysis - Federal Reserve Board",
     "date": "2026-12-11",
     "url": "https://federalreserve.gov/newsevents/speech/cook20261211a.htm",
@@ -4228,8 +4284,8 @@
     "excerpt": "December 11, 2026 Continuous Improvement in Financial Stability Analysis Governor Lisa D.",
     "original_excerpt": "December 11, 2026 Continuous Improvement in Financial Stability Analysis Governor Lisa D. Cook At the New York Association for Business Economics, New York, New York Share Thank you, Yelena, for the kind introduction. 1 It is always a pleasure to be back in New York. The early training and education I received in this city as a stock analyst at a major investment bank and as a dissertation fellow at the Federal Reserve Bank of New York has informed my work as a Fed governor and as chair of the Board's Committee on Financial Stability. It is an opportune moment to gather. This is a time of dramatic change for our economy, when new technologies and possibilities are reshaping the financial system that supports business investment and economic growth. Understanding the contours and stability of the financial system that is emerging from this era of innovation is a central challenge for economists like you, for investors, for the public, and for policymakers at the Federal Reserve. We are well positioned to judge the stability of the financial system today thanks to the dozen years of hard work since the Committee on Financial Stability was established. Researchers have invested in understanding the vulnerabilities, interlinkages, and market structures that economic analysis, real-world experience, and data tell us often put that system at risk. Since the Global Financial Crisis, staff across the Federal Reserve System have systematically explored the funding risks, financial leverage, borrowing patterns, and asset valuations that may amplify shocks to the financial system. And they have provided greater transparency, accountability, and access to data by publishing regular financial stability reports. As Chair of the Committee on Financial Stability, I am honored to work closely with the staff carrying out this im",
     "original_lang": "en",
-    "relevance_score": 68,
-    "relevance_priority": "now",
+    "relevance_score": 42,
+    "relevance_priority": "watch",
     "relevance_reason": "Quét trực tiếp Fed · phát biểu: phát biểu chính sách fed; đã tải và đọc toàn văn gốc 48556 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
     "primary_topic": "Kỳ vọng lãi suất",
     "source_id": "fed-direct",
@@ -4351,109 +4407,135 @@
     }
    },
    {
-    "title": "Federal Reserve Board - Industrial Production and Capacity Utilization - G.17",
-    "date": "2026-12-16",
-    "url": "https://federalreserve.gov/releases/g17/current",
+    "title": "Federal Reserve Board - Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+    "date": "2026-12-10",
+    "url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
     "criteria": [
-     "Số liệu vĩ mô"
+     "Plumbing",
+     "Tín dụng"
     ],
-    "cluster_id": "",
-    "excerpt": "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
-    "original_excerpt": "Share sensitive information only on official, secure websites.",
-    "original_lang": "en",
-    "relevance_score": 58,
-    "relevance_priority": "now",
-    "relevance_reason": "Quét trực tiếp Fed · báo cáo gốc: số liệu fed công bố; đã tải và đọc toàn văn gốc 82676 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
-    "primary_topic": "Số liệu vĩ mô",
+    "cluster_id": "credit-rates-fx",
+    "excerpt": "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB.",
+    "relevance_score": 42,
+    "relevance_priority": "watch",
+    "relevance_reason": "Quét trực tiếp Fed · quy định ngân hàng/tiêu dùng: quy định vốn/thanh khoản; đã tải và đọc toàn văn gốc 377944 ký tự + 2 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào.",
+    "primary_topic": "Plumbing",
     "source_id": "fed-direct",
     "source_name": "Fed trực tiếp → văn bản gốc",
     "source_tier": 1,
     "agency": "Federal Reserve (cơ quan)",
-    "axis": "data",
-    "law_status": "",
+    "axis": "policy",
+    "law_status": "draft",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-24T14:04:10.129600+00:00",
-    "baseline": false,
+    "detected_at": "2026-12-24T12:11:55.790153+00:00",
+    "baseline": true,
     "is_new_publication": false,
     "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0,
-    "event_id": "c661f8b3961437064a1d085c",
+    "spread_sources": [
+     "Fed · thông cáo"
+    ],
+    "dup_count": 1,
+    "event_id": "e6e027f17524ab51f287ad78",
     "fed_direct": {
-     "event_id": "c661f8b3961437064a1d085c",
-     "feed": "Fed · báo cáo gốc",
-     "original_url": "https://federalreserve.gov/releases/g17/current",
-     "original_sha256": "e292477861134fbe4513d53709ea14a07fe35414004e7893fd3f34a98db67187",
+     "event_id": "e6e027f17524ab51f287ad78",
+     "feed": "Fed · quy định ngân hàng/tiêu dùng",
+     "original_url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+     "original_sha256": "cac291ba1c86fe96b62c003650b873d890ee576daa18ae8eebbbb34060bd7a64",
      "attachments": [
       {
-       "filename": "g17.pdf",
+       "filename": "frn-risk-based-capital-20261210.pdf",
        "mime": "application/pdf",
-       "size": 146907,
-       "sha256": "6833843256a64c3b565f808478bdccf30e5295dd690746560990d2a470ac37d8",
-       "text_chars": 65221,
-       "excerpt": "November 16, 2001 74.8 percent, a level 7.3 percentage points below its 1967\\2612000 average. Market Groups goods included sizable declines in the output of automotive products, appliances, furniture and carpeting goods, and consumer nondurables to a 0.2 percent gain for the month. \\(over\\) July r Aug. r Sept. r Oct. p July r Aug. r Sept. r Oct. p Oct. '01 Major market groups Major industry groups Capacity utilization r Aug. r Sept. r Oct. p Oct. '01 FEDERAL RESERVE statistical release G.17 \\(419\\) For release at 9:15 a.m. \\(EST\\) INDUSTRIAL PRODUCTION AND CAPACITY UTILIZATION In October, industrial production fell 1.1 percent, to 139.3 percent of its 1992 average, and was 6.3 percent below its level a year ago. Manufacturing output decreased 1.2 percent in October, mining output decreased",
-       "url": "https://federalreserve.gov/releases/g17/g17.pdf"
+       "size": 8000000,
+       "sha256": "85ba0135415dbfa84e9cc70c274ff59d89ee0acd8778ae5a22431f265841278e",
+       "text_chars": 0,
+       "excerpt": "File gốc quá lớn, chỉ ghi hash.",
+       "url": "https://federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf"
+      },
+      {
+       "filename": "frn-gsib-20261210.pdf",
+       "mime": "application/pdf",
+       "size": 1297301,
+       "sha256": "1b6c0cdf93ac20a7061f31d959c8cfc09ae1a03bf159a6a7cc8ffa70f3c04702",
+       "text_chars": 333319,
+       "excerpt": "Page 1 of 186 FEDERAL RESERVE SYSTEM 12 CFR Part 217 Regulation Q ; Docket No. R - 1889 RIN 7100 - AH22 Regulatory Capital Rule: Risk - Based Capital Surcharges for Global Systemically Important Bank Holding Companies; Systemic Risk Report \\(FR Y - 15 \\) AGENCY: Board of Governor",
+       "url": "https://federalreserve.gov/aboutthefed/boardmeetings/files/frn-gsib-20261210.pdf"
+      },
+      {
+       "filename": "board-memo-risk-based-capital-gsib-surcharge-20261210.pdf",
+       "mime": "application/pdf",
+       "size": 2434437,
+       "sha256": "78efcb82d1f4fa4267853a502b894e910d1b3614141976f6494f27b78e476306",
+       "text_chars": 32802,
+       "excerpt": "Page 1 of 16 B G F EDERAL R ESERVE S YSTEM Date: November 25, 2026 To: Board of Governors From: Staff 1 Subject: 2 The draft 1 2 2026 \\(see \\) and Page 1 of 16 BOARD OF OVERNORS OF THE Risk-based capital draft final rule and GSIB surcharge draft final rule ACTIONS REQUESTED: Appr",
+       "url": "https://federalreserve.gov/aboutthefed/boardmeetings/files/board-memo-risk-based-capital-gsib-surcharge-20261210.pdf"
       }
      ],
      "deep": {
-      "category": "release_data",
-      "category_label": "Số liệu Fed công bố",
+      "category": "capital_liquidity_rule",
+      "category_label": "Quy định vốn/thanh khoản",
       "speaker": "Federal Reserve (cơ quan)",
-      "period": "công bố 2026-12-16",
+      "period": "of 1934",
       "effective_date": "",
-      "law_status": "",
-      "fact": "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
+      "law_status": "draft",
+      "fact": "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB.",
       "decisive_sentences": [
-       "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
-       "Data referred to in the release dated November 17, 2025, have been superseded by the data issued at the time of the annual revision.",
-       "As announced on July 16, the Build Your Package function in the Data Download Program has been retired."
+       "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB.",
+       "By contrast, over the same period, the method 1 scores of the eight GSIBs were relatively stable, decreasing by 3 percent, in aggregate, which is equivalent to a 0.6 percent annual decrease."
       ],
       "numbers_tables": [
-       "Current Release PDF ASCII RSS Data Download FRED XML Release Date: December 16, 2026 Revision of Industrial Production and Capacity Utilization Notice Below Industrial production (IP) edged down 0.1 percent in November after falling 0.4 percent in October.",
-       "Manufacturing output declined 0.2 percent in November; manufacturing output excluding motor vehicles and parts ticked down 0.1 percent.",
-       "Mining output rose 2.1 percent while utilities output fell 2.2 percent.",
-       "At 102.3 percent of its 2022 average, total IP in November was 1.8 percent above its year-earlier level.",
-       "Capacity utilization moved down to 76.7 percent in November, a rate that is 2.7 percentage points below its long-run (1972–2025) average.",
-       "The production of consumer goods declined 0.5 percent, with negative contributions from both its durable and its nondurable components."
+       "For banks with $100 billion or more in assets, the rule requires unrealized gains and losses on certain securities to be reflected in regulatory capital, subject to a transition period for banks newly subject to this requirement.",
+       "Since the financial crisis, large banks have more than doubled their pre-crisis capital levels, an increase of more than $1 trillion."
       ],
       "assumptions_limits": [
-       "Capacity and capacity utilization will be revised to incorporate preliminary data from the 2000 Survey of Plant Capacity of the Bureau of the Census, which covers manufacturing, along with other new statistics on the industrial use of electric power will incorporate additional information received from utilities for th",
-       "Quarterly changes are at annual rates.",
-       "Table 14 ISTORICAL TATISTICS FOR NDUSTRIAL RODUCTION, APACITY, TILIZATION: High-Technology Industries Seasonally adjusted Year Jan."
+       "The rule improves the calibration of the framework to better capture credit, market, and operational risks.",
+       "Estimated Changes in GSIB Scores and Surcharges i.",
+       "Estimated Impact of Changes to Systemic Indicators ii."
       ],
-      "silence": [],
-      "transmission": "Số gốc vào chẩn đoán chế độ; một kỳ chỉ đổi nhận định khi lệch kỳ vọng và giữ hướng kỳ sau.",
-      "constrained": "Không ràng buộc trực tiếp.",
-      "mandatory_flow": "Không dòng tiền bắt buộc.",
-      "alternative": "Số bị sửa kỳ sau hoặc nhiễu mùa vụ.",
-      "falsify": "Kỳ sau sửa ngược dấu biến động này.",
-      "milestone": "Kỳ công bố kế tiếp cùng chuỗi trong snapshot.",
+      "silence": [
+       "Kỳ trước nhắc “thị trường lao động”, kỳ này bỏ hẳn."
+      ],
+      "transmission": "Ngưỡng vốn/thanh khoản đổi khả năng cho vay, nắm trái phiếu và chi phí tuân thủ của ngân hàng — dòng tiền bắt buộc khi hiệu lực.",
+      "constrained": "Ngân hàng/tổ chức thuộc phạm vi quy định ghi trong văn bản gốc.",
+      "mandatory_flow": "Bắt buộc giữ thêm vốn/tài sản thanh khoản hoặc cắt hoạt động khi tới mốc hiệu lực/thực thi.",
+      "alternative": "Dự thảo có thể bị pha loãng/bỏ; final rule vẫn có lộ trình chuyển đổi dài.",
+      "falsify": "Tới mốc hiệu lực mà không có hướng dẫn thực thi, hoặc ngưỡng bị hạ rõ trong bản cuối.",
+      "milestone": "Mốc góp ý/hiệu lực ghi trong văn bản; Federal Register cùng chủ đề.",
       "expectation": "Chưa đo consensus/futures riêng cho mục này trong kho; phần bất ngờ chỉ rõ khi đối chiếu futures/lợi suất trước–sau ở đèn Kỳ vọng, không suy từ tiêu đề.",
-      "interpretation": "Chưa đủ cụm từ chính sách để chấm giọng bằng từ điển; chưa có kỳ trước trong kho để so câu từ.",
-      "original_excerpt": "Share sensitive information only on official, secure websites.",
-      "original_lang": "en",
-      "tone_score": null,
-      "tone_label": "chưa đủ cụm từ chính sách để chấm giọng",
-      "tone_delta": null,
+      "interpretation": "Giọng từ điển -3.8 (rất dovish), đổi -0.2 so kỳ trước (2026-09-30). Điểm im lặng: Kỳ trước nhắc “thị trường lao động”, kỳ này bỏ hẳn.",
+      "tone_score": -3.8,
+      "tone_label": "rất dovish",
+      "tone_delta": -0.2,
       "new_terms": [],
-      "removed_terms": [],
-      "prev_date": "",
-      "prev_url": "",
-      "full_text_chars": 82676,
-      "comments_close": ""
+      "removed_terms": [
+       "lower rates",
+       "too high"
+      ],
+      "prev_date": "2026-09-30",
+      "prev_url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20260930a.htm",
+      "full_text_chars": 377944,
+      "comments_close": "",
+      "original_excerpt": ""
      },
      "timeline": [
       {
        "stage": "Văn bản gốc công bố",
-       "at": "2026-12-16"
+       "at": "2026-12-10"
       },
       {
        "stage": "Collector quét trực tiếp + đọc sâu",
-       "at": "2026-12-24T14:04:10.129600+00:00"
+       "at": "2026-12-24T12:11:55.790153+00:00"
+      },
+      {
+       "stage": "Hiệu lực/góp ý tới",
+       "at": "2028-01-01"
       }
      ]
-    }
+    },
+    "spread_titles": [
+     "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system"
+    ],
+    "original_excerpt": "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB."
    },
    {
     "title": "Federal Reserve Board - Consumer Credit - G.19",
@@ -4466,8 +4548,8 @@
     "excerpt": "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
     "original_excerpt": "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S.",
     "original_lang": "en",
-    "relevance_score": 58,
-    "relevance_priority": "now",
+    "relevance_score": 42,
+    "relevance_priority": "watch",
     "relevance_reason": "Quét trực tiếp Fed · báo cáo gốc: số liệu fed công bố; đã tải và đọc toàn văn gốc 18995 ký tự. Không qua mail, không qua bản xào.",
     "primary_topic": "Số liệu vĩ mô",
     "source_id": "fed-direct",
@@ -4565,7 +4647,7 @@
     "excerpt": "Special Questions on Capital Allocation, Securities Financing, and Leverage (Questions 81-92) In this quarter’s special questions, dealers were asked how their allocation of balance sheet capacity to Treasury securities inventory and market making and to financing collateralized by Treasury securities has changed since year-end 2025 and how it is expected to change over the next year.",
     "original_excerpt": "Advisory Council Resources for Consumers Frauds and Scams Mortgage and Foreclosure Resources Federal Reserve Community Development Resources Home Data Senior Credit Officer Opinion Survey on Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms PDF Please enable JavaScript if it is disabled in your browser or access the information through the links provided below. One-fifth of dealers reported increased intensity of efforts by hedge funds to negotiate more favorable price and nonprice terms, while a small fraction reported the same for insurance companies. One-half of dealers reported that changes in central counterparty practices, including margin requirements and haircuts, had at least a minimal influence on the credit terms applied to clients on bilateral transactions that were not cleared. A small fraction of dealers reported an increase in the volume of mark and collateral disputes with dealers and other financial intermediaries over the past three months. Dealers reported that clients' use of financial leverage was basically unchanged, on net, for most counterparties.",
     "original_lang": "en",
-    "relevance_score": 54,
+    "relevance_score": 42,
     "relevance_priority": "watch",
     "relevance_reason": "Quét trực tiếp Fed · báo cáo gốc: scoos điều kiện tài trợ dealer; đã tải và đọc toàn văn gốc 115615 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào. Văn bản ngày 01/12/2026 không phải mới đăng ở lượt này nên tối đa Theo dõi, không Đọc ngay.",
     "primary_topic": "Tín dụng",
@@ -4665,7 +4747,7 @@
     "excerpt": "November 25, 2026 Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions Consumer Financial Protection Bureau Federal Reserve Board For release at 3:00 p.m.",
     "original_excerpt": "November 25, 2026 Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions Consumer Financial Protection Bureau Federal Reserve Board For release at 3:00 p.m. EST Share The Federal Reserve Board and the Consumer Financial Protection Bureau today announced the dollar thresholds used to determine whether certain consumer credit and lease transactions in 2027 are subject to certain protections under Regulation Z (Truth in Lending) and Regulation M (Consumer Leasing). By law, the agencies are required to adjust the thresholds annually based on the annual percentage increase in the Consumer Price Index for Urban Wage Earners and Clerical Workers, known as CPI-W. Transactions at or below the thresholds are subject to the protections of the regulations. Specifically, based on the 3.9 percent annual percentage increase in the CPI-W as of June 1, 2026, Regulation Z and Regulation M generally will apply to consumer credit transactions and consumer leases of $76,300 or less in 2027. However, private education loans and loans secured by real property, such as mortgages, are subject to Regulation Z regardless of the amount of the loan.",
     "original_lang": "en",
-    "relevance_score": 54,
+    "relevance_score": 42,
     "relevance_priority": "watch",
     "relevance_reason": "Quét trực tiếp Fed · quy định ngân hàng/tiêu dùng: số liệu fed công bố; đã tải và đọc toàn văn gốc 10140 ký tự. Không qua mail, không qua bản xào. Văn bản ngày 25/11/2026 không phải mới đăng ở lượt này nên tối đa Theo dõi, không Đọc ngay.",
     "primary_topic": "Số liệu vĩ mô",
@@ -4745,140 +4827,6 @@
     }
    },
    {
-    "title": "Federal Reserve Board - Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
-    "date": "2026-11-20",
-    "url": "https://federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
-    "criteria": [
-     "Kỳ vọng lãi suất"
-    ],
-    "cluster_id": "credit-rates-fx",
-    "excerpt": "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m.",
-    "original_excerpt": "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m. EST Share The Federal Reserve Board on Friday released results from a survey of senior financial officers at banks about their strategies and practices for managing reserve balances. The Senior Financial Officer Survey is used by the Board to obtain information about banks' reserve balance management strategies and practices, their expectations around the size of their balance sheets and deposit balances their activity in money markets, and their views on other matters, such as operations on weekends and holidays. The survey was conducted in collaboration with the Federal Reserve Bank of New York between September 18, 2026, and September 28, 2026, and includes responses from banks that held around three-fourths of total banking system reserve balances at the time of the survey.",
-    "original_lang": "en",
-    "relevance_score": 54,
-    "relevance_priority": "watch",
-    "relevance_reason": "Quét trực tiếp Fed · thông cáo khác: thông cáo chính sách fed; đã tải và đọc toàn văn gốc 42925 ký tự + 1 file PDF đính kèm trích được chữ. Không qua mail, không qua bản xào. Văn bản ngày 20/11/2026 không phải mới đăng ở lượt này nên tối đa Theo dõi, không Đọc ngay.",
-    "primary_topic": "Kỳ vọng lãi suất",
-    "source_id": "fed-direct",
-    "source_name": "Fed trực tiếp → văn bản gốc",
-    "source_tier": 1,
-    "agency": "Federal Reserve (cơ quan)",
-    "axis": "policy",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-24T14:04:10.129600+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [
-     "Fed · thông cáo"
-    ],
-    "dup_count": 1,
-    "event_id": "db66f9a7ddfc7448476d5741",
-    "fed_direct": {
-     "event_id": "db66f9a7ddfc7448476d5741",
-     "feed": "Fed · thông cáo khác",
-     "original_url": "https://federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
-     "original_sha256": "442dbf69227d7c079c6bd4188562255d22ddbf379d80e8ae9bc1951ae793a434",
-     "attachments": [
-      {
-       "filename": "senior-financial-officer-survey-202609.pdf",
-       "mime": "application/pdf",
-       "size": 1953830,
-       "sha256": "6f91addf08aaf8a5cb2d83515253d4205596c8a6480194924da4e4b8f0e95991",
-       "text_chars": 33110,
-       "excerpt": "\u0003 \u0003 \u001a\\r \u0002\\) \u0001\u0002\u0003\u0002\u0004\u0001\u0005\u0006\u0007\b\u0007\u0004 \u0004\\n \u0003\\r\u000e\u000f\u0010\u0011\u0007\u0012 \u000f\u000e\u0013\u000e\u0014\u000f\u0013\u0015\u0007\u0016\u0017\u0018\u0014\\r\u0011\u0007\u0003\u0019\u0011 \u001b\u0007\u0001\\r \u0019\u0015 \u0003\\r \\r \\r\u0011\u0007!\"!# $\u0016\u0004\u0001%\u0007\u0016\u0012\u0007&\u0016 '\u0002\u0001 \u0016\u0001\u0003\u0007\u0016\u0012\u0007\\(\u0006\u0002 \u0012\u0002%\u0002\u0001\u0004\\n\u0007\u0001\u0002\u0003\u0002\u0001 '\u0002\u0007\u0003 \u0003\\( \\(*\\r\u0007\u0012 \\r+\\r\u0011\u0013\u0015\u0007\u0001\\r \\r\u0011 \u001a\\r\u0007\u000f \u0007 *\\r\u0007\u0014\\r\u000e \u0011\u0013\u0015\u0007 \u0013\u000e,\u0007\u0010\u0017 *\\r\u0007-\u000e\u000f \\r+\u0007\u0003 \u0013 \\r .\u0007 \u0007 \\r\u0011\u0017\u0010\u0011 \u0007\u0018 \u001a\\r\u0007, \\r \u001b \u0017\u0019\u000e\u0014 \u000f\u0010\u000e \u0007 \u0010\u0007 \u0011\u0010 \u0010 \\r\u0007 *\\r\u0007\\r\u0017\u0017\\r\u0014 \u000f \u001a\\r\u0007\u0010 \\r\u0011\u0013 \u000f\u0010\u000e \u0010\u0017\u0007 *\\r\u0007-.\u0003.\u0007\\r\u0014\u0010\u000e\u0010 \u001b\u0007\u0013\u000e+/\u0007 \u0010\u0011\\r\u00070\\r\u000e\\r\u0011\u0013\u0015\u0015 \u001b / *\\r\u0007 \u0019 \u0015\u000f\u0014\u0007\u000f\u000e \\r\u0011\\r . \\(*\\r\u0007\u0012 \\r+\\r\u0011\u0013\u0015\u0007\u0001\\r \\r\u0011 \u001a\\r \u0001 \u0001\u0002\u0003\u0004\u0005\u0001\u0006\u0007\b\u0006 \\n\b\u0003 \u0006 \u0002\u0003\\r \u0007\b\u000e\u0002\u0003\\n\u0006 \u000f \u0010\b\u0011\u0002\u0012 \u0001\u0010 \u0010\u0007 \u0011\u0010 \u0010 \\r\u0007 \u00131\u000f \u0019 \u0007\\r \u0015\u0010 \u001b \\r\u000e \u0013\u000e+\u0007 \u0013 \u0015\\r\u0007 \u0011\u000f\u0014\\r \u0007\u000f\u000e\u0007 *\\r\u0007-.\u0003.\u0007\\r\u0014\u0010\u000e\u0010 \u001b2 \u0001 \u0011\u000f\u0002\u000e\u0002\u0006\\n\u0007\b\u0006 \\n\b\u0007\u0006 \u0013 \u0012 \u0006\u0010\b\u0002\u0014\b\u0006 \\n\b\u0015\u0003 \u0003\u0001 \u0012\b\u0007\u0010\u0007\u0006\\n\u000e \u0013\u000e+\u0007 \\r\\r, \u0007 \u0010\u0007 \u000f\u000e\u000f \u000f3\\r \u0013\u000e+\u0007\u0014\u0010\u000e \u0013\u000f\u000e\u0007 \u001b \\r \u000f\u0014\u0007\u0011\u000f , \u0007 *\u0011\u0010\u00190*\u0007\u0013\u0014 \u000f \u001a\\r\u0007 \u0010\u000e\u000f \u0010\u0011\u000f\u000e0\u0007\u0013\u000e+\u0007\\r\u000e0\u00130\\r \\r\u000e \u0007\u000f\u000e *\\r\u0007-.\u0003.\u0007\u0013\u000e+\u0007\u0013 \u0011\u0010\u0013+2 \u0001 \u0011\u000f\u0002\u000e\u0002\u0006\\n\u0007\b\u0006 \\n\b\u0007 \u0014\\n\u0006\u0010\b \u0003\u0004\b\u0007\u0002\u0005\u0003\u0004\u0003\\n\u0007\u0007\b\u0002\u0014\b \u0003\u0004 \u0016 \u0004\u0005 \u0012\b\u0015\u0003 \u0003\u0001 \u0012\b \u0003\u0007\u0006 \u0006\u0005\u0006 \u0002\u0003\u0007 \u0013\u000e+\u0007 \u0010\u000e\u000f \u0010\u0011 \u0007 *\\r\u000f\u0011\u0007\u000f \u0013\u0014 \u0007\u0010\u000e\u0007 *\\r\u0007\u0018\u000e\u0013\u000e\u0014\u000f\u0013\u0015\u0007 \u001b \\",
-       "url": "https://federalreserve.gov/data/sfos/files/senior-financial-officer-survey-202609.pdf"
-      }
-     ],
-     "deep": {
-      "category": "other_policy",
-      "category_label": "Thông cáo chính sách Fed",
-      "speaker": "Federal Reserve (cơ quan)",
-      "period": "of 1934",
-      "effective_date": "",
-      "law_status": "",
-      "fact": "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m.",
-      "decisive_sentences": [
-       "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m.",
-       "The survey was conducted in collaboration with the Federal Reserve Bank of New York between September 18, 2026, and September 28, 2026, and includes responses from banks that held around three-fourths of total banking system reserve balances at the time of the survey.",
-       "Federal Reserve Board - Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances Official websites use .gov A .gov website belongs to an official government organization in the United States.",
-       "Corporations Dealer Financing Terms Senior Credit Officer Opinion Survey on Dealer Financing Terms Exchange Rates and International Data Foreign Exchange Rates - H.10/G.5 International Summary Statistics Securities Holdings and Transactions Statistics Reported by Banks and Other Financial Firms in the United States Structure and Share Data for U.S."
-      ],
-      "numbers_tables": [],
-      "assumptions_limits": [
-       "Văn bản không nêu giả định/giới hạn riêng trong phần trích được; đọc mục phương pháp/ghi chú bảng ở link gốc."
-      ],
-      "silence": [],
-      "transmission": "Thông cáo chính sách đổi ràng buộc/kỳ vọng tùy nội dung văn bản gốc.",
-      "constrained": "Đối tượng ghi trong văn bản gốc.",
-      "mandatory_flow": "Chỉ bắt buộc khi văn bản đặt ngưỡng/mốc hiệu lực cụ thể.",
-      "alternative": "Có thể là thông cáo kỹ thuật, tác động dòng tiền nhỏ.",
-      "falsify": "Không có văn bản thực thi/số liệu xác nhận sau mốc nêu trong thông cáo.",
-      "milestone": "Văn bản thực thi hoặc số liệu cùng chủ đề kỳ tới.",
-      "expectation": "Chưa đo consensus/futures riêng cho mục này trong kho; phần bất ngờ chỉ rõ khi đối chiếu futures/lợi suất trước–sau ở đèn Kỳ vọng, không suy từ tiêu đề.",
-      "interpretation": "Chưa đủ cụm từ chính sách để chấm giọng bằng từ điển; kỳ trước chưa chấm được giọng nên không so Δ.",
-      "original_excerpt": "November 20, 2026 Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances For release at 10:00 a.m. EST Share The Federal Reserve Board on Friday released results from a survey of senior financial officers at banks about their strategies and practices for managing reserve balances. The Senior Financial Officer Survey is used by the Board to obtain information about banks' reserve balance management strategies and practices, their expectations around the size of their balance sheets and deposit balances their activity in money markets, and their views on other matters, such as operations on weekends and holidays. The survey was conducted in collaboration with the Federal Reserve Bank of New York between September 18, 2026, and September 28, 2026, and includes responses from banks that held around three-fourths of total banking system reserve balances at the time of the survey.",
-      "original_lang": "en",
-      "tone_score": null,
-      "tone_label": "chưa đủ cụm từ chính sách để chấm giọng",
-      "tone_delta": null,
-      "new_terms": [],
-      "removed_terms": [
-       "price stability"
-      ],
-      "prev_date": "2026-07-09",
-      "prev_url": "https://federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
-      "full_text_chars": 42925,
-      "comments_close": ""
-     },
-     "timeline": [
-      {
-       "stage": "Văn bản gốc công bố",
-       "at": "2026-11-20"
-      },
-      {
-       "stage": "Collector quét trực tiếp + đọc sâu",
-       "at": "2026-12-24T14:04:10.129600+00:00"
-      }
-     ]
-    },
-    "spread_titles": [
-     "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances"
-    ]
-   },
-   {
-    "title": "Techcombank International một trong những ngân hàng đầu tiên được chấp thuận thành lập tại Trung tâm Tài chính Quốc tế Việt Nam",
-    "date": "2026-12-24",
-    "url": "https://thoibaonganhang.vn/techcombank-international-mot-trong-nhung-ngan-hang-dau-tien-duoc-chap-thuan-thanh-lap-tai-trung-tam-tai-chinh-quoc-te-viet-nam-192648.html",
-    "criteria": [
-     "Trung tâm tài chính quốc tế"
-    ],
-    "cluster_id": "ifc",
-    "excerpt": "Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam Techcombank HOSE TCB công bố đã được cơ quan có thẩm quyền chấp thuận thành lập Ngân hàng TNHH MTV Kỹ Thương Quốc tế Techcombank International ngân hàng do Techcombank sở hữu 100 vốn sẽ hoạt động tại Trung tâm Tài chính Quốc tế tại",
-    "original_excerpt": "Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam Techcombank HOSE TCB công bố đã được cơ quan có thẩm quyền chấp thuận thành lập Ngân hàng TNHH MTV Kỹ Thương Quốc tế Techcombank International ngân hàng do Techcombank sở hữu 100 vốn sẽ hoạt động tại Trung tâm Tài chính Quốc tế tại",
-    "original_lang": "vi",
-    "relevance_score": 50,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Trung tâm tài chính quốc tế",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "expectation",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-24T12:52:08.477325+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0
-   },
-   {
     "title": "Thúc đẩy hệ sinh thái tài chính bền vững tại VIFC Đà Nẵng",
     "date": "2026-12-24",
     "url": "https://thoibaonganhang.vn/thuc-day-he-sinh-thai-tai-chinh-ben-vung-tai-vifc-da-nang-192640.html",
@@ -4889,7 +4837,7 @@
     "excerpt": "Tại kỳ công bố Chỉ số Trung tâm Tài chính Toàn cầu lần thứ 40 (GFCI 40) vào tháng 9/2026, Đà Nẵng lần đầu tiên được ghi danh trong bảng xếp hạng, đứng thứ 71 trong số 117 trung tâm tài chính được xếp hạng.",
     "original_excerpt": "Biên bản ghi nhớ được xây dựng trên nền tảng phát huy thế mạnh của bốn bên: Cơ quan điều hành VIFC-DN phát triển hệ sinh thái trung tâm tài chính; Standard Chartered đóng góp năng lực ngân hàng, mạng lưới quốc tế và sự hiện diện lâu dài tại Việt Nam; SC Ventures có kinh nghiệm xây dựng doanh nghiệp, đổi mới mô hình kinh doanh; Libeara có chuyên môn về công nghệ mã hóa tài sản (tokenisation). Tại kỳ công bố Chỉ số Trung tâm Tài chính Toàn cầu lần thứ 40 (GFCI 40) vào tháng 9/2026, Đà Nẵng lần đầu tiên được ghi danh trong bảng xếp hạng, đứng thứ 71 trong số 117 trung tâm tài chính được xếp hạng. Theo ông Đặng Đình Đức, đây là tín hiệu tích cực, ghi nhận những nỗ lực bước đầu của VIFC-DN, từng bước nâng cao mức độ kết nối và hội nhập với thị trường tài chính quốc tế. Trong quá trình đó, ông Đặng Đình Đức cho biết VIFC-DN mong muốn tăng cường hợp tác với Standard Chartered và các đối tác, phát huy kinh nghiệm quốc tế trong lĩnh vực ngân hàng, tài chính bền vững, thị trường vốn và công nghệ tài chính. Theo bà, ngân hàng mong muốn tìm hiểu, phát triển giải pháp tài trợ cho hoạt động đổi mới sáng tạo, kết nối nhà đầu tư với những đối tác phù hợp, đồng thời tăng cường chia sẻ kiến thức và kinh nghiệm. Ông Alexandre Deschâtres nhấn mạnh: “Trọng tâm của chúng tôi là thúc đẩy những đổi mới sáng tạo có tính ứng dụng thực tiễn, góp phần củng cố hạ tầng thị trường tài chính, mở rộng sự tham gia của các bên và tạo ra những cơ hội mới cho tăng trưởng bền vững”. Hoạt động này hướng tới nâng cao hiệu quả cung cấp dịch vụ, tạo thuận lợi cho trao đổi thông tin, tăng cường kết nối giữa các thành viên thị trường và hỗ trợ vận hành thị trường tài chính số. Thông qua việc kết hợp chuyên môn tài chính quốc tế, năng lực công nghệ và phát triển hệ sinh thái địa phương, các bên hướng tới nghiên cứu giải pháp nâng cao năng lực VIFC-DN, tăng kết nối quốc tế và đóng góp vào tăng trưởng kinh tế Việt Nam.",
     "original_lang": "vi",
-    "relevance_score": 50,
+    "relevance_score": 34,
     "relevance_priority": "watch",
     "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
     "primary_topic": "Trung tâm tài chính quốc tế",
@@ -4907,52 +4855,23 @@
     "silent_backfill": true,
     "spread_sources": [],
     "dup_count": 0
-   },
-   {
-    "title": "Sandbox mở đường cho phát triển đô thị thông minh",
-    "date": "2026-12-24",
-    "url": "https://thoibaonganhang.vn/sandbox-mo-duong-cho-phat-trien-do-thi-thong-minh-192629.html",
-    "criteria": [
-     "Trung tâm tài chính quốc tế"
-    ],
-    "cluster_id": "ifc",
-    "excerpt": "Luật Phát triển đô thị hiện đang mở ra các cơ chế thử nghiệm chính sách có kiểm soát Sandbox gắn với hệ sinh thái nhân lực tài chính và thị trường Cơ chế Sandbox được kỳ vọng đóng vai trò bệ phóng thể chế khơi thông nguồn lực góp phần đưa TP Hồ Chí Minh đạt tăng trưởng hai con số",
-    "relevance_score": 50,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Trung tâm tài chính quốc tế",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "expectation",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-24T12:11:55.790153+00:00",
-    "baseline": true,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0,
-    "original_excerpt": "Luật Phát triển đô thị hiện đang mở ra các cơ chế thử nghiệm chính sách có kiểm soát Sandbox gắn với hệ sinh thái nhân lực tài chính và thị trường Cơ chế Sandbox được kỳ vọng đóng vai trò bệ phóng thể chế khơi thông nguồn lực góp phần đưa TP Hồ Chí Minh đạt tăng trưởng hai con số"
    }
   ],
   "funnel": {
    "listed_total": 922,
    "duplicates_merged": 92,
-   "filtered_total": 763,
-   "filtered_index_ceremonial_old": 747,
-   "filtered_unread_clean": 16,
+   "filtered_total": 770,
+   "filtered_index_ceremonial_old": 755,
+   "filtered_unread_clean": 15,
    "relevant_matched_this_run": 67,
-   "relevant_in_store": 90
+   "relevant_in_store": 88
   },
   "relevance_version": 2,
   "scan_version": 9,
   "fed_direct": {
    "status": "ok",
    "configured": true,
-   "checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "checked_at": "2026-12-25T09:47:39.240054+00:00",
    "baseline": false,
    "latest_date": "2026-12-24",
    "error": null,
@@ -5306,8 +5225,8 @@
     "tier": 1,
     "axis": "policy",
     "url": "https://sbv.gov.vn/vi/tin-tuc-su-kien",
-    "ok": true,
-    "error": null,
+    "ok": false,
+    "error": "<urlopen error timed out>",
     "listed": 0,
     "matched": 0,
     "matched_before_dedupe": 0,
@@ -5346,9 +5265,9 @@
     "ok": true,
     "error": null,
     "listed": 7,
-    "matched": 2,
-    "matched_before_dedupe": 2,
-    "new_count": 1,
+    "matched": 1,
+    "matched_before_dedupe": 1,
+    "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-18",
     "latest_title": "Văn bản hợp nhất số 123/2026/VBHN-NĐ-NHNN hợp nhất Nghị định Quy định về thanh toán không dùng tiền mặt",
@@ -5356,23 +5275,23 @@
     "latest_matched_title": "Văn bản hợp nhất số 123/2026/VBHN-NĐ-NHNN hợp nhất Nghị định Quy định về thanh toán không dùng tiền mặt",
     "axis_counts": {
      "data": 0,
-     "policy": 2,
+     "policy": 1,
      "expectation": 0
     },
     "capped_out": 0,
     "duplicates_merged": 0,
-    "retained_in_store": 4,
+    "retained_in_store": 2,
     "retained_axis_counts": {
      "data": 0,
-     "policy": 4,
+     "policy": 2,
      "expectation": 0
     },
-    "filtered": 5,
+    "filtered": 6,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
     "filtered_ceremonial": 0,
-    "filtered_low_relevance": 5
+    "filtered_low_relevance": 6
    },
    {
     "id": "nso",
@@ -5398,9 +5317,9 @@
     },
     "capped_out": 0,
     "duplicates_merged": 0,
-    "retained_in_store": 2,
+    "retained_in_store": 1,
     "retained_axis_counts": {
-     "data": 2,
+     "data": 1,
      "policy": 0,
      "expectation": 0
     },
@@ -5420,29 +5339,29 @@
     "ok": true,
     "error": null,
     "listed": 50,
-    "matched": 4,
-    "matched_before_dedupe": 4,
+    "matched": 5,
+    "matched_before_dedupe": 5,
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-25",
-    "latest_title": "Festival Huế 2027: Chuỗi hoạt động hấp dẫn diễn ra xuyên suốt bốn mùa",
+    "latest_title": "Sửa đổi quy định về xử lý nợ bị rủi ro tại Ngân hàng Chính sách xã hội",
     "latest_matched_date": "2026-12-25",
     "latest_matched_title": "Techcombank được chấp thuận thành lập ngân hàng tại VIFC",
     "axis_counts": {
      "data": 2,
-     "policy": 2,
+     "policy": 3,
      "expectation": 0
     },
     "capped_out": 0,
     "duplicates_merged": 0,
-    "retained_in_store": 4,
+    "retained_in_store": 6,
     "retained_axis_counts": {
      "data": 2,
-     "policy": 2,
+     "policy": 4,
      "expectation": 0
     },
-    "filtered": 46,
-    "filtered_unread_clean": 4,
+    "filtered": 45,
+    "filtered_unread_clean": 3,
     "filtered_index": 0,
     "filtered_old": 0,
     "filtered_ceremonial": 3,
@@ -5462,21 +5381,21 @@
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-25",
-    "latest_title": "Vụ Vingroup thắng kiện tại Mỹ Không ai có quyền tự đặt mình lên trên pháp luật",
+    "latest_title": "Công đoàn Ngân hàng Việt Nam Nâng cao chất lượng hoạt động đồng hành cùng sự phát triển của Ngành",
     "latest_matched_date": "2026-12-25",
     "latest_matched_title": "Quản lý dự trữ ngoại hối sẽ linh hoạt hơn theo diễn biến thị trường",
     "axis_counts": {
      "data": 0,
-     "policy": 2,
-     "expectation": 7
+     "policy": 3,
+     "expectation": 6
     },
     "capped_out": 0,
     "duplicates_merged": 0,
-    "retained_in_store": 12,
+    "retained_in_store": 11,
     "retained_axis_counts": {
      "data": 0,
-     "policy": 2,
-     "expectation": 10
+     "policy": 3,
+     "expectation": 8
     },
     "filtered": 16,
     "filtered_unread_clean": 0,
@@ -5604,20 +5523,20 @@
     "reason": "Trang JavaScript/HNX đóng kết nối máy quét; chưa có số thị trường Việt Nam trực tiếp trong app."
    }
   ],
-  "sources_ok": 16,
+  "sources_ok": 15,
   "sources_total": 16,
-  "multi_new_count": 1,
+  "multi_new_count": 0,
   "axis_counts": {
    "data": 7,
-   "policy": 44,
+   "policy": 45,
    "expectation": 15
   },
   "law_upcoming_count": 0,
   "cluster_attached": {},
   "prev_matched_count": 1,
   "prev_new_count": 0,
-  "prev_checked_at": "2026-12-25T03:09:44.866146+00:00",
-  "message": "Đã quét tapchinganhang.gov.vn 15:57 25/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; ghi nhận bổ sung im lặng 12 bài cũ chưa thấy, không tính bài mới; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 16/16 nguồn trực tiếp, 1 mục mới thật ngoài tạp chí. Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 90 trùng."
+  "prev_checked_at": "2026-12-25T08:57:22.244664+00:00",
+  "message": "Đã quét tapchinganhang.gov.vn 16:47 25/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; ghi nhận bổ sung im lặng 12 bài cũ chưa thấy, không tính bài mới; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 15/16 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí; nguồn lỗi: NHNN · tin điều hành/văn bản (không kết luận 0 tin ở nguồn lỗi). Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 90 trùng."
  },
  "scan_sources_state": {
   "fed-press": {
@@ -5644,7 +5563,7 @@
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "fed-speeches": {
@@ -5666,7 +5585,7 @@
     "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "nyfed-news": {
@@ -6057,7 +5976,7 @@
     "https://www.newyorkfed.org/newsevents/news/aboutthefed/2019/20190109"
    ],
    "latest_date": "2026-12-07",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "bea": {
@@ -6116,7 +6035,7 @@
     "https://apps.bea.gov/newsreleases/international/mnc/2013/mnc2011.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "sec-press": {
@@ -6148,7 +6067,7 @@
     "https://www.sec.gov/newsroom/press-releases/2026-113-sec-announces-enforcement-annual-results-fiscal-year-2026"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "sec-speeches": {
@@ -6180,7 +6099,7 @@
     "https://www.sec.gov/newsroom/speeches-statements/uyeda-remarks-2026-fia-asia-derivatives-conference-120226"
    ],
    "latest_date": "2026-12-20",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "federal-register": {
@@ -6227,7 +6146,7 @@
     "https://www.federalregister.gov/documents/2026/11/19/2026-23614/customer-due-diligence-requirements-for-covered-financial-institutions"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "bis-press": {
@@ -6241,7 +6160,7 @@
     "https://www.bis.org/media-releases/20261110-appointments-bis-global-payments-standard-setting-body-and-consultative-council-americas"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "bis-speeches": {
@@ -6258,7 +6177,7 @@
     "https://www.bis.org/speeches/20261013-periphery-core-financial-health-and-central-banks-mandates"
    ],
    "latest_date": "2026-12-01",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "sbv": {
@@ -6281,8 +6200,8 @@
     "https://sbv.gov.vn/vi/w/n%C4%83m-2026-b%E1%BA%A3n-l%C4%A9nh-%C4%91i%E1%BB%81u-h%C3%A0nh-ch%C3%ADnh-s%C3%A1ch-ti%E1%BB%81n-t%E1%BB%87-tr%C6%B0%E1%BB%9Bc-nh%E1%BB%AFng-th%C3%A1ch-th%E1%BB%A9c-m%E1%BB%9Bi"
    ],
    "latest_date": "2026-12-24",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
-   "last_error": null
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
+   "last_error": "<urlopen error timed out>"
   },
   "congbao": {
    "seen_urls": [
@@ -6307,7 +6226,7 @@
     "https://congbao.chinhphu.vn/van-ban/luat-so-50-2026-qh16-472144.htm"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "nso": {
@@ -6327,7 +6246,7 @@
     "https://www.nso.gov.vn/su-kien/2026/12/cuc-thong-ke-lam-viec-voi-ubnd-tinh-tay-ninh-ve-viec-su-dung-so-lieu-thong-tin-thong-ke-nha-nuoc/"
    ],
    "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "baochinhphu": {
@@ -6411,10 +6330,14 @@
     "https://baochinhphu.vn/bo-noi-vu-de-xuat-rut-ngan-thoi-han-giai-quyet-11-thu-tuc-bao-hiem-xa-hoi-102261225102036948.htm",
     "https://baochinhphu.vn/dat-lan-chiem-truoc-ngay-1-7-2014-co-duoc-xem-xet-cap-so-do-102261225124706452.htm",
     "https://baochinhphu.vn/vien-chuc-giao-duc-sinh-con-thu-3-co-bi-ky-luat-102261224140223738.htm",
-    "https://baochinhphu.vn/quy-dinh-ve-tra-them-tien-bao-hiem-vao-luong-cho-lao-dong-thu-viec-102261222214148247.htm"
+    "https://baochinhphu.vn/quy-dinh-ve-tra-them-tien-bao-hiem-vao-luong-cho-lao-dong-thu-viec-102261222214148247.htm",
+    "https://baochinhphu.vn/sua-doi-quy-dinh-ve-xu-ly-no-bi-rui-ro-tai-ngan-hang-chinh-sach-xa-hoi-102261225114945769.htm",
+    "https://baochinhphu.vn/den-nam-2030-ca-nuoc-co-khoang-140-nghin-to-hop-tac-102261225142826667.htm",
+    "https://baochinhphu.vn/ke-hoach-trien-khai-thi-hanh-luat-ngan-sach-nha-nuoc-102261225145051353.htm",
+    "https://baochinhphu.vn/xuan-que-huong-2027-nhieu-diem-moi-tao-thuan-loi-cho-kieu-bao-ve-don-tet-102261225145721133.htm"
    ],
    "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   },
   "thoibaonganhang": {
@@ -6473,10 +6396,13 @@
     "https://thoibaonganhang.vn/cong-nghiep-ho-tro-cuoi-nam-2026-chay-dua-tang-ty-le-noi-dia-hoa-don-song-dau-tu-chuoi-cung-ung-moi-192658.html",
     "https://thoibaonganhang.vn/thu-hut-fdi-phai-tro-thanh-dong-luc-phat-trien-doanh-nghiep-viet-nam-192665.html",
     "https://thoibaonganhang.vn/hoc-vien-ngan-hang-tien-phong-so-hoa-minh-bach-du-lieu-giao-duc-192662.html",
-    "https://thoibaonganhang.vn/de-xuat-dung-du-lieu-so-thay-giay-to-trong-chap-thuan-nhan-su-ngan-hang-192661.html"
+    "https://thoibaonganhang.vn/de-xuat-dung-du-lieu-so-thay-giay-to-trong-chap-thuan-nhan-su-ngan-hang-192661.html",
+    "https://thoibaonganhang.vn/cong-doan-ngan-hang-viet-nam-nang-cao-chat-luong-hoat-dong-dong-hanh-cung-su-phat-trien-cua-nganh-192689.html",
+    "https://thoibaonganhang.vn/no-xau-giam-nhiet-ngan-hang-tiep-tuc-cung-co-bo-dem-du-phong-192685.html",
+    "https://thoibaonganhang.vn/tien-bat-day-keo-vn-index-hoi-nhe-co-phieu-thep-hut-tien-192687.html"
    ],
    "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-25T08:57:22.244664+00:00",
+   "last_checked_at": "2026-12-25T09:47:39.240054+00:00",
    "last_error": null
   }
  },
@@ -6828,6 +6754,6 @@
   ],
   "latest_date": "2026-12-24",
   "baseline_done": true,
-  "last_checked_at": "2026-12-25T08:57:22.244664+00:00"
+  "last_checked_at": "2026-12-25T09:47:39.240054+00:00"
  }
 }
