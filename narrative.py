@@ -1506,6 +1506,34 @@ VIETNAM_SOURCE_NAMES = {
 }
 
 
+def _merge_spread(host: dict, other: dict) -> dict:
+    """5.6.13: gộp nút lan truy phả khi mục cũ được giữ lại qua
+    lượt quét mới — bản mới ghi spread_nodes đủ ngày/link không bị
+    bản cũ (chỉ tên nguồn/tiêu đề đổi) nuốt mất, và ngược lại."""
+    out = dict(host)
+    nodes = list(out.get("spread_nodes") or [])
+    seen = {n.get("url") for n in nodes if isinstance(n, dict)}
+    for node in other.get("spread_nodes") or []:
+        if isinstance(node, dict) and node.get("url") \
+                and node["url"] not in seen and len(nodes) < 12:
+            nodes.append(node)
+            seen.add(node["url"])
+    out["spread_nodes"] = nodes
+    sources = list(out.get("spread_sources") or [])
+    for name in other.get("spread_sources") or []:
+        if name and name not in sources:
+            sources.append(name)
+    out["spread_sources"] = sources
+    titles = list(out.get("spread_titles") or [])
+    for title in other.get("spread_titles") or []:
+        if title and title not in titles:
+            titles.append(title)
+    out["spread_titles"] = titles
+    out["dup_count"] = max(out.get("dup_count") or 0,
+                           other.get("dup_count") or 0, len(nodes))
+    return out
+
+
 def merge_scan_recent(existing: list, fresh: list,
                       cap: int = SCAN_RECENT_CAP) -> list:
     """Gộp báo cáo bài đạt tiêu chí gần nhất.
@@ -1551,10 +1579,12 @@ def merge_scan_recent(existing: list, fresh: list,
         old = existing_by_url.get(url)
         if old is not None and article_clean_fact(art) \
                 and not article_clean_fact(old):
-            out.append(art)
+            out.append(_merge_spread(art, old))
         elif old is not None and art.get("fed_direct") \
                 and not (old.get("fed_direct") or old.get("fed_mail")):
-            out.append(art)
+            out.append(_merge_spread(art, old))
+        elif old is not None and art is not old:
+            out.append(_merge_spread(old, art))
         else:
             out.append(old if old is not None else art)
         if len(out) >= cap:
@@ -2872,7 +2902,7 @@ def process_fed_direct_items(items: list, state: dict, now: str,
             "detected_at": now, "baseline": baseline,
             "is_new_publication": is_new,
             "silent_backfill": not is_new,
-            "spread_sources": [], "dup_count": 0,
+            "spread_sources": [], "spread_nodes": [], "dup_count": 0,
             "event_id": event_id,
             "fed_direct": {
                 "event_id": event_id,
@@ -3039,7 +3069,10 @@ def dedupe_spread(items: list) -> list:
     """Trùng/xào nấu: cùng URL gốc/mã sự kiện hoặc vân tay tiêu đề
     gần nhau thì giữ một bản — bản Fed trực tiếp đọc sâu thắng RSS,
     còn lại bản tầng gốc nhất. Bản lan ghi ai lan + tiêu đề bị đổi,
-    không thành mục riêng, không badge riêng."""
+    không thành mục riêng, không badge riêng. 5.6.13 truy phả từng
+    mục: ghi thêm spread_nodes (tiêu đề/nguồn/tầng/ngày/link từng
+    bản lan, tối đa 12) để app hiện nút lan đủ nguồn/ngày/link;
+    kho cũ chỉ có tên nguồn + tiêu đề đổi, app ghi chưa có ngày/link."""
     def richness(a):
         return (1 if (a.get("fed_direct") or a.get("fed_mail")) else 0,
                 -a.get("source_tier", 9), a.get("relevance_score", 0))
@@ -3074,6 +3107,17 @@ def dedupe_spread(items: list) -> list:
                 host.setdefault("spread_titles", [])
                 if art["title"] not in host["spread_titles"]:
                     host["spread_titles"].append(art["title"][:200])
+            host.setdefault("spread_nodes", [])
+            if art.get("url") and len(host["spread_nodes"]) < 12 \
+                    and all(n.get("url") != art["url"]
+                            for n in host["spread_nodes"]):
+                host["spread_nodes"].append({
+                    "title": (art.get("title") or "")[:200],
+                    "source_name": art.get("source_name", ""),
+                    "source_tier": art.get("source_tier", 0),
+                    "date": art.get("date", ""),
+                    "url": art["url"],
+                })
             host["dup_count"] = host.get("dup_count", 0) + 1
     return kept
 
@@ -3300,7 +3344,7 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 "detected_at": now, "baseline": baseline,
                 "is_new_publication": is_new,
                 "silent_backfill": not is_new,
-                "spread_sources": [], "dup_count": 0,
+                "spread_sources": [], "spread_nodes": [], "dup_count": 0,
             }
             matched.append(art)
             if is_new and score >= RELEVANCE_REPORT_MIN:
@@ -3876,7 +3920,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "axis": classify_axis(a, tapchi_src),
         "law_status": law_status_of(a, {"id": "tapchinganhang"}),
         "effective_date": "", "comments_close": "",
-        "spread_sources": [], "dup_count": 0,
+        "spread_sources": [], "spread_nodes": [], "dup_count": 0,
     } for a in matched[:20]] + multi_new[:30]
     # Kho cũ thanh lọc qua cổng sự kiện (5.6.5): chỉ mục/menu và
     # mục cũ không mốc tương lai rời kho, không tích lũy rác.
