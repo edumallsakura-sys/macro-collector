@@ -1,13 +1,19 @@
 name: Kho lịch sử narrative
 
-# Workflow RIÊNG, không đụng collect.yml/snapshot 115 mục.
-# Người dùng chỉ thêm 2 file: narrative.py (gốc repo) và file này
+# Workflow RIÊNG, không đụng collect.yml/snapshot 113 mục.
+# Lần đầu chỉ thêm 2 file: narrative.py (gốc repo) và file này
 # (.github/workflows/narrative-history.yml), rồi Run workflow.
+# 5.6.1: Fed quét trực tiếp RSS/báo cáo gốc công khai, không
+# Gmail/OAuth/Secret; đã có workflow cũ thì chỉ thay narrative.py.
 # narrative.py tự tạo data/narrative/events.json (hạt giống 5 sự
 # kiện) + history.jsonl nếu chưa có — không tạo/dán tay events.json.
-# Mỗi ngày 06:17 và 18:17 giờ VN kiểm tra link gốc, chỉ commit khi
-# hash/tiêu đề/trạng thái đổi thật (metadata + hash + trích đoạn
-# ngắn, không lưu toàn văn).
+# Mỗi ngày 06:17 và 18:17 giờ VN kiểm tra link gốc. history.jsonl
+# chỉ thêm dòng khi hash/tiêu đề/trạng thái đổi thật; events.json
+# luôn cập nhật last_checked_at (nhịp kiểm tra, diff một dòng) để
+# app chấm tuổi kho và tự kích hoạt workflow này khi quá hạn quá
+# biên trễ 75 phút nếu đã có khóa GitHub trên điện thoại (chống
+# trùng/cooldown phía app). Metadata + hash + trích đoạn ngắn,
+# không lưu toàn văn. Không đụng collect.yml/snapshot 113 mục.
 # Giới hạn: cron GitHub có thể trễ/bỏ lượt; mốc ghi là lúc script
 # nhìn thấy thay đổi, không phải giây bài đăng.
 on:
@@ -19,8 +25,12 @@ on:
 permissions:
   contents: write
 
+# 5.6.9: cung nhom concurrency voi collect.yml de hai workflow
+# khong bao gio commit/push cung luc len main (xep hang, khong huy
+# luot dang chay). Buoc commit duoi con tu thu lai tren main moi
+# nhat neu van co commit tay chen vao.
 concurrency:
-  group: narrative-history
+  group: macro-collector
   cancel-in-progress: false
 
 jobs:
@@ -28,16 +38,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Tự sinh kho narrative nếu chưa có, kiểm tra link gốc
+        with:
+          fetch-depth: 0
+      - name: Tự sinh kho narrative, quét ba trục + Fed trực tiếp
         run: python3 narrative.py
-      - name: Commit chỉ khi có thay đổi thật
+      - name: Commit kho (lịch sử đổi thật + nhịp kiểm tra)
         run: |
+          set -uo pipefail
           git config user.name "narrative-history"
           git config user.email "actions@github.com"
-          git add data/narrative/
-          if git diff --cached --quiet; then
-            echo "Không đổi, không commit thừa."
-          else
-            git commit -m "narrative: cập nhật lịch sử nguồn tin"
-            git push
-          fi
+          gen_dir="$RUNNER_TEMP/narrative-generated"
+          mkdir -p "$gen_dir"
+          cp -r data/narrative/. "$gen_dir/"
+          for attempt in 1 2 3; do
+            if ! git fetch -q origin main; then
+              echo "Lần $attempt/3: chưa fetch được origin/main, thử lại..."
+              sleep 5; continue
+            fi
+            git reset -q --hard origin/main
+            mkdir -p data/narrative
+            cp -r "$gen_dir/." data/narrative/
+            git add data/narrative/
+            if git diff --cached --quiet; then
+              echo "Không đổi so với main mới nhất, không commit."
+              exit 0
+            fi
+            git commit -q -m "narrative: cập nhật lịch sử nguồn tin" || continue
+            if git push -q origin HEAD:main; then
+              echo "Đã push kho narrative (lần $attempt/3)."
+              exit 0
+            fi
+            echo "Lần $attempt/3: push bị từ chối (main vừa đổi), thử lại trên main mới nhất..."
+            sleep 5
+          done
+          echo "::error::Push kho narrative thất bại sau 3 lần; kho cũ trên repo giữ nguyên, chạy lại workflow."
+          exit 1
