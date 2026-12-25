@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T09:05:15Z",
-  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/51759998594",
+  "generated_at": "2026-12-25T14:46:18Z",
+  "run_url": "https://github.com/edumallsakura-sys/macro-collector/actions/runs/51801908217",
   "consecutive_failures": 0,
   "log": [
     "Shiller CAPE: ok (số ngày 2026-12-01)",
@@ -16,7 +16,7 @@
       "status": "ok",
       "source": "Robert J. Shiller, ie_data.xls qua shillerdata.com",
       "source_url": "https://shillerdata.com/",
-      "fetched_at": "2026-12-25T09:05:13Z",
+      "fetched_at": "2026-12-25T14:46:16Z",
       "note": "Tháng hiện tại là provisional (tháng chưa kết thúc, giá/CPI ước tính; tín hiệu định giá dùng CAPE trễ 2 tháng nên không dùng số provisional này). Kiểm tra chéo tính lại từ Real Price / trung bình Real Earnings 117 tháng: 38.23×, chênh -0.26% so với cột CAPE.",
       "data": {
         "value": 38.33,
@@ -7049,7 +7049,7 @@
       "status": "ok",
       "source": "Atlanta Fed GDPNow, RealGDPTrackingSlides.pdf",
       "source_url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/RealGDPTrackingSlides.pdf",
-      "fetched_at": "2026-12-25T09:05:13Z",
+      "fetched_at": "2026-12-25T14:46:17Z",
       "note": "Model nowcast (ước tính cơ học từ dữ liệu đã công bố), không phải forecast chính thức của Atlanta Fed hay FOMC.",
       "data": {
         "value": 0.8,
@@ -7090,7 +7090,7 @@
       "status": "ok",
       "source": "Daily Treasury Statement Table III-C qua FiscalData API",
       "source_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit",
-      "fetched_at": "2026-12-25T09:05:14Z",
+      "fetched_at": "2026-12-25T14:46:17Z",
       "note": "Khoảng trống = trần luật định − nợ tính vào trần. Ngày chạm trần phụ thuộc tốc độ vay, không phải X-date chính thức.",
       "data": {
         "date": "2026-12-23",
@@ -7107,7 +7107,7 @@
       "status": "ok",
       "source": "TreasuryDirect auction results + Treasury tentative buyback schedule",
       "source_url": "https://www.treasurydirect.gov/auctions/auction-query/",
-      "fetched_at": "2026-12-25T09:05:15Z",
+      "fetched_at": "2026-12-25T14:46:18Z",
       "note": "Bid-to-cover/indirects/directs/dealer lấy trực tiếp TreasuryDirect. Auction tail cần lợi suất when-issued lúc đóng thầu — TreasuryDirect không công bố nên máy ghi tail trống, không bịa; thay vào đó máy ghi phân tán high−median yield (điểm cơ bản) làm proxy độ yếu phiên, ghi rõ không phải tail. Buyback là lịch tentative, Kho bạc xác nhận từng phiên trước 1 ngày làm việc.",
       "data": {
         "auctions": [
