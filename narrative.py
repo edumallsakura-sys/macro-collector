@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Kho lịch sử narrative trên GitHub (5.6.7: khu Việt Nam không bị
-chìm dưới Fed/Mỹ; ba trục + Fed trực tiếp).
+"""Kho lịch sử narrative trên GitHub (5.6.8: factcheck toàn tab —
+phễu cân bằng, ngày Công báo, lọc hành chính nội bộ; khu Việt Nam
+không bị chìm dưới Fed/Mỹ; ba trục + Fed trực tiếp).
 
 Người dùng chỉ thêm 2 file vào repo: narrative.py (gốc repo) và
 .github/workflows/narrative-history.yml, rồi Run workflow. Code tự
@@ -21,7 +22,7 @@ kiểm tra 2 lần/ngày là diff một dòng, đổi lại kho bền như snaps
 KHÔNG lưu toàn văn bài báo: chỉ metadata + hash + trích đoạn
 ngắn (<=280 ký tự). Git tự giữ mọi phiên bản để so sánh hai mốc và
 chấm đúng/sai. Lỗi tải một link chỉ ghi trạng thái lỗi, giữ hash cũ,
-không làm hỏng snapshot 115 mục.
+không làm hỏng snapshot 113 mục.
 
 5.4.6 sửa gốc "thông tin cứ cũ mãi": bản cũ chỉ băm lại các link
 đã biết trong hạt giống, không bao giờ phát hiện bài mới nên tab
@@ -131,7 +132,7 @@ SEED_JSON = r'''{
     },
     {
      "name": "FRED (fred.stlouisfed.org)",
-     "role": "Chuỗi số Mỹ app đang dùng qua snapshot GitHub 115 mục",
+     "role": "Chuỗi số Mỹ app đang dùng qua snapshot GitHub 113 mục",
      "url": "https://fred.stlouisfed.org/",
      "check": "Trang chính thức chặn bot/timeout khi kiểm tra tự động 17/12/2026 — mở tay trên điện thoại, chưa kết luận hỏng"
     },
@@ -633,7 +634,7 @@ SEED_JSON = r'''{
     {
      "date": "Hằng tuần",
      "stage": "Số gốc",
-     "label": "Đèn Plumbing từ snapshot 115 mục",
+     "label": "Đèn Plumbing từ snapshot 113 mục",
      "detail": "Số thật quyết định, chữ chỉ nhắc bối cảnh."
     },
     {
@@ -648,7 +649,7 @@ SEED_JSON = r'''{
      "stage": "root",
      "time": "Hằng tuần (app đang dùng)",
      "actor": "Fed/FRED, NY Fed, Kho bạc Mỹ — tầng 1",
-     "title": "Số plumbing gốc trong snapshot GitHub 115 mục: SOFR, repo, dealer, dự trữ, TGA",
+     "title": "Số plumbing gốc trong snapshot GitHub 113 mục: SOFR, repo, dealer, dự trữ, TGA",
      "phrase": "SOFR; ON RRP; TGA; WALCL",
      "change": "Gốc số của app; hai bài chữ chỉ là bối cảnh, không thay số.",
      "reliability": "Tầng 1 — quyết định đèn Plumbing.",
@@ -890,6 +891,9 @@ GENERIC_TERMS = {
     "Tài sản số": ["tai san so", "blockchain", "tien ky thuat so"],
 }
 RELEVANCE_PENALTIES = [
+    (["cong bo cong khai du toan", "du toan ngan sach cua cuc",
+      "du toan ngan sach cua bo", "quyet dinh cong bo cong khai"], 42,
+     "công khai dự toán/hành chính nội bộ cơ quan, không phải số liệu/chính sách hệ thống"),
     (["quy tin dung nhan dan", "qtdnd"], 42,
      "chỉ ở cấp quỹ tín dụng nhân dân, chưa cho thấy tín dụng/lãi suất toàn hệ thống"),
     (["di san", "trang an", "tin dung xanh", "tai chinh xanh"], 30,
@@ -3259,12 +3263,18 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
         funnel["filtered"] += capped_out
         diag["filtered"] += capped_out
         matched_all.extend(matched[:12])
-        latest_date = max(
-            [prev_latest] + [i.get("date") or "" for i in items])
-        latest_item = max(
-            items, key=lambda i: i.get("date") or "", default={})
         latest_matched = max(
             matched, key=lambda a: a.get("date") or "", default={})
+        # Công báo: danh mục không ghi ngày, ngày ban hành nằm ở
+        # thuộc tính trang chi tiết của mục khớp (5.6.8: trước đây
+        # latest_date trống dù kho có văn bản ghi ngày rõ).
+        latest_date = max(
+            [prev_latest] + [i.get("date") or "" for i in items]
+            + [a.get("date") or "" for a in matched])
+        latest_item = max(
+            items, key=lambda i: i.get("date") or "", default={})
+        if not (latest_item.get("date") or "") and latest_matched:
+            latest_item = latest_matched
         for raw_item in items:
             if raw_item["url"] not in seen:
                 seen.append(raw_item["url"])
@@ -3580,7 +3590,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "funnel": build_scan_funnel(
                 data, fed_direct, 0, 0, len(multi_matched),
                 recent_articles, clean_stats),
-            "scan_version": 8,
+            "scan_version": 9,
         }
         return 0, multi_lines
     unseen = [u for u in listed if u not in known]
@@ -3902,10 +3912,10 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "recent_articles": recent_articles,
         "funnel": build_scan_funnel(
             data, fed_direct, len(listed), len(matched),
-            len(multi_matched) + len(matched_new),
+            len(multi_matched) + len(matched),
             recent_articles, clean_stats),
         "relevance_version": 2,
-        "scan_version": 8,
+        "scan_version": 9,
         "fed_direct": fed_direct,
         "sources": multi_statuses + [tapchi_status],
         "unscanned_sources": unscanned,
