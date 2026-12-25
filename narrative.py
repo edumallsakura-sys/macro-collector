@@ -53,6 +53,7 @@ import unicodedata
 import urllib.parse
 import zlib
 from concurrent.futures import ThreadPoolExecutor
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -1374,6 +1375,21 @@ def fold(text: str) -> str:
     return re.sub(r"[^a-z0-9/]+", " ", text)
 
 
+def friendly_fetch_error(exc: Exception) -> str:
+    """Lỗi nguồn ghi tiếng người (5.6.12): kho không còn chứa
+    "<urlopen error timed out>" thô hiện đỏ trên app."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"nguồn trả lỗi HTTP {exc.code}"
+    reason = str(getattr(exc, "reason", exc)).lower()
+    if "timed out" in reason or "timeout" in reason:
+        return "quá thời gian chờ khi tải danh mục"
+    if "name or service not known" in reason or "getaddrinfo" in reason:
+        return "không phân giải được địa chỉ nguồn"
+    if "connection" in reason or "eof" in reason or "ssl" in reason:
+        return "kết nối tới nguồn bị ngắt"
+    return "không tải được lượt này"
+
+
 def fetch_text(url: str, timeout: int = 25) -> str:
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as res:
@@ -1921,7 +1937,13 @@ def fetch_article_body_text(url: str) -> str:
 def fetch_source_items(src: dict) -> list:
     kind = src["kind"]
     if kind == "sbv":
-        return parse_sbv_items(fetch_text(src["url"]))
+        # NHNN chậm từ runner GitHub (timeout lượt 16:47
+        # 25/12/2026): thử lại một lần hạn dài hơn trước khi ghi
+        # chưa quét được; mục cũ vẫn giữ trong kho.
+        try:
+            return parse_sbv_items(fetch_text(src["url"], timeout=30))
+        except Exception:
+            return parse_sbv_items(fetch_text(src["url"], timeout=45))
     if kind == "rss":
         return parse_rss_items(fetch_text(src["url"]))
     if kind == "fr":
@@ -3073,7 +3095,7 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 _, items = future.result()
                 results[src["id"]] = (items, None)
             except Exception as exc:
-                results[src["id"]] = ([], str(exc)[:200])
+                results[src["id"]] = ([], friendly_fetch_error(exc))
     matched_all = []
     statuses = []
     lines = []
