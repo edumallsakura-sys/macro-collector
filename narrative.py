@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Kho lịch sử narrative trên GitHub (5.6.1: ba trục + Fed trực tiếp).
+"""Kho lịch sử narrative trên GitHub (5.6.7: khu Việt Nam không bị
+chìm dưới Fed/Mỹ; ba trục + Fed trực tiếp).
 
 Người dùng chỉ thêm 2 file vào repo: narrative.py (gốc repo) và
 .github/workflows/narrative-history.yml, rồi Run workflow. Code tự
@@ -918,7 +919,15 @@ def assess_relevance(title: str, excerpt: str, criteria: list) -> dict:
     """Điểm 0..100 + ưu tiên + lý do, gương của narrativeStore.ts."""
     title_f = fold(title or "")
     excerpt_f = fold(excerpt or "")
-    if any(t in title_f or t in excerpt_f for t in CEREMONIAL_TERMS):
+    # 5.6.7: hội nghị tổng kết là bối cảnh, không tự biến phát biểu
+    # điều hành CSTT/lãi suất/tín dụng thành lễ nghi. Chỉ loại khi
+    # tiêu đề không có tín hiệu chính sách/số liệu mạnh; bài bế mạc
+    # hợp tác, tiếp xã giao, đảng ủy thuần túy vẫn bị loại.
+    title_strong = any(
+        term in title_f
+        for _topic, _label, terms in STRONG_SIGNALS for term in terms)
+    if not title_strong and any(
+            t in title_f or t in excerpt_f for t in CEREMONIAL_TERMS):
         return {"score": 0, "priority": "reference",
                 "primary_topic": "Lễ nghi", "ceremonial": True,
                 "reason": "Bài lễ nghi/tri ân, không liên quan dòng tiền."}
@@ -1145,6 +1154,11 @@ _MENU_RES = [
         r"offices of foreign banks",
         r"business finance commercial paper",
         r"new security issues", r"\bG\.20\b",
+        # Chân trang Công báo/NHNN không bao giờ là câu quyết định
+        # (lỗi kho thật 25/12/2026: "Điện thoại... Email...").
+        r"\bemail\s*:", r"\bđiện thoại\s*:", r"\bđịa chỉ\s*:",
+        r"ghi rõ nguồn .* khi phát hành lại",
+        r"congbao@chinhphu\.vn", r"cổng thông tin điện tử\s*$",
     )]
 _DECISION_VERBS = (
     "announces", "announced", "decided", "maintain", "maintained",
@@ -1156,6 +1170,8 @@ _DECISION_VERBS = (
     "takes effect", "effective", "thông báo", "công bố",
     "ban hành", "quyết định", "giữ nguyên", "tăng", "giảm",
     "hiệu lực", "đề xuất", "phê duyệt", "điều chỉnh", "duy trì",
+    "tiếp tục", "đạt", "ghi nhận", "chuyển biến", "ước tính",
+    "dự báo", "chấp thuận", "thành lập", "áp dụng", "thực hiện",
 )
 
 
@@ -1225,7 +1241,10 @@ def _sentence_score(s: str, position: int = 0) -> float:
     if re.search(r"\d", s):
         score += 2
     for t in ("capital", "liquidity", "federal funds", "inflation",
-              "reserve", "vốn", "thanh khoản", "lãi suất"):
+              "reserve", "vốn", "thanh khoản", "lãi suất", "gdp",
+              "cpi", "tăng trưởng", "lạm phát", "tín dụng", "tỷ giá",
+              "xuất khẩu", "nhập khẩu", "sản xuất công nghiệp",
+              "tỷ đồng", "nghìn tỷ", "%"):
         if t in lower:
             score += 1
     if 60 <= len(s) <= 320:
@@ -1428,21 +1447,54 @@ def ddmmyyyy(iso_date: str) -> str:
     return iso_date
 
 
-SCAN_RECENT_CAP = 60
+SCAN_RECENT_CAP = 90
+VIETNAM_SOURCE_IDS = (
+    "sbv", "congbao", "nso", "baochinhphu", "thoibaonganhang",
+    "tapchinganhang",
+)
+VIETNAM_SOURCE_NAMES = {
+    "sbv": "NHNN · tin điều hành/văn bản",
+    "congbao": "Công báo Chính phủ · văn bản luật",
+    "nso": "Cục Thống kê · số liệu",
+    "baochinhphu": "Báo Chính phủ",
+    "thoibaonganhang": "Thời báo Ngân hàng",
+    "tapchinganhang": "Tạp chí Ngân hàng",
+}
 
 
 def merge_scan_recent(existing: list, fresh: list,
                       cap: int = SCAN_RECENT_CAP) -> list:
-    """Gộp báo cáo bài đạt tiêu chí gần nhất (5.4.6): bài mới phát
-    hiện đứng trước, trùng URL giữ bản phát hiện đầu tiên, trần 30
-    bài để app hiện báo cáo chưa đọc kể cả khi người dùng không mở
-    app vài lượt quét. Hàm thuần để kiểm chứng bằng fixture."""
+    """Gộp báo cáo bài đạt tiêu chí gần nhất.
+
+    5.6.7: giữ quota tối đa 4 mục/nguồn Việt Nam trước khi lấp
+    phần còn lại theo thứ tự mới/trọng yếu. Trước đây một danh
+    sách toàn cầu trần 45/60 làm NHNN (không ngày, điểm 34) bị cắt
+    sạch dù đã khớp, còn Công báo/Cục Thống kê chìm dưới mục Mỹ.
+    Quota chỉ giữ chỗ trong kho, không nâng điểm hay gọi là mới.
+    """
     existing_by_url = {
         a.get("url"): a for a in (existing or [])
         if isinstance(a, dict) and a.get("url")}
+    combined = [a for a in list(fresh) + list(existing or [])
+                if isinstance(a, dict) and a.get("url")]
+    reserved = []
+    reserved_urls = set()
+    for source_id in VIETNAM_SOURCE_IDS:
+        for art in combined:
+            if art.get("source_id") != source_id:
+                continue
+            if art["url"] in reserved_urls:
+                continue
+            reserved.append(art)
+            reserved_urls.add(art["url"])
+            if sum(1 for x in reserved
+                   if x.get("source_id") == source_id) >= 4:
+                break
+    ordered = reserved + [a for a in combined
+                          if a["url"] not in reserved_urls]
     out = []
     seen_urls = set()
-    for art in list(fresh) + list(existing or []):
+    for art in ordered:
         if not isinstance(art, dict):
             continue
         url = art.get("url") or ""
@@ -1464,6 +1516,69 @@ def merge_scan_recent(existing: list, fresh: list,
         if len(out) >= cap:
             break
     return out
+
+
+def select_recent_fresh(multi_matched: list, fresh_report: list,
+                        cap: int = 72) -> list:
+    """Chọn mục lượt này đưa vào kho mà không để một nước nuốt hết.
+
+    Thứ tự: mới thật -> quota 4/nguồn Việt Nam -> tối thiểu theo
+    ba trục -> phần còn lại theo xếp hạng sự kiện đã có trong
+    multi_matched. Không đổi điểm, không biến mục nền thành mới.
+    """
+    pool = []
+    seen = set()
+    for art in list(fresh_report or []) + list(multi_matched or []):
+        url = art.get("url") if isinstance(art, dict) else ""
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        pool.append(art)
+    out = []
+    chosen = set()
+
+    def take(art):
+        if art["url"] not in chosen and len(out) < cap:
+            chosen.add(art["url"])
+            out.append(art)
+
+    for art in pool:
+        if art.get("is_new_publication"):
+            take(art)
+    for source_id in VIETNAM_SOURCE_IDS:
+        count = 0
+        for art in pool:
+            if art.get("source_id") == source_id and count < 4:
+                take(art)
+                count += 1
+    for axis in ("data", "policy", "expectation"):
+        count = sum(1 for a in out if a.get("axis") == axis)
+        for art in pool:
+            if count >= 10:
+                break
+            if art.get("axis") == axis and art["url"] not in chosen:
+                take(art)
+                count += 1
+    for art in pool:
+        take(art)
+    return out
+
+
+def annotate_source_retention(statuses: list,
+                              recent_articles: list) -> list:
+    """Ghi số mục thật còn trong kho theo nguồn + trục để app nói
+    rõ khớp lượt này khác còn hiện trong kho ở đâu."""
+    for status in statuses:
+        retained = [a for a in recent_articles
+                    if a.get("source_id") == status.get("id")
+                    and (a.get("relevance_score") or 0)
+                    >= RELEVANCE_MAIN_MIN
+                    and article_clean_fact(a)]
+        status["retained_in_store"] = len(retained)
+        status["retained_axis_counts"] = {
+            axis: sum(1 for a in retained if a.get("axis") == axis)
+            for axis in ("data", "policy", "expectation")}
+    return statuses
 
 
 def classify_scan_articles(fetched: list, baseline_active: bool,
@@ -1655,8 +1770,130 @@ def _anchors(raw: str) -> list:
     return out
 
 
+def parse_sbv_items(raw: str) -> list:
+    """Danh mục NHNN: ngày đăng + tiêu đề + đoạn mở đầu nằm cạnh
+    nhau trong cùng khối. Bản cũ chỉ lấy link/tiêu đề nên mọi mục
+    NHNN thành không ngày, điểm bị chặn và bị cắt khỏi kho."""
+    items = []
+    seen = set()
+    pattern = re.compile(
+        r'metadata-publish-date.*?(\d{1,2}/\d{1,2}/\d{4})'
+        r'.*?<a[^>]+href=["\']([^"\']+/vi/w/[^"\']+)["\'][^>]*>'
+        r'(.*?)</a>\s*<span[^>]*class=["\'][^"\']*top-news-detail'
+        r'[^"\']*["\'][^>]*>(.*?)</span>',
+        re.S | re.I)
+    for date_raw, href, title_html, excerpt_html in pattern.findall(raw):
+        title = normalize(title_html)
+        url = html.unescape(href).split("?redirect=")[0]
+        if len(title) < 25 or url in seen:
+            continue
+        seen.add(url)
+        excerpt = normalize(excerpt_html)
+        items.append({
+            "title": title, "url": url,
+            "date": parse_pub_date(date_raw),
+            "excerpt": excerpt[:280],
+            "original_excerpt": excerpt[:2400],
+            "original_lang": "vi",
+        })
+    if items:
+        return items
+    for href, title in _anchors(raw):
+        if "/vi/w/" not in href or len(title) < 25:
+            continue
+        url = href.split("?redirect=")[0]
+        if url in seen:
+            continue
+        seen.add(url)
+        items.append({"title": title, "url": url, "date": "",
+                      "excerpt": "", "original_lang": "vi"})
+    return items
+
+
+def _vn_date_to_iso(raw: str) -> str:
+    m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", raw or "")
+    if not m:
+        return ""
+    return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+
+
+def parse_congbao_detail(raw: str, title: str) -> dict:
+    """Thuộc tính cấu trúc trên trang Công báo: cơ quan, ngày ban
+    hành, trích yếu, ngày hiệu lực, số Công báo. Thân văn bản nằm
+    trong PDF/DOCX; thuộc tính này là bằng chứng gốc để hiện mục,
+    không lấy địa chỉ/email chân trang làm sự thật."""
+    text = normalize(raw)
+    # Trang có menu "Cơ quan ban hành" ở đầu; chỉ đọc khối
+    # "Thuộc tính" thật, không lấy menu làm cơ quan.
+    marker = text.rfind("Thuộc tính Loại văn bản")
+    if marker >= 0:
+        text = text[marker:]
+    def grab(pattern):
+        m = re.search(pattern, text, re.I)
+        return m.group(1).strip(" .") if m else ""
+    agency = grab(
+        r"Cơ quan ban hành\s+(.+?)\s+Ngày ban hành\s+"
+        r"\d{1,2}/\d{1,2}/\d{4}")
+    issued = _vn_date_to_iso(grab(
+        r"Ngày ban hành\s+(\d{1,2}/\d{1,2}/\d{4})")
+        or grab(r"Ban hành:\s*(\d{1,2}/\d{1,2}/\d{4})"))
+    effective = _vn_date_to_iso(grab(
+        r"Ngày hiệu lực\s+(\d{1,2}/\d{1,2}/\d{4})")
+        or grab(r"Hiệu lực:\s*(\d{1,2}/\d{1,2}/\d{4})"))
+    abstract = grab(
+        r"Trích yếu\s+(.+?)\s+Người ký\s+")
+    issue = grab(r"Công báo\s+(\d+)")
+    if not issued and not effective and not abstract:
+        return {}
+    agency = {
+        "QUỐC HỘI": "Quốc hội",
+        "NGÂN HÀNG NHÀ NƯỚC VIỆT NAM": "Ngân hàng Nhà nước Việt Nam",
+        "CHÍNH PHỦ": "Chính phủ",
+        "THỦ TƯỚNG CHÍNH PHỦ": "Thủ tướng Chính phủ",
+        "BỘ TÀI CHÍNH": "Bộ Tài chính",
+    }.get(agency, agency.title() if agency == agency.upper() else agency)
+    fact_parts = [title.rstrip(".")]
+    if agency:
+        fact_parts.append(f"do {agency} ban hành")
+    if issued:
+        fact_parts.append(f"ngày {ddmmyyyy(issued)}")
+    fact = " ".join(fact_parts) + "."
+    if effective:
+        fact += f" Văn bản có hiệu lực từ ngày {ddmmyyyy(effective)}."
+    if abstract and fold(abstract) not in fold(title):
+        fact += f" Trích yếu: {abstract}."
+    if issue:
+        fact += f" Đăng Công báo số {issue}."
+    today = datetime.now(timezone.utc).date().isoformat()
+    law_status = ("upcoming" if effective and effective > today
+                  else "in_force" if effective else "enacted")
+    return {
+        "date": issued, "effective_date": effective,
+        "law_status": law_status, "agency": agency,
+        "excerpt": fact[:460], "original_excerpt": fact[:2400],
+        "original_lang": "vi",
+    }
+
+
+def fetch_article_body_text(url: str) -> str:
+    """Thân bài HTML cho nguồn VN khi RSS chỉ có mở đầu chung
+    chung/chưa đọc sạch. Chỉ lấy đoạn văn dài, bỏ chân trang."""
+    raw = fetch_text(url, timeout=12)
+    paras = [normalize(x) for x in re.findall(
+        r"(?is)<p(?:\s[^>]*)?>(.*?)</p>", raw)]
+    kept = []
+    for para in paras:
+        if len(para) < 60:
+            continue
+        if clean_decisive_sentence(para) or len(para) > 180:
+            kept.append(para)
+    return " ".join(kept)
+
+
 def fetch_source_items(src: dict) -> list:
     kind = src["kind"]
+    if kind == "sbv":
+        return parse_sbv_items(fetch_text(src["url"]))
     if kind == "rss":
         return parse_rss_items(fetch_text(src["url"]))
     if kind == "fr":
@@ -1733,8 +1970,14 @@ def classify_axis(item: dict, src: dict) -> str:
             "gross domestic product", "personal income", "pce",
             "tinh hinh kinh te", "chi so gia", "cpi", "gdp",
             "san xuat cong nghiep", "xuat khau", "nhap khau",
+            "giai ngan von dau tu cong", "du toan ngan sach",
             "household debt", "delinquency")):
         return "data"
+    if any(t in text for t in (
+            "thong tu", "nghi dinh", "quyet dinh", "ban hanh",
+            "quy dinh", "xep hang", "chinh sach tien te",
+            "lai suat cho vay", "tin dung", "thue", "sandbox")):
+        return "policy"
     return src["axis"]
 
 
@@ -2721,9 +2964,23 @@ def attach_fed_direct(data: dict, now: str, multi_matched: list,
         "ok": summary["status"] in ("ok", "partial"),
         "error": summary.get("error"),
         "listed": summary["listed"], "matched": summary["matched"],
+        "matched_before_dedupe": summary["matched"],
         "new_count": summary["new_count"],
         "baseline": summary["baseline"],
         "latest_date": summary["latest_date"],
+        "latest_title": None, "latest_matched_date":
+            summary["latest_date"], "latest_matched_title": None,
+        "axis_counts": {"data": 0, "policy": summary["matched"],
+                        "expectation": 0},
+        "filtered": summary.get("rejected", 0),
+        "filtered_unread_clean": summary.get("unread_clean", 0),
+        "filtered_index": 0, "filtered_old": 0,
+        "filtered_ceremonial": 0, "filtered_low_relevance": 0,
+        "capped_out": 0,
+        "duplicates_merged": summary.get("duplicates", 0),
+        "retained_in_store": 0,
+        "retained_axis_counts": {
+            "data": 0, "policy": 0, "expectation": 0},
     })
     return combined, statuses, list(UNSCANNED_SOURCES), summary, lines
 
@@ -2802,6 +3059,13 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
         prev_latest = st.get("latest_date") or ""
         matched = []
         new_count = 0
+        detail_budget = 16
+        body_budget = 16
+        diag = {
+            "filtered": 0, "filtered_unread_clean": 0,
+            "filtered_index": 0, "filtered_old": 0,
+            "filtered_ceremonial": 0, "filtered_low_relevance": 0,
+        }
         funnel["listed"] += len(items)
         # Cửa sổ tươi 120 ngày: kho lưu trữ NY Fed/BEA chứa nhiều
         # năm, mục cũ không phải sự thật mới. Luật sắp hiệu lực giữ
@@ -2814,15 +3078,33 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             if is_index_page(raw_item.get("url", ""),
                              raw_item.get("title", "")):
                 funnel["filtered"] += 1
+                diag["filtered"] += 1
+                diag["filtered_index"] += 1
                 continue
             if item_date and item_date < cutoff and not has_future_milestone(
                     raw_item.get("law_status") or "",
                     raw_item.get("effective_date") or "",
                     raw_item.get("comments_close") or "", now[:10]):
                 funnel["filtered"] += 1
+                diag["filtered"] += 1
+                diag["filtered_old"] += 1
                 continue
             title = raw_item.get("title", "")
             excerpt = raw_item.get("excerpt", "")
+            # Công báo: thuộc tính trang chi tiết là nguồn cấu trúc
+            # cho ngày ban hành/hiệu lực/trích yếu. Chỉ tải khi tiêu
+            # đề chạm tài chính/luật để không đốt request mọi văn bản.
+            if src["id"] == "congbao" and detail_budget > 0 and any(
+                    term in fold(title) for term in LAW_FINANCE_TERMS):
+                detail_budget -= 1
+                try:
+                    detail = parse_congbao_detail(
+                        fetch_text(raw_item["url"], timeout=12), title)
+                    if detail:
+                        raw_item = {**raw_item, **detail}
+                        excerpt = raw_item.get("excerpt", "")
+                except Exception:
+                    pass
             haystack = fold(title + " " + excerpt)
             criteria = [name for name, keys in SCAN_CRITERIA.items()
                         if any(k in haystack for k in keys)]
@@ -2845,6 +3127,11 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 score = max(score, 28)
             if rel["ceremonial"] or score < RELEVANCE_MAIN_MIN:
                 funnel["filtered"] += 1
+                diag["filtered"] += 1
+                if rel["ceremonial"]:
+                    diag["filtered_ceremonial"] += 1
+                else:
+                    diag["filtered_low_relevance"] += 1
                 continue
             date = raw_item.get("date") or ""
             is_new = bool(not baseline and raw_item["url"] not in seen
@@ -2859,6 +3146,8 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 raw_item.get("comments_close") or "", now[:10])
             if score < RELEVANCE_MAIN_MIN:
                 funnel["filtered"] += 1
+                diag["filtered"] += 1
+                diag["filtered_old"] += 1
                 continue
             # Cổng câu quyết định sạch (5.6.6): excerpt garbled/menu
             # thì tìm câu sạch trong nguyên văn; nguồn chỉ có tiêu
@@ -2869,25 +3158,45 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             if not fact:
                 body = decisive_sentences_of(original, limit=1)
                 fact = body[0] if body else ""
-            if not fact and src["id"] in (
-                    "sbv", "congbao", "nyfed-news"):
+            weak_data_fact = bool(
+                fact and src["id"] == "nso"
+                and not re.search(r"\d", fact))
+            if (not fact or weak_data_fact) and body_budget > 0 and src["id"] in (
+                    "sbv", "congbao", "nso", "baochinhphu",
+                    "thoibaonganhang", "nyfed-news"):
+                body_budget -= 1
                 try:
-                    raw_html = fetch_text(raw_item["url"])
-                    paras = [normalize(x) for x in re.findall(
-                        r"(?is)<p(?:\s[^>]*)?>(.*?)</p>", raw_html)]
-                    body_text = " ".join(
-                        x for x in paras if len(x) > 60)
-                    body = decisive_sentences_of(body_text, limit=1)
-                    if body:
-                        fact = body[0]
-                        original = clean_original_text(
-                            body_text)[:2400] or fact
+                    if src["id"] == "congbao" and detail_budget > 0:
+                        detail_budget -= 1
+                        detail = parse_congbao_detail(
+                            fetch_text(raw_item["url"], timeout=12), title)
+                        if detail:
+                            raw_item = {**raw_item, **detail}
+                            date = raw_item.get("date") or date
+                            fact = clean_decisive_sentence(
+                                raw_item.get("excerpt", ""))
+                            original = raw_item.get(
+                                "original_excerpt") or fact
+                    if not fact:
+                        body_text = fetch_article_body_text(
+                            raw_item["url"])
+                        body = decisive_sentences_of(body_text, limit=5)
+                        if weak_data_fact:
+                            body = [x for x in body
+                                    if re.search(r"\d", x)] or body
+                        if body:
+                            fact = body[0]
+                            original = clean_original_text(
+                                body_text)[:2400] or fact
                 except Exception:
                     pass
             if not fact:
                 funnel["filtered"] += 1
                 funnel["filtered_unread_clean"] += 1
+                diag["filtered"] += 1
+                diag["filtered_unread_clean"] += 1
                 continue
+            fact = re.sub(r"^\(Chinhphu\.vn\)\s*-\s*", "", fact)
             excerpt = fact
             original = clean_original_text(original)[:2400] or fact
             # Ngày hiệu lực/góp ý chỉ khi văn bản nói rõ; Federal
@@ -2945,11 +3254,17 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 }, ensure_ascii=False))
         matched.sort(key=lambda a: event_rank_key(a, now[:10]),
                      reverse=True)
+        capped_out = max(0, len(matched) - 12)
         funnel["matched_before_dedupe"] += len(matched[:12])
-        funnel["filtered"] += max(0, len(matched) - 12)
+        funnel["filtered"] += capped_out
+        diag["filtered"] += capped_out
         matched_all.extend(matched[:12])
         latest_date = max(
             [prev_latest] + [i.get("date") or "" for i in items])
+        latest_item = max(
+            items, key=lambda i: i.get("date") or "", default={})
+        latest_matched = max(
+            matched, key=lambda a: a.get("date") or "", default={})
         for raw_item in items:
             if raw_item["url"] not in seen:
                 seen.append(raw_item["url"])
@@ -2963,11 +3278,39 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             "axis": src["axis"], "url": src["url"],
             "ok": error is None, "error": error,
             "listed": len(items), "matched": len(matched),
+            "matched_before_dedupe": len(matched),
             "new_count": new_count, "baseline": baseline,
             "latest_date": latest_date or None,
+            "latest_title": latest_item.get("title") or None,
+            "latest_matched_date":
+                latest_matched.get("date") or None,
+            "latest_matched_title":
+                latest_matched.get("title") or None,
+            "axis_counts": {
+                axis: sum(1 for a in matched
+                          if a.get("axis") == axis)
+                for axis in ("data", "policy", "expectation")},
+            "capped_out": capped_out,
+            "duplicates_merged": 0,
+            "retained_in_store": 0,
+            "retained_axis_counts": {
+                "data": 0, "policy": 0, "expectation": 0},
+            **diag,
         })
     before_dedupe = len(matched_all)
+    before_by_source = {}
+    for art in matched_all:
+        before_by_source[art.get("source_id")] = (
+            before_by_source.get(art.get("source_id"), 0) + 1)
     matched_all = dedupe_spread(matched_all)
+    after_by_source = {}
+    for art in matched_all:
+        after_by_source[art.get("source_id")] = (
+            after_by_source.get(art.get("source_id"), 0) + 1)
+    for status in statuses:
+        status["duplicates_merged"] = max(
+            0, before_by_source.get(status["id"], 0)
+            - after_by_source.get(status["id"], 0))
     funnel["duplicates_merged"] = before_dedupe - len(matched_all)
     data["_funnel_multi"] = funnel
     matched_all.sort(key=lambda a: event_rank_key(a, now[:10]),
@@ -3175,7 +3518,36 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             clean_recent_articles_with_stats(
                 prev_scan.get("recent_articles") or [], now)
         recent_articles = merge_scan_recent(
-            prev_recent, multi_fresh + multi_matched[:45])
+            prev_recent,
+            select_recent_fresh(multi_matched, multi_fresh))
+        multi_statuses = annotate_source_retention(
+            multi_statuses, recent_articles)
+        tapchi_error_status = {
+            "id": "tapchinganhang", "name": "Tạp chí Ngân hàng",
+            "tier": 2, "axis": "expectation",
+            "url": "https://tapchinganhang.gov.vn/",
+            "ok": False,
+            "error": "; ".join(page_errors[:2]) or "Không tải được",
+            "listed": 0, "matched": 0, "matched_before_dedupe": 0,
+            "new_count": 0, "baseline": baseline,
+            "latest_date": (prev_scan.get("latest_article") or {})
+            .get("date"),
+            "latest_title": (prev_scan.get("latest_article") or {})
+            .get("title"),
+            "latest_matched_date": None,
+            "latest_matched_title": None,
+            "axis_counts": {"data": 0, "policy": 0,
+                            "expectation": 0},
+            "filtered": 0, "filtered_unread_clean": 0,
+            "filtered_index": 0, "filtered_old": 0,
+            "filtered_ceremonial": 0,
+            "filtered_low_relevance": 0, "capped_out": 0,
+            "duplicates_merged": 0, "retained_in_store": 0,
+            "retained_axis_counts": {
+                "data": 0, "policy": 0, "expectation": 0},
+        }
+        annotate_source_retention(
+            [tapchi_error_status], recent_articles)
         data["scan"] = {
             **prev_scan,
             "checked_at": now,
@@ -3185,7 +3557,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "message": "Tạp chí Ngân hàng lỗi lượt này; các nguồn "
                        "ba trục còn lại vẫn đã quét. Không kết luận "
                        "là không có bài mới ở nguồn lỗi.",
-            "sources": multi_statuses,
+            "sources": multi_statuses + [tapchi_error_status],
             "unscanned_sources": unscanned,
             "sources_ok": sum(1 for x in multi_statuses if x["ok"]),
             "sources_total": len(multi_statuses) + 1,
@@ -3208,7 +3580,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             "funnel": build_scan_funnel(
                 data, fed_direct, 0, 0, len(multi_matched),
                 recent_articles, clean_stats),
-            "scan_version": 7,
+            "scan_version": 8,
         }
         return 0, multi_lines
     unseen = [u for u in listed if u not in known]
@@ -3223,11 +3595,24 @@ def scan_new_articles(data: dict, now: str) -> tuple:
     unseen.sort(
         key=lambda u: int(re.search(r"-(\d+)\.html$", u).group(1)),
         reverse=True)
+    # 5.6.7: không có bài chưa thấy không còn đồng nghĩa Tạp chí
+    # biến mất khỏi kho. Kiểm thêm tối đa 12 bài mới nhất đã biết
+    # để giữ mục trọng yếu gần nhất; chúng là nền/lưu trữ im lặng,
+    # không badge, không gọi là mới đăng.
+    archive_urls = []
+    if len(unseen) < 12:
+        known_listed = [u for u in listed if u not in unseen]
+        known_listed.sort(
+            key=lambda u: int(
+                re.search(r"-(\d+)\.html$", u).group(1)),
+            reverse=True)
+        archive_urls = known_listed[:12 - len(unseen)]
+    fetch_urls = unseen[:SCAN_MAX_FETCH] + archive_urls
     fetched = []
     with ThreadPoolExecutor(max_workers=6) as pool:
         futures = {
             pool.submit(article_meta, url, listed.get(url, "")): url
-            for url in unseen[:SCAN_MAX_FETCH]
+            for url in fetch_urls
         }
         for future in futures:
             try:
@@ -3254,7 +3639,9 @@ def scan_new_articles(data: dict, now: str) -> tuple:
                     if cand > prev_latest_date:
                         prev_latest_date = cand
     fetched = classify_scan_articles(fetched, baseline, prev_latest_date)
-    pending_after = max(0, len(unseen) - len(fetched))
+    unseen_set = set(unseen)
+    fetched_unseen = sum(1 for a in fetched if a["url"] in unseen_set)
+    pending_after = max(0, len(unseen) - fetched_unseen)
     # Nền hoàn tất khi không còn bài chưa ghi nhận sau lượt này;
     # bài của chính lượt nền vẫn im lặng, lượt sau mới tính mới.
     baseline_complete = pending_after == 0
@@ -3395,12 +3782,14 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "excerpt": a.get("excerpt", ""),
         "original_excerpt": a.get("original_excerpt", ""),
         "original_lang": "vi",
-        "detected_at": now, "baseline": baseline,
+        "detected_at": now,
+        "baseline": baseline or not a.get("is_new_publication"),
         "relevance_score": a.get("relevance_score"),
         "relevance_priority": a.get("relevance_priority"),
         "relevance_reason": a.get("relevance_reason"),
         "primary_topic": a.get("primary_topic"),
-        "is_new_publication": True, "silent_backfill": False,
+        "is_new_publication": bool(a.get("is_new_publication")),
+        "silent_backfill": not bool(a.get("is_new_publication")),
         "source_id": "tapchinganhang",
         "source_name": "Tạp chí Ngân hàng", "source_tier": 2,
         "agency": "Tạp chí Ngân hàng (NHNN)",
@@ -3408,13 +3797,14 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "law_status": law_status_of(a, {"id": "tapchinganhang"}),
         "effective_date": "", "comments_close": "",
         "spread_sources": [], "dup_count": 0,
-    } for a in matched_new[:20]] + multi_new[:30]
+    } for a in matched[:20]] + multi_new[:30]
     # Kho cũ thanh lọc qua cổng sự kiện (5.6.5): chỉ mục/menu và
     # mục cũ không mốc tương lai rời kho, không tích lũy rác.
     prev_recent, clean_stats = clean_recent_articles_with_stats(
         prev_scan.get("recent_articles") or [], now)
     recent_articles = merge_scan_recent(
-        prev_recent, fresh_report + multi_matched[:45])
+        prev_recent,
+        select_recent_fresh(multi_matched, fresh_report))
     failed_sources = [x["name"] for x in multi_statuses if not x["ok"]]
     direct_text = (
         f" Fed trực tiếp lỗi: {fed_direct.get('error') or 'không rõ'} "
@@ -3439,6 +3829,55 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         if a["cluster_id"]:
             cluster_attached[a["cluster_id"]] = (
                 cluster_attached.get(a["cluster_id"], 0) + 1)
+    tapchi_checked = len(fetched)
+    tapchi_unread = sum(
+        1 for a in fetched
+        if a.get("criteria") and not a.get("ceremonial")
+        and a.get("relevance_score", 0) >= RELEVANCE_MAIN_MIN
+        and not article_clean_fact(a))
+    tapchi_ceremonial = sum(
+        1 for a in fetched if a.get("ceremonial"))
+    tapchi_low = max(
+        0, tapchi_checked - len(matched) - tapchi_unread
+        - tapchi_ceremonial)
+    tapchi_latest_matched = max(
+        matched, key=lambda a: a.get("date") or "", default={})
+    tapchi_status = {
+        "id": "tapchinganhang", "name": "Tạp chí Ngân hàng",
+        "tier": 2, "axis": "expectation",
+        "url": "https://tapchinganhang.gov.vn/",
+        "ok": pages_ok > 0,
+        "error": "; ".join(page_errors[:2]) or None,
+        "listed": len(listed), "matched": len(matched),
+        "matched_before_dedupe": len(matched),
+        "new_count": len(matched_new), "baseline": baseline,
+        "latest_date": latest.get("date") or None,
+        "latest_title": latest.get("title") or None,
+        "latest_matched_date":
+            tapchi_latest_matched.get("date") or None,
+        "latest_matched_title":
+            tapchi_latest_matched.get("title") or None,
+        "axis_counts": {
+            axis: sum(1 for a in fresh_report
+                      if a.get("source_id") == "tapchinganhang"
+                      and a.get("axis") == axis)
+            for axis in ("data", "policy", "expectation")},
+        "filtered": max(0, len(listed) - len(matched)),
+        "filtered_unread_clean": tapchi_unread,
+        "filtered_index": 0, "filtered_old": 0,
+        "filtered_ceremonial": tapchi_ceremonial,
+        "filtered_low_relevance": tapchi_low,
+        "capped_out": max(0, len(matched) - 20),
+        "duplicates_merged": 0,
+        "retained_in_store": 0,
+        "retained_axis_counts": {
+            "data": 0, "policy": 0, "expectation": 0},
+        "archive_checked": len(archive_urls),
+        "checked_articles": tapchi_checked,
+    }
+    multi_statuses = annotate_source_retention(
+        multi_statuses, recent_articles)
+    annotate_source_retention([tapchi_status], recent_articles)
     data["scan"] = {
         "checked_at": now,
         "source": "tapchinganhang.gov.vn",
@@ -3466,18 +3905,9 @@ def scan_new_articles(data: dict, now: str) -> tuple:
             len(multi_matched) + len(matched_new),
             recent_articles, clean_stats),
         "relevance_version": 2,
-        "scan_version": 7,
+        "scan_version": 8,
         "fed_direct": fed_direct,
-        "sources": multi_statuses + [{
-            "id": "tapchinganhang", "name": "Tạp chí Ngân hàng",
-            "tier": 2, "axis": "expectation",
-            "url": "https://tapchinganhang.gov.vn/",
-            "ok": pages_ok > 0,
-            "error": "; ".join(page_errors[:2]) or None,
-            "listed": len(listed), "matched": len(matched),
-            "new_count": len(matched_new), "baseline": baseline,
-            "latest_date": latest.get("date") or None,
-        }],
+        "sources": multi_statuses + [tapchi_status],
         "unscanned_sources": unscanned,
         "sources_ok": sum(1 for x in multi_statuses if x["ok"])
         + (1 if pages_ok > 0 else 0),
