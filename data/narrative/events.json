@@ -273,11 +273,11 @@
      "change": "Bài sớm nhất trong cụm đo được: đóng khung vị thế, chưa lộ trình kỹ thuật.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, đọc ẩn ý.",
      "limit": "Là bài sớm nhất trong 7 bài đã đo, không khẳng định là bài đầu tiên toàn internet.",
-     "sha256": "c9a77de8d707e137ade006b3bfdc55c24cabf97ae6a0cb64404f10d3b41095ff",
+     "sha256": "f75c00f50d268467a49ad5d9b45db510523080a6d472356534cdf2eb361da90f",
      "seen_title": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu",
-     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ bảy 26/12/2026 15:08 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thàn",
+     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ bảy 26/12/2026 19:01 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thàn",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T08:08:45.902359+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "analysis",
@@ -289,11 +289,11 @@
      "change": "Thêm lộ trình 3 giai đoạn và điều kiện rủi ro — phần quyết định tốc độ tiền thật.",
      "reliability": "Tầng 2 — phân tích chuyên môn, không phải văn bản điều hành.",
      "limit": "Lộ trình là đề xuất của tác giả, chưa phải cam kết chính thức có mốc pháp lý.",
-     "sha256": "99485c1d9ae53816fde4eba82b02708abba5a9775cee754158b4ad31bb6e58a7",
+     "sha256": "71da63d555f4a0f47e1e466f717cb214ead1fce84d210ac63ed835a56241a30e",
      "seen_title": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam",
-     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam Thứ bảy 26/12/2026 15:06 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng H",
+     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam Thứ bảy 26/12/2026 19:01 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng H",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T08:08:45.902359+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "repost",
@@ -325,11 +325,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động Thứ bảy 26/12/2026 09:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ",
-     "sha256": "d95008a60a306a1d460d6e7913f55ed0214618a974eff596699ada74f2b73de0",
+     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động Thứ bảy 26/12/2026 19:01 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ",
+     "sha256": "bff6d493b032c41647890df5d165d23aa924c3a68a73844f12dc2d52d9f1c72b",
      "seen_title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T03:03:33.641221+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -341,11 +341,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới Thứ bảy 26/12/2026 10:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân",
-     "sha256": "e0384f5832ec4b2a05ff730c26cb2b85bd08bcff4c51ecdd28f6ccd5cc65ac53",
+     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới Thứ bảy 26/12/2026 19:01 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân",
+     "sha256": "10e8db1e881f9a47a445c37161e215c717735c8721dc27ce0713b67ac4e40262",
      "seen_title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T03:03:33.641221+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -357,11 +357,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam Thứ bảy 26/12/2026 15:08 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàn",
-     "sha256": "37e12cfcb83a2ea85b2b53831f654d35df29b447154cd58607476e54f3f33a5e",
+     "excerpt": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam Thứ bảy 26/12/2026 19:01 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiệ",
+     "sha256": "50dc5c6a3e22c5a4fbbb232e92859759d63635f1522c706498fd5df7a6f72044",
      "seen_title": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T08:08:45.902359+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -373,11 +373,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam Thứ bảy 26/12/2026 09:38 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng ",
-     "sha256": "af6368a7ee8688309abfedd30afb53fd891e5c64ad76d406732c790a14df8eb6",
+     "excerpt": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam Thứ bảy 26/12/2026 19:01 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng ",
+     "sha256": "3240eda983412dd98832559f27364956797f4e08949b775ae3efeefa2d7f73e1",
      "seen_title": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T02:38:03.715859+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -389,11 +389,11 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế Thứ bảy 26/12/2026 15:09 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Ho",
-     "sha256": "155bf2782047a867e0d21e779053fd65a71c8fb69c93ef72e6acc0698d5c93d2",
+     "excerpt": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế Thứ bảy 26/12/2026 19:01 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Ho",
+     "sha256": "a9eb1f66351279b5640bf108a66dbabe560630590714924295fe07bc18d10488",
      "seen_title": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T08:08:45.902359+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -405,11 +405,11 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Hoạt động ngân hàng tại các Trung tâm tài chính quốc tế và hàm ý chính sách đối với Việt Nam Thứ bảy 26/12/2026 15:09 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ",
-     "sha256": "1485c67a085a83d342d58b9f85a38651363c55f36a32e615110c5850af430480",
+     "excerpt": "Hoạt động ngân hàng tại các Trung tâm tài chính quốc tế và hàm ý chính sách đối với Việt Nam Thứ bảy 26/12/2026 19:01 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ",
+     "sha256": "fc3acfd4bfa83ae9c562674bd0ac32c31747d5a0b940d043384499e4c616a20e",
      "seen_title": "Hoạt động ngân hàng tại các Trung tâm tài chính quốc tế và hàm ý chính sách đối với Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T08:08:45.902359+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -559,11 +559,11 @@
      "change": "Thêm ràng buộc cứng: tỷ giá là giới hạn của bơm tín dụng.",
      "reliability": "Tầng 2 — nghiên cứu học thuật trên tạp chí ngành.",
      "limit": "Hệ số truyền dẫn là ước lượng nghiên cứu, không phải số điều hành.",
-     "sha256": "6124e3d3003369db6ad6abcaf8511fd64ebb2bd95f0338fff0716e1317133bf8",
+     "sha256": "8f31cb5c23520d81c08a9278d9af14a5f45d2d8963df0afa392cc5e40501b6c5",
      "seen_title": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách",
-     "excerpt": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng K",
+     "excerpt": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng K",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "repost",
@@ -595,11 +595,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng H",
-     "sha256": "06533f09fa1debbf8bcaa5940b82d855e4581556d5e713b322e5f9dd0317363e",
+     "excerpt": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng H",
+     "sha256": "95ee76102a0fb12162eee17d532f0cc9f7abfc4443aae544834ab4e4c9e3ae83",
      "seen_title": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -611,11 +611,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hà",
-     "sha256": "979d8eb0944bb91f6b21f356ca623cb7b83dd0d1524307dac1d789afc4bab968",
+     "excerpt": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hà",
+     "sha256": "cd013685e80b9f0397475d969bc0278fc882bcc23156e6c6ef9ed41ac503ef5c",
      "seen_title": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -627,11 +627,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự ki",
-     "sha256": "ae59cfb2d6c6744e2353057fa73bc99dc273ec8f620f08744f2dfb3381bd9965",
+     "excerpt": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hà",
+     "sha256": "ee21538e0a03d3d4f512f47a78eeb8f65db706cce0838c3acc85460d64febf70",
      "seen_title": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -643,11 +643,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng",
-     "sha256": "7b6e7b09ca841f47807bf5a0e46d4a73c32c3deac9d7334ae29dbe3bb24c64a6",
+     "excerpt": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng Thứ bảy 26/12/2026 18:57 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng",
+     "sha256": "06c953caf3d6f292ae51347b103fc45cd28aa3734017db672418acd1a11e3586",
      "seen_title": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -659,11 +659,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Hoàn thiện cơ chế tài chính xanh, tín dụng xanh cho bảo tồn và phát triển bền vững Di sản thế giới Tràng An: Cách tiếp cận dựa trên sức chịu tải môi trường Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ng",
-     "sha256": "45a1e836e439c5f509b518afd27d6252199037b80e0211adf7d60569bdaec132",
+     "excerpt": "Hoàn thiện cơ chế tài chính xanh, tín dụng xanh cho bảo tồn và phát triển bền vững Di sản thế giới Tràng An: Cách tiếp cận dựa trên sức chịu tải môi trường Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu",
+     "sha256": "57f1a1725191f3ac6450e3a17ac1e1603fd3a6b9f7228f163a54396c2f406319",
      "seen_title": "Hoàn thiện cơ chế tài chính xanh, tín dụng xanh cho bảo tồn và phát triển bền vững Di sản thế giới Tràng An: Cách tiếp cận dựa trên sức chịu tải môi trường",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -675,11 +675,11 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Kinh tế Việt Nam 2025: Thành tựu bứt phá trên nền tảng điều hành chính sách tiền tệ linh hoạt, nhạy bén Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng",
-     "sha256": "a4551041b68e74d8e6eb63b8cc547ccec2c3c0000437efa8b5eb8b21e90cde88",
+     "excerpt": "Kinh tế Việt Nam 2025: Thành tựu bứt phá trên nền tảng điều hành chính sách tiền tệ linh hoạt, nhạy bén Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng",
+     "sha256": "92d947f1c4bfc46aad88e1cb77e8ae2d80918463cdb77d676778d21464ea5aea",
      "seen_title": "Kinh tế Việt Nam 2025: Thành tựu bứt phá trên nền tảng điều hành chính sách tiền tệ linh hoạt, nhạy bén",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -691,11 +691,11 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Rủi ro tín dụng trong dữ liệu bảng tại các ngân hàng Việt Nam: Tiếp cận FEM với sai số chuẩn Driscoll-Kraay, GMM và dự báo Monte-Carlo Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện",
-     "sha256": "43e068ef1c8e5af8c58d3f657777ef0791f41a9d5923ac4021239b4dc10073cb",
+     "excerpt": "Rủi ro tín dụng trong dữ liệu bảng tại các ngân hàng Việt Nam: Tiếp cận FEM với sai số chuẩn Driscoll-Kraay, GMM và dự báo Monte-Carlo Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng",
+     "sha256": "67e6889f7655532e2e707590a117bc7ecff530b36bf04e6f208a3091e2ac760e",
      "seen_title": "Rủi ro tín dụng trong dữ liệu bảng tại các ngân hàng Việt Nam: Tiếp cận FEM với sai số chuẩn Driscoll-Kraay, GMM và dự báo Monte-Carlo",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -707,11 +707,11 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Tác động của yếu tố tâm lý và nhân khẩu học đến rủi ro thanh toán thẻ tín dụng Thứ bảy 26/12/2026 16:59 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ n",
-     "sha256": "f3ac2f8cc2e2f8736e49dc7e8f72fd55a399416de7399f98a340f9cd13f04669",
+     "excerpt": "Tác động của yếu tố tâm lý và nhân khẩu học đến rủi ro thanh toán thẻ tín dụng Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ n",
+     "sha256": "13be563c206e73853701877ae5fc7f636eda86116b05f57a81de53c83b2c6025",
      "seen_title": "Tác động của yếu tố tâm lý và nhân khẩu học đến rủi ro thanh toán thẻ tín dụng",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     }
    ]
   },
@@ -787,11 +787,11 @@
      "change": "Bài sớm nhất trong cụm: gọi mô hình Việt Nam là sandbox phạm vi hẹp so với Anh, Singapore, Thụy Sĩ, UAE.",
      "reliability": "Tầng 2 — thăm dò khung pháp lý.",
      "limit": "So sánh quốc tế là nhận định tác giả, không phải quyết định cấp phép.",
-     "sha256": "c2947e2332cbc450af2c7ee83bce98f30b87726594e001a6c7e39515b60d545c",
+     "sha256": "16169973caf2774ce375b0fe97702b496b775b4d7678b6818cfa879d0787b550",
      "seen_title": "Cơ chế thử nghiệm có kiểm soát cho tài sản kỹ thuật số: Kinh nghiệm quốc tế và hàm ý chính sách",
-     "excerpt": "Cơ chế thử nghiệm có kiểm soát cho tài sản kỹ thuật số: Kinh nghiệm quốc tế và hàm ý chính sách Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt độ",
+     "excerpt": "Cơ chế thử nghiệm có kiểm soát cho tài sản kỹ thuật số: Kinh nghiệm quốc tế và hàm ý chính sách Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt độ",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "analysis",
@@ -803,11 +803,11 @@
      "change": "Thêm góc cửa sau tỷ giá: stablecoin neo USD là vấn đề dự trữ/chủ quyền tiền tệ.",
      "reliability": "Tầng 2 — nghiên cứu so sánh luật.",
      "limit": "Bài ghi rõ chưa có thống kê chính thức về dùng stablecoin trong nước.",
-     "sha256": "b2ff34a5d0330076f50aa80cb21b196ff7cadbda96d4c93bf1d1fa777cced181",
+     "sha256": "5dab94d1e52436a8ba93a66bb4a95c6d3f5fffeb46327daa0fd8ecdf2f61b517",
      "seen_title": "So sánh các quy định của Hoa Kỳ và Liên minh châu Âu đối với stablecoin neo tiền pháp định: Một số kinh nghiệm cho Việt Nam",
-     "excerpt": "So sánh các quy định của Hoa Kỳ và Liên minh châu Âu đối với stablecoin neo tiền pháp định: Một số kinh nghiệm cho Việt Nam Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách",
+     "excerpt": "So sánh các quy định của Hoa Kỳ và Liên minh châu Âu đối với stablecoin neo tiền pháp định: Một số kinh nghiệm cho Việt Nam Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "repost",
@@ -845,11 +845,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự ki",
-     "sha256": "b741406cc7dce02a4e848d476cf95e58bb24bbe68587815fe092b8a90e13df04",
+     "excerpt": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hà",
+     "sha256": "616197d20e46ca3bac6cdb250f02ad9b2d0a140c689eb5fe616cb0344f42878a",
      "seen_title": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -861,11 +861,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Tiếp nhận tiền mã hóa và nhân tố tác động: Góc nhìn từ chỉ số sẵn sàng mạng lưới Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ",
-     "sha256": "9e5ffceaa2e328ac5090a3c449af7ef95bb3fd10c52a62fded811f8e6e8b9603",
+     "excerpt": "Tiếp nhận tiền mã hóa và nhân tố tác động: Góc nhìn từ chỉ số sẵn sàng mạng lưới Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ",
+     "sha256": "da328f6956fd8b32dc53a7d5bb00e5b6a8dd6ba2c8ad4b4a3133bab3ef0af84c",
      "seen_title": "Tiếp nhận tiền mã hóa và nhân tố tác động: Góc nhìn từ chỉ số sẵn sàng mạng lưới",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     }
    ]
   },
@@ -929,11 +929,11 @@
      "change": "Định lượng đánh đổi tăng trưởng–ổn định, tự khóa bằng ngôn ngữ ngưỡng/thận trọng.",
      "reliability": "Tầng 2 — nghiên cứu trong hệ thống ngân hàng.",
      "limit": "Ngưỡng tối ưu là kết quả mô hình, không phải mục tiêu chính sách công bố.",
-     "sha256": "c6c6ff7dafc2b5a5e9d07ed0880c8c36727f6f39e45cd15f9cf3d13acd30c331",
+     "sha256": "07da485fc6708ca0f23fd102157533829545ab895fae80d3e9bb58b3ef91ed1f",
      "seen_title": "Tác động của tự do hóa cán cân tài chính đến tăng trưởng kinh tế và ổn định tài chính: Hàm ý chính sách cho Việt Nam",
-     "excerpt": "Tác động của tự do hóa cán cân tài chính đến tăng trưởng kinh tế và ổn định tài chính: Hàm ý chính sách cho Việt Nam Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt đ",
+     "excerpt": "Tác động của tự do hóa cán cân tài chính đến tăng trưởng kinh tế và ổn định tài chính: Hàm ý chính sách cho Việt Nam Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt đ",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "analysis",
@@ -945,11 +945,11 @@
      "change": "Thêm bài học rủi ro sau 32 ngày, cùng nhóm tác giả — cấu trúc chuẩn bị chính sách hoặc sản lượng đề tài.",
      "reliability": "Tầng 2 — cùng nguồn, không phải xác nhận độc lập.",
      "limit": "Hai bài cùng nhóm không tính là hai nguồn độc lập.",
-     "sha256": "29c980446185b979b2a4b8a993bef6493cf5cac31e5483e4e38b5d248705de3f",
+     "sha256": "5544ca34a6a6cea7a46fae8eaa8f7f93900f25bfb22f66acee245c93e535a97a",
      "seen_title": "Kinh nghiệm quốc tế về tự do hóa cán cân tài chính và bài học cho các nền kinh tế đang phát triển",
-     "excerpt": "Kinh nghiệm quốc tế về tự do hóa cán cân tài chính và bài học cho các nền kinh tế đang phát triển Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt ",
+     "excerpt": "Kinh nghiệm quốc tế về tự do hóa cán cân tài chính và bài học cho các nền kinh tế đang phát triển Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt ",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "repost",
@@ -1039,11 +1039,11 @@
      "change": "Tổng quan cấu trúc, không số mới làm đổi đèn.",
      "reliability": "Tầng 2 — bối cảnh.",
      "limit": "Không gắn mốc chính sách Việt Nam cụ thể.",
-     "sha256": "2f05d450e6ed17a5112b6053279845e2fc58a3f41bc484fea4a2bf0b2aca336e",
+     "sha256": "64fa95aa1d1a4d002e4a223f1b1320843507fd7600efa8a35f4be47ad319d789",
      "seen_title": "Sự dịch chuyển cơ cấu đầu tư của các quỹ hưu trí toàn cầu và tác động đối với thị trường nợ thế giới",
-     "excerpt": "Sự dịch chuyển cơ cấu đầu tư của các quỹ hưu trí toàn cầu và tác động đối với thị trường nợ thế giới Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Ho",
+     "excerpt": "Sự dịch chuyển cơ cấu đầu tư của các quỹ hưu trí toàn cầu và tác động đối với thị trường nợ thế giới Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Ho",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "analysis",
@@ -1055,11 +1055,11 @@
      "change": "Khác tác giả, khác khung với bài quỹ hưu trí — chưa thành narrative.",
      "reliability": "Tầng 2 — bối cảnh.",
      "limit": "A thấp: 2 bài rời không đủ dấu hiệu điều hướng.",
-     "sha256": "20416f62f4efbf4ce4b17fe4475d62f0baa69a10a38317863a82d9d5f4960ead",
+     "sha256": "15f90b9e9bc16dd618b0860cf70fa930a51a1d4328aa0f1a1d57342017f787c2",
      "seen_title": "Tác động của bất ổn địa chính trị đến sự ổn định của hệ thống ngân hàng và vai trò của các chính sách vĩ mô",
-     "excerpt": "Tác động của bất ổn địa chính trị đến sự ổn định của hệ thống ngân hàng và vai trò của các chính sách vĩ mô Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân ",
+     "excerpt": "Tác động của bất ổn địa chính trị đến sự ổn định của hệ thống ngân hàng và vai trò của các chính sách vĩ mô Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân ",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "unknown",
@@ -1081,11 +1081,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm th",
-     "sha256": "23b1bcc4a2717f7fb955de176b1cf9fdfa7b98e9aee1abe8177338beb8d4db59",
+     "excerpt": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam Thứ bảy 26/12/2026 18:58 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm th",
+     "sha256": "f4e47317304174f664c548c8cc8dbc31c8c58a8002ee007f5031d60363f2c7b3",
      "seen_title": "Một số vấn đề pháp lý về thanh toán bằng thẻ ngân hàng ở Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     },
     {
      "stage": "scan",
@@ -1097,19 +1097,19 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Từ hệ thống thanh toán truyền thống đến tài sản kỹ thuật số: Cách tiếp cận từ Đạo luật về Hiện đại hóa hệ thống thanh toán năm 2025 của Úc Thứ bảy 26/12/2026 17:00 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự ",
-     "sha256": "ff20bd7b46ccdcd0e50bdd1effce821a683f9bb7e4b346d83788c3597ebe44dc",
+     "excerpt": "Từ hệ thống thanh toán truyền thống đến tài sản kỹ thuật số: Cách tiếp cận từ Đạo luật về Hiện đại hóa hệ thống thanh toán năm 2025 của Úc Thứ bảy 26/12/2026 19:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân ",
+     "sha256": "1d4c1aa0f88b11d9a6a610c399afa9e23fd1b6a9256e217b3ecc3ec0799aafe4",
      "seen_title": "Từ hệ thống thanh toán truyền thống đến tài sản kỹ thuật số: Cách tiếp cận từ Đạo luật về Hiện đại hóa hệ thống thanh toán năm 2025 của Úc",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
     }
    ]
   }
  ],
- "generated_at": "2026-12-26T09:59:12.231080+00:00",
+ "generated_at": "2026-12-26T12:01:35.719510+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+ "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
  "scan_seen_urls": [
   "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
   "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
@@ -1230,7 +1230,7 @@
   "https://tapchinganhang.gov.vn/tac-dong-cua-bat-on-dia-chinh-tri-den-su-on-dinh-cua-he-thong-ngan-hang-va-vai-tro-cua-cac-chinh-sach-vi-mo-17641.html"
  ],
  "scan": {
-  "checked_at": "2026-12-26T09:59:12.231080+00:00",
+  "checked_at": "2026-12-26T12:01:35.719510+00:00",
   "source": "tapchinganhang.gov.vn",
   "pages_ok": 9,
   "pages_total": 9,
@@ -1265,7 +1265,7 @@
     "excerpt": "Việc hình thành Trung tâm tài chính quốc tế (IFC) mở ra cơ hội để Việt Nam thu hút dòng vốn toàn cầu, nâng cao năng lực cạnh tranh tài chính khu vực, đồng thời đòi hỏi những đột phá về thể chế, hạ tầng, địa kinh tế và nguồn nhân lực chất lượng cao.",
     "original_excerpt": "Ngày 28/8/2026, Tổng Bí thư, Chủ tịch nước Tô Lâm ký ban hành Nghị quyết số 27-NQ/TW của Bộ Chính trị về phát triển các vùng và tổ chức không gian phát triển quốc gia trong giai đoạn mới. Đây không chỉ là một văn bản pháp lý thông thường, mà là một tuyên bố chiến lược về tham vọng và bước chuyển mình của Việt Nam trong kỷ nguyên mới. Nghị quyết đã xác định rõ tầm nhìn đến năm 2030: Vùng Đông Nam Bộ là vùng động lực tăng trưởng lớn nhất cả nước, trung tâm công nghiệp công nghệ cao và logistics quốc tế. Trong đó, Thành phố Hồ Chí Minh đóng vai trò là \"đô thị đặc biệt văn minh, hiện đại, IFC, cực tăng trưởng của vùng, giữ vai trò đầu tàu, dẫn dắt, lan tỏa\". Điều này không chỉ khẳng định vị thế của Thành phố Hồ Chí Minh mà còn đặt ra nhiệm vụ cấp bách: Làm thế nào để xây dựng thành công IFC tại Việt Nam (VIFC) giữa bối cảnh nền kinh tế toàn cầu đang trải qua những biến động sâu sắc chưa từng có tiền lệ, được định hình bởi căng thẳng địa chính trị leo thang, sự đứt gãy dai dẳng của các chuỗi cung ứng truyền thống và quá trình tái cấu trúc mạnh mẽ của dòng vốn quốc tế? VIFC được kỳ vọng là bệ phóng cho nền kinh tế, hướng đến mục tiêu tăng trưởng hai con số, thu hút dòng vốn đầu tư ước tính lên tới 1,5 nghìn tỉ USD cho các dự án hạ tầng và phát triển trọng điểm (Thời báo Ngân hàng, 2026). Đây không phải tham vọng trở thành \"thiên đường tài chính\" cho giới siêu giàu như Dubai hay Singapore, mà hướng đến mô hình một cửa ngõ hiệu quả để dẫn dòng vốn quốc tế vào phục vụ tăng trưởng kinh tế đất nước. Thời điểm hiện tại được đánh giá là cơ hội \"có một không hai\" cho Thành phố Hồ Chí Minh, khi ba yếu tố then chốt hội tụ: Sự quan tâm và định hướng mạnh mẽ từ Trung ương; khung pháp lý đột phá và vị thế địa - kinh tế ngày càng được củng cố. Cột mốc quan trọng nhất là Luật Phát triển đô thị (Luật số 18/2026/QH16), có hiệu lực từ ngày 01/10/2026, xác lập các cơ chế, chính sách đặc thù, vượt trội dành riêng cho Thành phố Hồ Chí Minh với tư cách là một đô thị đặc biệt. Luật này không chỉ mở ra không gian pháp lý để thành lập khu thương mại tự do, khu kinh tế đặc biệt mà quan trọng nhất là củng cố nền tảng vững chắc cho VIFC - một hành lang pháp lý riêng biệt, nơi các giao dịch tài chính quốc tế có thể vận hành với sự thông thoáng chưa từng có. Không dừng lại ở các ưu đãi tài chính, VIFC đã có những bước tiến vượt bậc về thể chế tư pháp - yếu tố được xem là \"xương sống\" của bất k",
     "original_lang": "vi",
-    "detected_at": "2026-12-26T09:59:12.231080+00:00",
+    "detected_at": "2026-12-26T12:01:35.719510+00:00",
     "baseline": true,
     "relevance_score": 50,
     "relevance_priority": "watch",
@@ -1420,7 +1420,8 @@
     "silent_backfill": true,
     "spread_sources": [],
     "spread_nodes": [],
-    "dup_count": 0
+    "dup_count": 0,
+    "spread_titles": []
    },
    {
     "title": "Văn bản hợp nhất số 123/2026/VBHN-NĐ-NHNN hợp nhất Nghị định Quy định về thanh toán không dùng tiền mặt",
@@ -1572,7 +1573,8 @@
     "silent_backfill": true,
     "spread_sources": [],
     "spread_nodes": [],
-    "dup_count": 0
+    "dup_count": 0,
+    "spread_titles": []
    },
    {
     "title": "Từ 1/1/2027, nhiều hàng hóa, dịch vụ nào trở lại thuế VAT 10%",
@@ -1601,7 +1603,8 @@
     "silent_backfill": true,
     "spread_sources": [],
     "spread_nodes": [],
-    "dup_count": 0
+    "dup_count": 0,
+    "spread_titles": []
    },
    {
     "title": "Gỡ tạm hoãn xuất cảnh do nợ thuế: Hiểu thế nào về thời hạn 180 ngày và mốc 30/6/2028?",
@@ -1661,38 +1664,6 @@
     "spread_sources": [],
     "spread_nodes": [],
     "dup_count": 0,
-    "spread_titles": []
-   },
-   {
-    "title": "VIFC DN từ hoàn thiện thể chế đến thu hút dòng vốn",
-    "date": "2026-12-25",
-    "url": "https://thoibaonganhang.vn/vifc-dn-tu-hoan-thien-the-che-den-thu-hut-dong-von-192692.html",
-    "criteria": [
-     "Trung tâm tài chính quốc tế"
-    ],
-    "cluster_id": "ifc",
-    "excerpt": "Trung tâm phấn đấu đưa một Sở giao dịch hàng hóa vào hoạt động trong quý III/2027, đạt quy mô vốn giao dịch, thanh toán và huy động tối thiểu 500 triệu USD.",
-    "original_excerpt": "Một trong những dấu mốc đáng chú ý của VIFC-DN là lễ trao chứng nhận thành viên và công bố sản phẩm tổ chức ngày 28/11/2026. Nếu được vận hành hiệu quả, SCF Hub có thể bổ sung kênh tài trợ vốn lưu động bên cạnh tín dụng ngân hàng truyền thống, tăng khả năng kết nối doanh nghiệp Việt Nam với chuỗi cung ứng quốc tế. Tại tọa đàm phát triển tài chính chuỗi cung ứng ở VIFC-DN mới đây, ở góc độ chuyên gia, bà Phạm Thị Thanh Huyền, Trưởng Chương trình phát triển cơ sở hạ tầng tài chính Việt Nam và Campuchia, Tổ chức Tài chính quốc tế (IFC), Đà Nẵng có lợi thế khi định vị phát triển tài trợ chuỗi cung ứng, tài chính xanh và tài chính đổi mới sáng tạo, gắn với hạ tầng logistics và Khu thương mại tự do. Ông Vinh cho rằng cần xem Trung tâm như một đòn bẩy của nền kinh tế địa phương, khu vực và toàn cầu, nơi những quyết định tài chính có khả năng lan tỏa rộng hơn đến các hoạt động kinh tế. Các lĩnh vực như logistics, cảng biển, thương mại quốc tế, năng lượng, du lịch, công nghiệp công nghệ cao và tài chính xanh có thể trở thành những không gian ứng dụng sản phẩm tài chính mới. Trung tâm phấn đấu đưa một Sở giao dịch hàng hóa vào hoạt động trong quý III/2027, đạt quy mô vốn giao dịch, thanh toán và huy động tối thiểu 500 triệu USD.",
-    "original_lang": "vi",
-    "relevance_score": 34,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Trung tâm tài chính quốc tế",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "expectation",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-25T12:10:58.209328+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0,
-    "spread_nodes": [],
     "spread_titles": []
    },
    {
@@ -1777,6 +1748,36 @@
     "source_tier": 2,
     "agency": "Thời báo Ngân hàng",
     "axis": "policy",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-26T08:08:45.902359+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "spread_nodes": [],
+    "dup_count": 0,
+    "spread_titles": []
+   },
+   {
+    "title": "Nhật Bản lập dự toán ngân sách kỷ lục giữa sức ép lãi suất gia tăng",
+    "date": "2026-12-26",
+    "url": "https://thoibaonganhang.vn/nhat-ban-lap-du-toan-ngan-sach-ky-luc-giua-suc-ep-lai-suat-gia-tang-192704.html",
+    "criteria": [],
+    "cluster_id": "",
+    "excerpt": "Chi phí trả nợ dự kiến đạt mức kỷ lục 34,7 nghìn tỷ yên (bao gồm cả trả nợ gốc và lãi) trong năm tài khóa 2027, tăng từ mức 31,3 nghìn tỷ yên trong năm tài khóa hiện tại, trên cơ sở giả định lãi suất dùng để lập dự toán chi phí trả nợ ở mức 3,9%.",
+    "original_excerpt": "Trên thị trường, đồng USD giảm nhẹ so với yên trong ngày 25/12. Theo Bộ Tài chính Nhật Bản, tổng chi tăng 29,35 nghìn tỷ yên, tương đương 24%, so với dự toán đầu tài khóa 2026. Điểm tựa chính là nguồn thu thuế dự kiến đạt 99,8 nghìn tỷ yên trong tài khóa 2027, tăng từ mức ước tính 94,1 nghìn tỷ yên của tài khóa hiện tại. Mức tăng này phản ánh đà tăng trưởng kinh tế danh nghĩa mạnh hơn, trong đó lạm phát, lợi nhuận doanh nghiệp khả quan và sự tăng điểm của thị trường chứng khoán góp phần thúc đẩy nguồn thu thuế, đặc biệt là thuế thu nhập doanh nghiệp và thuế đối với lãi vốn. “Dự báo này dựa trên giả định rằng đà tăng trưởng mạnh của nguồn thu thuế trong những năm gần đây sẽ tiếp tục được duy trì”, ông Koji Hamada, chuyên gia kinh tế cấp cao tại Daiwa Securities, nhận định trong một báo cáo, đồng thời đánh giá đây là “một dự báo khá lạc quan”. Bộ trưởng Tài chính Satsuki Katayama cho rằng tình hình tài khóa chỉ có thể cải thiện bền vững khi nền kinh tế tăng trưởng ổn định trong môi trường lạm phát vừa phải. Bà nhấn mạnh: “Tôi hoàn toàn tin rằng sẽ không thể đạt được những con số ngân sách này nếu theo đuổi cách tiếp cận thắt lưng buộc bụng”. Mặc dù dự kiến chi tiêu tăng mạnh, Chính phủ Nhật Bản sẽ giới hạn lượng trái phiếu phát hành mới ở mức 39,5 nghìn tỷ yên, tương đương 26,1% tổng chi. Tuy nhiên, điều này cũng bộc lộ một điểm yếu cốt lõi: lạm phát hiện đang giúp gia tăng nguồn thu ngân sách, song giá cả và lãi suất tăng cuối cùng sẽ đẩy chi phí trả nợ, chi tiêu an sinh xã hội và các khoản chi cho những chương trình khác của Chính phủ lên cao. Chi phí trả nợ dự kiến đạt mức kỷ lục 34,7 nghìn tỷ yên (bao gồm cả trả nợ gốc và lãi) trong năm tài khóa 2027, tăng từ mức 31,3 nghìn tỷ yên trong năm tài khóa hiện tại, trên cơ sở giả định lãi suất dùng để lập dự toán chi phí trả nợ ở mức 3,9%. Tác động của lãi suất tăng thường đến chậm hơn lợi ích tăng thu thuế nhờ lạm phát. Nhưng khi nợ cũ đáo hạn và được tái cấp vốn với lợi suất cao hơn, chi phí ngân sách sẽ dần tăng lên, ngay cả khi chính phủ kiểm soát lượng vay mới. Theo ước tính được Bộ Tài chính Nhật Bản đưa ra vào tháng 2/2026, chi phí trả nợ hằng năm có thể tăng từ 31,3 nghìn tỷ yên trong tài khóa 2026 lên 41,3 nghìn tỷ yên vào tài khóa 2029. Điều này cho thấy áp lực trả nợ ngày càng lớn có thể dần làm thu hẹp dư địa tài khóa có được từ việc nguồn thu thuế gia tăng. Theo quan chức này, khi mức tăng vượt trội",
+    "original_lang": "vi",
+    "relevance_score": 28,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
+    "primary_topic": "Thông tin",
+    "source_id": "thoibaonganhang",
+    "source_name": "Thời báo Ngân hàng",
+    "source_tier": 2,
+    "agency": "Thời báo Ngân hàng",
+    "axis": "data",
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
@@ -1958,36 +1959,6 @@
     "spread_sources": [],
     "dup_count": 0,
     "spread_nodes": [],
-    "spread_titles": []
-   },
-   {
-    "title": "Nhật Bản lập dự toán ngân sách kỷ lục giữa sức ép lãi suất gia tăng",
-    "date": "2026-12-26",
-    "url": "https://thoibaonganhang.vn/nhat-ban-lap-du-toan-ngan-sach-ky-luc-giua-suc-ep-lai-suat-gia-tang-192704.html",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Chi phí trả nợ dự kiến đạt mức kỷ lục 34,7 nghìn tỷ yên (bao gồm cả trả nợ gốc và lãi) trong năm tài khóa 2027, tăng từ mức 31,3 nghìn tỷ yên trong năm tài khóa hiện tại, trên cơ sở giả định lãi suất dùng để lập dự toán chi phí trả nợ ở mức 3,9%.",
-    "original_excerpt": "Trên thị trường, đồng USD giảm nhẹ so với yên trong ngày 25/12. Theo Bộ Tài chính Nhật Bản, tổng chi tăng 29,35 nghìn tỷ yên, tương đương 24%, so với dự toán đầu tài khóa 2026. Điểm tựa chính là nguồn thu thuế dự kiến đạt 99,8 nghìn tỷ yên trong tài khóa 2027, tăng từ mức ước tính 94,1 nghìn tỷ yên của tài khóa hiện tại. Mức tăng này phản ánh đà tăng trưởng kinh tế danh nghĩa mạnh hơn, trong đó lạm phát, lợi nhuận doanh nghiệp khả quan và sự tăng điểm của thị trường chứng khoán góp phần thúc đẩy nguồn thu thuế, đặc biệt là thuế thu nhập doanh nghiệp và thuế đối với lãi vốn. “Dự báo này dựa trên giả định rằng đà tăng trưởng mạnh của nguồn thu thuế trong những năm gần đây sẽ tiếp tục được duy trì”, ông Koji Hamada, chuyên gia kinh tế cấp cao tại Daiwa Securities, nhận định trong một báo cáo, đồng thời đánh giá đây là “một dự báo khá lạc quan”. Bộ trưởng Tài chính Satsuki Katayama cho rằng tình hình tài khóa chỉ có thể cải thiện bền vững khi nền kinh tế tăng trưởng ổn định trong môi trường lạm phát vừa phải. Bà nhấn mạnh: “Tôi hoàn toàn tin rằng sẽ không thể đạt được những con số ngân sách này nếu theo đuổi cách tiếp cận thắt lưng buộc bụng”. Mặc dù dự kiến chi tiêu tăng mạnh, Chính phủ Nhật Bản sẽ giới hạn lượng trái phiếu phát hành mới ở mức 39,5 nghìn tỷ yên, tương đương 26,1% tổng chi. Tuy nhiên, điều này cũng bộc lộ một điểm yếu cốt lõi: lạm phát hiện đang giúp gia tăng nguồn thu ngân sách, song giá cả và lãi suất tăng cuối cùng sẽ đẩy chi phí trả nợ, chi tiêu an sinh xã hội và các khoản chi cho những chương trình khác của Chính phủ lên cao. Chi phí trả nợ dự kiến đạt mức kỷ lục 34,7 nghìn tỷ yên (bao gồm cả trả nợ gốc và lãi) trong năm tài khóa 2027, tăng từ mức 31,3 nghìn tỷ yên trong năm tài khóa hiện tại, trên cơ sở giả định lãi suất dùng để lập dự toán chi phí trả nợ ở mức 3,9%. Tác động của lãi suất tăng thường đến chậm hơn lợi ích tăng thu thuế nhờ lạm phát. Nhưng khi nợ cũ đáo hạn và được tái cấp vốn với lợi suất cao hơn, chi phí ngân sách sẽ dần tăng lên, ngay cả khi chính phủ kiểm soát lượng vay mới. Theo ước tính được Bộ Tài chính Nhật Bản đưa ra vào tháng 2/2026, chi phí trả nợ hằng năm có thể tăng từ 31,3 nghìn tỷ yên trong tài khóa 2026 lên 41,3 nghìn tỷ yên vào tài khóa 2029. Điều này cho thấy áp lực trả nợ ngày càng lớn có thể dần làm thu hẹp dư địa tài khóa có được từ việc nguồn thu thuế gia tăng. Theo quan chức này, khi mức tăng vượt trội",
-    "original_lang": "vi",
-    "relevance_score": 28,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
-    "primary_topic": "Thông tin",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "data",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-26T08:08:45.902359+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "spread_nodes": [],
-    "dup_count": 0,
     "spread_titles": []
    },
    {
@@ -2258,6 +2229,36 @@
     "spread_sources": [],
     "dup_count": 0,
     "spread_nodes": [],
+    "spread_titles": []
+   },
+   {
+    "title": "ABBank Quy Nhơn chính thức khai trương đồng hành kiến tạo hạnh phúc trên vùng đất giàu tiềm năng Nam Trung Bộ – Tây Nguyên",
+    "date": "2026-12-26",
+    "url": "https://thoibaonganhang.vn/abbank-quy-nhon-chinh-thuc-khai-truong-dong-hanh-kien-tao-hanh-phuc-tren-vung-dat-giau-tiem-nang-nam-trung-bo-tay-nguyen-192700.html",
+    "criteria": [],
+    "cluster_id": "",
+    "excerpt": "Ngày 25 12 2026 tại Quy Nhơn tỉnh Gia Lai Ngân hàng TMCP An Bình ABBank chính thức khai trương Chi nhánh ABBank Quy Nhơn Sự kiện đánh dấu bước đi quan trọng tăng cường mạng lưới của ngân hàng tại khu vực Duyên hải Nam Trung Bộ và Tây Nguyên đồng thời thể hiện cam kết gắn bó lâu d",
+    "original_excerpt": "Ngày 25 12 2026 tại Quy Nhơn tỉnh Gia Lai Ngân hàng TMCP An Bình ABBank chính thức khai trương Chi nhánh ABBank Quy Nhơn Sự kiện đánh dấu bước đi quan trọng tăng cường mạng lưới của ngân hàng tại khu vực Duyên hải Nam Trung Bộ và Tây Nguyên đồng thời thể hiện cam kết gắn bó lâu d",
+    "original_lang": "vi",
+    "relevance_score": 28,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
+    "primary_topic": "Thông tin",
+    "source_id": "thoibaonganhang",
+    "source_name": "Thời báo Ngân hàng",
+    "source_tier": 2,
+    "agency": "Thời báo Ngân hàng",
+    "axis": "expectation",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-26T02:38:03.715859+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "spread_nodes": [],
+    "dup_count": 0,
     "spread_titles": []
    },
    {
@@ -2911,7 +2912,8 @@
     "silent_backfill": true,
     "spread_sources": [],
     "spread_nodes": [],
-    "dup_count": 0
+    "dup_count": 0,
+    "spread_titles": []
    },
    {
     "title": "Ngân hàng Nhà nước ban hành Thông tư 60/2026/TT-NHNN quy định về điều kiện, hồ sơ, thủ tục chấp thuận việc tổ chức lại tổ chức tài chính vi mô",
@@ -3451,36 +3453,6 @@
     "spread_sources": [],
     "dup_count": 0,
     "spread_nodes": [],
-    "spread_titles": []
-   },
-   {
-    "title": "ABBank Quy Nhơn chính thức khai trương đồng hành kiến tạo hạnh phúc trên vùng đất giàu tiềm năng Nam Trung Bộ – Tây Nguyên",
-    "date": "2026-12-26",
-    "url": "https://thoibaonganhang.vn/abbank-quy-nhon-chinh-thuc-khai-truong-dong-hanh-kien-tao-hanh-phuc-tren-vung-dat-giau-tiem-nang-nam-trung-bo-tay-nguyen-192700.html",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "Ngày 25 12 2026 tại Quy Nhơn tỉnh Gia Lai Ngân hàng TMCP An Bình ABBank chính thức khai trương Chi nhánh ABBank Quy Nhơn Sự kiện đánh dấu bước đi quan trọng tăng cường mạng lưới của ngân hàng tại khu vực Duyên hải Nam Trung Bộ và Tây Nguyên đồng thời thể hiện cam kết gắn bó lâu d",
-    "original_excerpt": "Ngày 25 12 2026 tại Quy Nhơn tỉnh Gia Lai Ngân hàng TMCP An Bình ABBank chính thức khai trương Chi nhánh ABBank Quy Nhơn Sự kiện đánh dấu bước đi quan trọng tăng cường mạng lưới của ngân hàng tại khu vực Duyên hải Nam Trung Bộ và Tây Nguyên đồng thời thể hiện cam kết gắn bó lâu d",
-    "original_lang": "vi",
-    "relevance_score": 28,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
-    "primary_topic": "Thông tin",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "expectation",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-26T02:38:03.715859+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "spread_nodes": [],
-    "dup_count": 0,
     "spread_titles": []
    },
    {
@@ -4816,6 +4788,38 @@
     "original_excerpt": "Relative to the baseline, the aggregate TLAC requirement for GSIBs will decrease by about $ 56 billion, or 3.1 percent, with the TLAC requirement decreasing for five GSIBs and increasing for one GSIB."
    },
    {
+    "title": "VIFC DN từ hoàn thiện thể chế đến thu hút dòng vốn",
+    "date": "2026-12-25",
+    "url": "https://thoibaonganhang.vn/vifc-dn-tu-hoan-thien-the-che-den-thu-hut-dong-von-192692.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Trung tâm phấn đấu đưa một Sở giao dịch hàng hóa vào hoạt động trong quý III/2027, đạt quy mô vốn giao dịch, thanh toán và huy động tối thiểu 500 triệu USD.",
+    "original_excerpt": "Một trong những dấu mốc đáng chú ý của VIFC-DN là lễ trao chứng nhận thành viên và công bố sản phẩm tổ chức ngày 28/11/2026. Nếu được vận hành hiệu quả, SCF Hub có thể bổ sung kênh tài trợ vốn lưu động bên cạnh tín dụng ngân hàng truyền thống, tăng khả năng kết nối doanh nghiệp Việt Nam với chuỗi cung ứng quốc tế. Tại tọa đàm phát triển tài chính chuỗi cung ứng ở VIFC-DN mới đây, ở góc độ chuyên gia, bà Phạm Thị Thanh Huyền, Trưởng Chương trình phát triển cơ sở hạ tầng tài chính Việt Nam và Campuchia, Tổ chức Tài chính quốc tế (IFC), Đà Nẵng có lợi thế khi định vị phát triển tài trợ chuỗi cung ứng, tài chính xanh và tài chính đổi mới sáng tạo, gắn với hạ tầng logistics và Khu thương mại tự do. Ông Vinh cho rằng cần xem Trung tâm như một đòn bẩy của nền kinh tế địa phương, khu vực và toàn cầu, nơi những quyết định tài chính có khả năng lan tỏa rộng hơn đến các hoạt động kinh tế. Các lĩnh vực như logistics, cảng biển, thương mại quốc tế, năng lượng, du lịch, công nghiệp công nghệ cao và tài chính xanh có thể trở thành những không gian ứng dụng sản phẩm tài chính mới. Trung tâm phấn đấu đưa một Sở giao dịch hàng hóa vào hoạt động trong quý III/2027, đạt quy mô vốn giao dịch, thanh toán và huy động tối thiểu 500 triệu USD.",
+    "original_lang": "vi",
+    "relevance_score": 34,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Trung tâm tài chính quốc tế",
+    "source_id": "thoibaonganhang",
+    "source_name": "Thời báo Ngân hàng",
+    "source_tier": 2,
+    "agency": "Thời báo Ngân hàng",
+    "axis": "expectation",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-25T12:10:58.209328+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0,
+    "spread_nodes": [],
+    "spread_titles": []
+   },
+   {
     "title": "Trao tặng Huy hiệu 30 năm tuổi Đảng cho Cục trưởng Cục Quản lý ngoại hối",
     "date": "2026-12-25",
     "url": "https://thoibaonganhang.vn/trao-tang-huy-hieu-30-nam-tuoi-dang-cho-cuc-truong-cuc-quan-ly-ngoai-hoi-192693.html",
@@ -4879,11 +4883,11 @@
    }
   ],
   "funnel": {
-   "listed_total": 928,
-   "duplicates_merged": 94,
-   "filtered_total": 758,
-   "filtered_index_ceremonial_old": 743,
-   "filtered_unread_clean": 15,
+   "listed_total": 938,
+   "duplicates_merged": 92,
+   "filtered_total": 770,
+   "filtered_index_ceremonial_old": 753,
+   "filtered_unread_clean": 17,
    "relevant_matched_this_run": 76,
    "relevant_in_store": 90
   },
@@ -4892,7 +4896,7 @@
   "fed_direct": {
    "status": "ok",
    "configured": true,
-   "checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "checked_at": "2026-12-26T12:01:35.719510+00:00",
    "baseline": false,
    "latest_date": "2026-12-24",
    "error": null,
@@ -5320,19 +5324,19 @@
     "tier": 1,
     "axis": "data",
     "url": "https://www.nso.gov.vn/feed/",
-    "ok": false,
-    "error": "không tải được lượt này",
-    "listed": 0,
-    "matched": 0,
-    "matched_before_dedupe": 0,
+    "ok": true,
+    "error": null,
+    "listed": 10,
+    "matched": 1,
+    "matched_before_dedupe": 1,
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-25",
-    "latest_title": null,
-    "latest_matched_date": null,
-    "latest_matched_title": null,
+    "latest_title": "Tây Ninh nâng cao hiệu quả sử dụng số liệu thống kê phục vụ công tác điều hành",
+    "latest_matched_date": "2026-12-21",
+    "latest_matched_title": "Một số nét chính tình hình kinh tế – xã hội tháng 11 và 11 tháng năm 2026",
     "axis_counts": {
-     "data": 0,
+     "data": 1,
      "policy": 0,
      "expectation": 0
     },
@@ -5344,12 +5348,12 @@
      "policy": 0,
      "expectation": 0
     },
-    "filtered": 0,
+    "filtered": 9,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 0,
-    "filtered_low_relevance": 0
+    "filtered_ceremonial": 3,
+    "filtered_low_relevance": 6
    },
    {
     "id": "baochinhphu",
@@ -5365,7 +5369,7 @@
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-26",
-    "latest_title": "Rà soát pháp luật sở hữu trí tuệ, đáp ứng yêu cầu phát triển trong kỷ nguyên số",
+    "latest_title": "Quy định mới về thẩm quyền cấp giấy chứng nhận huấn luyện kỹ thuật an toàn vật liệu nổ công nghiệp, tiền chất thuốc nổ",
     "latest_matched_date": "2026-12-26",
     "latest_matched_title": "Tạm hoãn xuất cảnh với người nợ thuế là biện pháp cuối cùng",
     "axis_counts": {
@@ -5382,11 +5386,11 @@
      "expectation": 0
     },
     "filtered": 42,
-    "filtered_unread_clean": 2,
+    "filtered_unread_clean": 3,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 2,
-    "filtered_low_relevance": 38
+    "filtered_ceremonial": 3,
+    "filtered_low_relevance": 36
    },
    {
     "id": "thoibaonganhang",
@@ -5397,33 +5401,33 @@
     "ok": true,
     "error": null,
     "listed": 25,
-    "matched": 11,
-    "matched_before_dedupe": 11,
+    "matched": 8,
+    "matched_before_dedupe": 8,
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-26",
-    "latest_title": "Đảng bộ NHCSXH Đắk Lắk hoàn thành xuất sắc nhiệm vụ năm 2026",
+    "latest_title": "LPBank trao tặng 5 6 tỷ đồng tri ân thương binh nặng tại xã Núi Thành",
     "latest_matched_date": "2026-12-26",
     "latest_matched_title": "Emagazine Nhìn lại một năm điều hành chính sách tiền tệ Giữ vững ổn định tạo đà tăng trưởng",
     "axis_counts": {
      "data": 2,
-     "policy": 4,
-     "expectation": 5
+     "policy": 3,
+     "expectation": 3
     },
     "capped_out": 0,
-    "duplicates_merged": 2,
+    "duplicates_merged": 0,
     "retained_in_store": 11,
     "retained_axis_counts": {
      "data": 2,
      "policy": 4,
      "expectation": 5
     },
-    "filtered": 14,
-    "filtered_unread_clean": 0,
+    "filtered": 17,
+    "filtered_unread_clean": 1,
     "filtered_index": 0,
     "filtered_old": 0,
     "filtered_ceremonial": 1,
-    "filtered_low_relevance": 13
+    "filtered_low_relevance": 15
    },
    {
     "id": "fed-direct",
@@ -5544,20 +5548,20 @@
     "reason": "Trang JavaScript/HNX đóng kết nối máy quét; chưa có số thị trường Việt Nam trực tiếp trong app."
    }
   ],
-  "sources_ok": 15,
+  "sources_ok": 16,
   "sources_total": 16,
   "multi_new_count": 0,
   "axis_counts": {
-   "data": 7,
+   "data": 8,
    "policy": 56,
-   "expectation": 13
+   "expectation": 12
   },
   "law_upcoming_count": 0,
   "cluster_attached": {},
   "prev_matched_count": 1,
   "prev_new_count": 0,
-  "prev_checked_at": "2026-12-26T08:08:45.902359+00:00",
-  "message": "Đã quét tapchinganhang.gov.vn 16:59 26/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; ghi nhận bổ sung im lặng 12 bài cũ chưa thấy, không tính bài mới; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 15/16 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí; nguồn lỗi: Cục Thống kê · số liệu (không kết luận 0 tin ở nguồn lỗi). Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 90 trùng."
+  "prev_checked_at": "2026-12-26T09:59:12.231080+00:00",
+  "message": "Đã quét tapchinganhang.gov.vn 19:01 26/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; ghi nhận bổ sung im lặng 12 bài cũ chưa thấy, không tính bài mới; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 16/16 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí. Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 90 trùng."
  },
  "scan_sources_state": {
   "fed-press": {
@@ -5584,7 +5588,7 @@
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "fed-speeches": {
@@ -5606,7 +5610,7 @@
     "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "nyfed-news": {
@@ -5997,7 +6001,7 @@
     "https://www.newyorkfed.org/newsevents/news/aboutthefed/2019/20190109"
    ],
    "latest_date": "2026-12-07",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "bea": {
@@ -6056,7 +6060,7 @@
     "https://apps.bea.gov/newsreleases/international/mnc/2013/mnc2011.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "sec-press": {
@@ -6088,7 +6092,7 @@
     "https://www.sec.gov/newsroom/press-releases/2026-113-sec-announces-enforcement-annual-results-fiscal-year-2026"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "sec-speeches": {
@@ -6120,7 +6124,7 @@
     "https://www.sec.gov/newsroom/speeches-statements/uyeda-remarks-2026-fia-asia-derivatives-conference-120226"
    ],
    "latest_date": "2026-12-20",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "federal-register": {
@@ -6167,7 +6171,7 @@
     "https://www.federalregister.gov/documents/2026/11/19/2026-23614/customer-due-diligence-requirements-for-covered-financial-institutions"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "bis-press": {
@@ -6181,7 +6185,7 @@
     "https://www.bis.org/media-releases/20261110-appointments-bis-global-payments-standard-setting-body-and-consultative-council-americas"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "bis-speeches": {
@@ -6198,7 +6202,7 @@
     "https://www.bis.org/speeches/20261013-periphery-core-financial-health-and-central-banks-mandates"
    ],
    "latest_date": "2026-12-01",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "sbv": {
@@ -6225,7 +6229,7 @@
     "https://sbv.gov.vn/vi/w/ph%C3%B3-th%E1%BB%91ng-%C4%91%E1%BB%91c-nguy%E1%BB%85n-ng%E1%BB%8Dc-c%E1%BA%A3nh-d%E1%BB%B1-l%E1%BB%85-k%C3%BD-k%E1%BA%BFt-h%E1%BB%A3p-t%C3%A1c-gi%E1%BB%AFa-napas-v%C3%A0-trung-%C6%B0%C6%A1ng-h%E1%BB%99i-sinh-vi%C3%AAn-vi%E1%BB%87t-nam-giai-%C4%91o"
    ],
    "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "congbao": {
@@ -6258,7 +6262,7 @@
     "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-124-2026-vbhn-tt-nhnn-472258.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "nso": {
@@ -6278,8 +6282,8 @@
     "https://www.nso.gov.vn/su-kien/2026/12/cuc-thong-ke-lam-viec-voi-ubnd-tinh-tay-ninh-ve-viec-su-dung-so-lieu-thong-tin-thong-ke-nha-nuoc/"
    ],
    "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
-   "last_error": "không tải được lượt này"
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
+   "last_error": null
   },
   "baochinhphu": {
    "seen_urls": [
@@ -6414,10 +6418,12 @@
     "https://baochinhphu.vn/tu-1-1-2027-nhieu-hang-hoa-dich-vu-nao-tro-lai-thue-vat-10-102261226152655634.htm",
     "https://baochinhphu.vn/phan-dinh-ro-trach-nhiem-khong-tang-bien-che-102261225235340739.htm",
     "https://baochinhphu.vn/khi-nao-vien-chuc-duoc-ky-hop-dong-khong-xac-dinh-thoi-han-102261224135442511.htm",
-    "https://baochinhphu.vn/muc-phu-cap-uu-dai-nghe-voi-vien-chuc-phong-chi-dao-tuyen-tai-benh-vien-102261222220525593.htm"
+    "https://baochinhphu.vn/muc-phu-cap-uu-dai-nghe-voi-vien-chuc-phong-chi-dao-tuyen-tai-benh-vien-102261222220525593.htm",
+    "https://baochinhphu.vn/quy-dinh-moi-ve-tham-quyen-cap-giay-chung-nhan-huan-luyen-ky-thuat-an-toan-vat-lieu-no-cong-nghiep-tien-chat-thuoc-no-102261226171047913.htm",
+    "https://baochinhphu.vn/tong-ket-cong-tac-bien-gioi-tren-dat-lien-nam-2026-tu-quan-ly-bao-ve-bien-gioi-den-kien-tao-khong-gian-phat-trien-10226122616081915.htm"
    ],
    "latest_date": "2026-12-26",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   },
   "thoibaonganhang": {
@@ -6507,10 +6513,13 @@
     "https://thoibaonganhang.vn/citi-bo-nhiem-ong-kaustubh-kulkarni-lam-tong-giam-doc-khu-vuc-nam-a-192706.html",
     "https://thoibaonganhang.vn/dang-bo-nhcsxh-dak-lak-hoan-thanh-xuat-sac-nhiem-vu-nam-2026-192713.html",
     "https://thoibaonganhang.vn/tao-dot-pha-trong-dau-tu-phat-trien-nang-luong-192683.html",
-    "https://thoibaonganhang.vn/co-che-dieu-chinh-bien-gioi-carbon-du-kien-mo-rong-pham-vi-doanh-nghiep-xuat-khau-can-chuan-bi-gi-192712.html"
+    "https://thoibaonganhang.vn/co-che-dieu-chinh-bien-gioi-carbon-du-kien-mo-rong-pham-vi-doanh-nghiep-xuat-khau-can-chuan-bi-gi-192712.html",
+    "https://thoibaonganhang.vn/lpbank-trao-tang-56-ty-dong-tri-an-thuong-binh-nang-tai-xa-nui-thanh-192714.html",
+    "https://thoibaonganhang.vn/vietjet-ky-niem-15-nam-cat-canh-mang-the-gioi-den-viet-nam-kien-tao-tam-voc-hang-khong-toan-cau-192715.html",
+    "https://thoibaonganhang.vn/chuan-hoa-du-lieu-vung-trong-mo-duong-cho-nong-nghiep-phat-trien-ben-vung-192709.html"
    ],
    "latest_date": "2026-12-26",
-   "last_checked_at": "2026-12-26T09:59:12.231080+00:00",
+   "last_checked_at": "2026-12-26T12:01:35.719510+00:00",
    "last_error": null
   }
  },
@@ -6862,6 +6871,6 @@
   ],
   "latest_date": "2026-12-24",
   "baseline_done": true,
-  "last_checked_at": "2026-12-26T09:59:12.231080+00:00"
+  "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
  }
 }
