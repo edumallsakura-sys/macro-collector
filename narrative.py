@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Kho lịch sử narrative trên GitHub (5.6.8: factcheck toàn tab —
-phễu cân bằng, ngày Công báo, lọc hành chính nội bộ; khu Việt Nam
-không bị chìm dưới Fed/Mỹ; ba trục + Fed trực tiếp).
+"""Kho lịch sử narrative trên GitHub (5.6.22: nhãn NHNN gốc theo
+link gốc sbv.gov.vn kể cả kho cũ thiếu origin/source_id; 5.6.21:
+NHNN gốc qua chính
+collector này — một lượt tải lịch sự danh mục sbv.gov.vn ở lượt
+sâu 06:07/18:07 VN + chạy tay, định danh thật, dừng ngay khi
+WAF/HTTP lỗi, không giả trình duyệt/thử lặp địa chỉ/vượt thử
+thách; bài gốc gắn origin=original, bản đăng lại gắn gương và
+gộp vào Truy phả. Giữ nhịp 5.6.15: quét dày giờ Mỹ 19:37–02:37
+VN, 19 nguồn gốc, ba trục/Truy phả/A-B/ẩn ý).
 
 Người dùng chỉ thêm 2 file vào repo: narrative.py (gốc repo) và
 .github/workflows/narrative-history.yml, rồi Run workflow. Code tự
@@ -15,10 +21,10 @@ Mỗi lượt chạy: tải từng link theo dõi, băm SHA-256 nội dung chu�
 hóa, chỉ ghi thêm một dòng history.jsonl khi hash/tiêu đề/trạng
 thái đổi thật. events.json luôn cập nhật last_checked_at (nhịp
 kiểm tra) mỗi lượt chạy thật kể cả khi không link nào đổi, để app
-chấm tuổi kho theo lịch 06:17/18:17 giờ VN và tự kích hoạt lại khi
+chấm tuổi kho theo lịch ngày VN 2 giờ/lượt + giờ Mỹ 1 giờ/lượt 19:37–02:37 và tự kích hoạt lại khi
 quá hạn — không có nhịp này, kho không đổi trông quá hạn giả.
 generated_at chỉ đổi khi gieo hạt/nội dung kho đổi. Commit nhịp
-kiểm tra 2 lần/ngày là diff một dòng, đổi lại kho bền như snapshot.
+kiểm tra mỗi lượt là diff nhỏ, đổi lại kho bền như snapshot.
 KHÔNG lưu toàn văn bài báo: chỉ metadata + hash + trích đoạn
 ngắn (<=280 ký tự). Git tự giữ mọi phiên bản để so sánh hai mốc và
 chấm đúng/sai. Lỗi tải một link chỉ ghi trạng thái lỗi, giữ hash cũ,
@@ -50,6 +56,7 @@ import os
 import re
 import sys
 import unicodedata
+import time
 import urllib.parse
 import zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -62,6 +69,24 @@ NARRATIVE_DIR = os.path.join(ROOT, "data", "narrative")
 EVENTS = os.path.join(NARRATIVE_DIR, "events.json")
 HISTORY = os.path.join(NARRATIVE_DIR, "history.jsonl")
 UA = {"User-Agent": "Mozilla/5.0 (narrative-history; metadata only)"}
+
+def scan_mode(now: str) -> str:
+    """5.6.15 nhịp triệt để: ngày VN 2 giờ/lượt, giờ Mỹ hoạt động
+    (19:37–02:37 VN, bắt số liệu 20:30 VN và FOMC ~02:00 VN) 1
+    giờ/lượt quét nhanh nguồn gốc/RSS/API + trang chủ Tạp chí;
+    quét sâu 06:07/18:07 VN và chạy tay mới đào danh mục/lưu trữ/
+    báo cáo Fed đầy đủ. Tăng nhịp không nhân tải nguồn."""
+    forced = os.environ.get("NARRATIVE_SCAN_MODE", "").strip().lower()
+    if forced in ("fast", "full"):
+        return forced
+    if os.environ.get("NARRATIVE_EVENT_NAME") == "workflow_dispatch":
+        return "full"
+    try:
+        dt = datetime.fromisoformat(now.replace("Z", "+00:00"))
+    except ValueError:
+        return "full"
+    vn_hour = (dt + timedelta(hours=7)).hour
+    return "full" if vn_hour in (6, 18) else "fast"
 
 # Hạt giống sự kiện ban đầu (đo 17/12/2026): hệ nguồn 3 tầng + 5 sự
 # kiện, 24 nút truy phả (13 nút có link theo dõi). Chỉ dùng khi
@@ -820,6 +845,13 @@ CEREMONIAL_TERMS = [
     "cuoc thi viet", "thu cam on", "dang uy", "tong ket cong tac",
     "tiep doan", "xa giao", "be mac", "khai mac hoi thao",
     "reelected", "appointed to", "award", "anniversary celebration",
+    "trao tang", "huy hieu", "cong doan", "ban thuong vu",
+    "hoi nghi ban chap hanh", "ky ket hop tac", "tham va lam viec",
+    "tiep va lam viec", "khen thuong", "bo nhiem", "college fed challenge",
+    "announces winners", "enforcement action", "termination of enforcement",
+    "charges ", "settles charges", "fraud scheme", "offering fraud",
+    "approval of application", "appointments to", "readout:",
+    "sanctions ", "whistleblower awards",
 ]
 STRONG_SIGNALS = [
     ("Thanh khoản", "thanh khoản hệ thống/thị trường mở",
@@ -859,7 +891,8 @@ STRONG_SIGNALS = [
     ("Plumbing", "phát hành/đấu giá Kho bạc, thanh toán",
      ["treasury issuance", "refunding", "auction", "buyback",
       "payment system", "fedwire", "clearing", "settlement",
-      "treasury market"]),
+      "treasury market", "treasury international capital",
+      "debt limit", "genius act"]),
     ("Số liệu vĩ mô", "GDP/PCE/lạm phát/lao động gốc",
      ["gross domestic product", "personal income and outlays",
       "pce price", "consumer price", "employment situation",
@@ -914,8 +947,18 @@ RELEVANCE_PENALTIES = [
      "mô hình rủi ro bán lẻ, chưa phải tín dụng toàn hệ thống"),
     (["chuyen doi so ngan hang", "san pham, dich vu ngan hang"], 8,
      "chuyển đổi số/sản phẩm ngân hàng còn chung chung"),
-    (["enforcement action", "charges", "settles charges"], 14,
-     "xử phạt đơn lẻ, chưa đổi luật chơi hệ thống"),
+    (["enforcement action", "charges", "settles charges",
+      "fraud scheme", "offering fraud"], 60,
+     "xử phạt/lừa đảo đơn lẻ, chưa đổi luật chơi hệ thống"),
+    (["thanh toan khong tiep xuc", "the thanh toan", "pci dss",
+      "trai nghiem thanh toan", "thanh toan so da tien ich",
+      "mua le hoi", "sinh vien", "tiep suc doanh nghiep",
+      "bat day", "vn index hoi", "co phieu thep hut tien"], 45,
+     "sản phẩm/thị trường bán lẻ hoặc màu thị trường ngắn hạn, chưa phải dòng tiền hệ thống"),
+    (["correction", "whistleblower", "trump accounts",
+      "management of federal agency disbursements",
+      "updates to regulatory thresholds"], 45,
+     "sửa kỹ thuật/hành chính hẹp, chưa đổi luật chơi tài chính hệ thống"),
     (["ocop", "giao duc", "y te", "the thao", "van hoa"], 30,
      "ngoài trục dòng tiền/luật tài chính"),
     (["hoi thao", "hoi nghi tong ket", "gap mat"], 16,
@@ -926,9 +969,51 @@ RELEVANCE_PENALTIES = [
      "đào tạo/tuyển sinh, ngoài trục dòng tiền hệ thống"),
     (["an ninh mang", "do thi thong minh"], 20,
      "công nghệ/đô thị hẹp, chưa chạm dòng tiền hệ thống"),
+    # 5.6.15 rà kho thật 26/12: lịch họp/hành chính, văn bản hợp
+    # nhất (không phải luật mới), tuân thủ nước ngoài, lừa đảo
+    # đơn lẻ không ghi charges, remarks xã giao, tổng kết thành
+    # tích, lương thưởng lãnh đạo doanh nghiệp — đều không đổi
+    # dòng tiền hệ thống, hạ khỏi danh sách chính.
+    (["tentative schedule", "meeting schedule",
+      "schedule of federal open market"], 45,
+     "lịch họp/hành chính, không phải quyết định chính sách"),
+    (["van ban hop nhat"], 30,
+     "văn bản hợp nhất chỉ gom văn bản cũ, không phải luật mới; "
+     "chỉ trọng yếu khi có mốc hiệu lực tương lai ghi rõ"),
+    (["compliant with the basel", "finds hong kong",
+      "peer review of"], 30,
+     "đánh giá tuân thủ nước ngoài, chưa chạm dòng tiền Mỹ/Việt"),
+    (["fake crypto", "used fake", "to steal more than",
+      "investment fraud", "ponzi"], 60,
+     "lừa đảo đơn lẻ, chưa đổi luật chơi hệ thống"),
+    (["introductory remarks", "outreach event",
+      "opening remarks at"], 30,
+     "phát biểu xã giao/mở đầu sự kiện, tín hiệu chính sách yếu"),
+    (["highlights 2026 accomplishments", "year in review",
+      "accomplishments"], 45,
+     "tổng kết thành tích cơ quan, không phải sự kiện mới"),
+    (["executive compensation", "compensation disclosure"], 30,
+     "lương thưởng lãnh đạo doanh nghiệp, ngoài trục dòng tiền"),
 ]
-RELEVANCE_MAIN_MIN = 20
-RELEVANCE_REPORT_MIN = 28
+RELEVANCE_MAIN_MIN = 34
+RELEVANCE_REPORT_MIN = 55
+
+# 5.6.15: công bố số liệu gốc (BEA PCE/GDP, Cục Thống kê tháng,
+# CPI/lao động) là sự thật nền của ba trục — tiêu đề công bố kèm
+# số thật trong trích đoạn được cộng điểm như tín hiệu trích đoạn
+# thứ hai, để mục mới đăng chạm Đọc ngay thay vì kẹt 34 phẳng.
+DATA_RELEASE_TERMS = [
+    "personal income and outlays", "gross domestic product",
+    "gdp advance", "consumer price index", "employment situation",
+    "tinh hinh kinh te xa hoi", "chi so gia tieu dung",
+    "tong san pham trong nuoc", "san xuat cong nghiep",
+    "industrial production and capacity",
+]
+
+
+def is_data_release(title: str) -> bool:
+    title_f = fold(title or "")
+    return any(t in title_f for t in DATA_RELEASE_TERMS)
 
 
 def assess_relevance(title: str, excerpt: str, criteria: list) -> dict:
@@ -942,8 +1027,13 @@ def assess_relevance(title: str, excerpt: str, criteria: list) -> dict:
     title_strong = any(
         term in title_f
         for _topic, _label, terms in STRONG_SIGNALS for term in terms)
-    if not title_strong and any(
-            t in title_f or t in excerpt_f for t in CEREMONIAL_TERMS):
+    # 5.6.14: lễ nghi/xử phạt đơn lẻ ở TIÊU ĐỀ là loại thẳng, kể cả
+    # tiêu đề chứa "ngoại hối/lãi suất" trong tên đơn vị; hội nghị
+    # điều hành thật vẫn qua khi tiêu đề nói chính sách/số liệu và
+    # không mang dấu lễ nghi cứng.
+    hard_title = any(t in title_f for t in CEREMONIAL_TERMS)
+    if hard_title or (not title_strong and any(
+            t in excerpt_f for t in CEREMONIAL_TERMS)):
         return {"score": 0, "priority": "reference",
                 "primary_topic": "Lễ nghi", "ceremonial": True,
                 "penalty_points": 0,
@@ -971,9 +1061,13 @@ def assess_relevance(title: str, excerpt: str, criteria: list) -> dict:
                  in RELEVANCE_PENALTIES
                  if any(t in title_f or t in excerpt_f for t in terms)]
     score -= sum(points for points, _ in penalties)
+    if is_data_release(title) and re.search(r"\d", excerpt or ""):
+        score += 16
+        hits.append((16, "Số liệu vĩ mô",
+                     "công bố số liệu gốc kèm số thật"))
     score = max(0, min(100, score))
     priority = ("now" if score >= 55 else
-                "watch" if score >= RELEVANCE_REPORT_MIN else "reference")
+                "watch" if score >= RELEVANCE_MAIN_MIN else "reference")
     hits.sort(reverse=True)
     if priority == "reference" and penalties:
         reason = f"Để tham khảo: {penalties[0][1]}."
@@ -1112,6 +1206,29 @@ def normalize_law_status(law_status: str, effective_date: str,
             and effective_date < today:
         return "in_force"
     return law_status
+
+
+def rank_score_of(art: dict, today: str) -> int:
+    """5.6.15 điểm xếp hạng đọc trước (không thay điểm liên quan):
+    liên quan + độ tươi + tầng nguồn gốc + mốc luật tương lai +
+    mới đăng thật. Kho thật 26/12 có 39/54 mục phẳng 34 nên thứ
+    tự Trọng yếu gần như theo ngày; điểm này phân tầng thật mà
+    không thổi mục yếu thành Đọc ngay (badge vẫn theo liên quan).
+    """
+    score = art.get("relevance_score") or 0
+    age = _days_between(art.get("date") or "", today)
+    if age is not None and age >= 0:
+        score += (10 if age <= 3 else 7 if age <= 7
+                  else 4 if age <= 21 else 2 if age <= 45 else 0)
+    if (art.get("source_tier") or 9) == 1:
+        score += 3
+    if has_future_milestone(art.get("law_status") or "",
+                            art.get("effective_date") or "",
+                            art.get("comments_close") or "", today):
+        score += 8
+    if art.get("is_new_publication"):
+        score += 6
+    return max(0, min(100, int(score)))
 
 
 def event_rank_key(art: dict, today: str) -> tuple:
@@ -1378,6 +1495,8 @@ def fold(text: str) -> str:
 def friendly_fetch_error(exc: Exception) -> str:
     """Lỗi nguồn ghi tiếng người (5.6.12): kho không còn chứa
     "<urlopen error timed out>" thô hiện đỏ trên app."""
+    if isinstance(exc, SbvFetchError):
+        return str(exc)
     if isinstance(exc, urllib.error.HTTPError):
         return f"nguồn trả lỗi HTTP {exc.code}"
     reason = str(getattr(exc, "reason", exc)).lower()
@@ -1385,13 +1504,17 @@ def friendly_fetch_error(exc: Exception) -> str:
         return "quá thời gian chờ khi tải danh mục"
     if "name or service not known" in reason or "getaddrinfo" in reason:
         return "không phân giải được địa chỉ nguồn"
+    if "chặn máy quét" in reason or "request rejected" in reason:
+        return "trang nguồn chặn máy quét bằng thử thách chống bot"
+    if "không đọc được danh mục" in reason:
+        return "trang nguồn tải được nhưng không đọc được danh mục"
     if "connection" in reason or "eof" in reason or "ssl" in reason:
         return "kết nối tới nguồn bị ngắt"
     return "không tải được lượt này"
 
 
-def fetch_text(url: str, timeout: int = 25) -> str:
-    req = urllib.request.Request(url, headers=UA)
+def fetch_text(url: str, timeout: int = 25, headers=None) -> str:
+    req = urllib.request.Request(url, headers=headers or UA)
     with urllib.request.urlopen(req, timeout=timeout) as res:
         return res.read(2_000_000).decode("utf-8", "ignore")
 
@@ -1547,7 +1670,10 @@ def merge_scan_recent(existing: list, fresh: list,
     existing_by_url = {
         a.get("url"): a for a in (existing or [])
         if isinstance(a, dict) and a.get("url")}
-    combined = [a for a in list(fresh) + list(existing or [])
+    # 5.6.22 chuẩn hóa theo link gốc trước quota: bài sbv.gov.vn
+    # kho cũ thiếu source_id vẫn giữ chỗ quota NHNN.
+    combined = [normalize_sbv_article(a)
+                for a in list(fresh) + list(existing or [])
                 if isinstance(a, dict) and a.get("url")]
     reserved = []
     reserved_urls = set()
@@ -1589,7 +1715,9 @@ def merge_scan_recent(existing: list, fresh: list,
             out.append(old if old is not None else art)
         if len(out) >= cap:
             break
-    return out
+    # 5.6.14: gộp trùng cả giữa kho cũ và lượt mới (FOMC RSS +
+    # Fed trực tiếp từng hiện hai thẻ cùng URL www/không www).
+    return dedupe_spread(out)[:cap]
 
 
 def select_recent_fresh(multi_matched: list, fresh_report: list,
@@ -1656,17 +1784,23 @@ def annotate_source_retention(statuses: list,
 
 
 def classify_scan_articles(fetched: list, baseline_active: bool,
-                           prev_latest_date: str) -> list:
-    """Phân loại bài vừa tải: chỉ bài đăng mới hơn bài mới nhất
-    trước đó, ngoài lượt nền, mới là bài mới thật (badge/thông
-    báo). Bài cũ chưa thấy, bài không rõ ngày và mọi bài trong
-    lượt nền là ghi nhận bổ sung im lặng (5.5.0)."""
+                           prev_latest_date: str,
+                           today: str = "") -> list:
+    """Phân loại bài vừa tải: bài mới thật (badge/thông báo) là
+    bài ngoài lượt nền, đăng mới hơn bài mới nhất trước đó —
+    5.6.15 gồm cả bài thứ hai đăng CÙNG NGÀY với bài mới nhất
+    trước đó nếu còn tươi trong 3 ngày (trước đây bài cùng ngày
+    bị im lặng, sót badge). Bài cũ chưa thấy, bài không rõ ngày
+    và mọi bài trong lượt nền là ghi nhận bổ sung im lặng."""
     out = []
     for art in fetched:
         date = art.get("date") or ""
+        age = _days_between(date, today) if today else None
         is_new = bool(
             not baseline_active and date
-            and (not prev_latest_date or date > prev_latest_date))
+            and (not prev_latest_date or date > prev_latest_date
+                 or (date == prev_latest_date
+                     and age is not None and 0 <= age <= 3)))
         out.append({**art, "is_new_publication": is_new,
                     "silent_backfill": not is_new})
     return out
@@ -1716,6 +1850,18 @@ MULTI_SOURCES = [
     {"id": "bis-press", "name": "BIS · thông cáo", "tier": 1,
      "axis": "policy", "kind": "rss", "agency": "Bank for International Settlements",
      "url": "https://www.bis.org/doclist/all_pressrels.rss"},
+    {"id": "treasury-press", "name": "Treasury · thông cáo Kho bạc Mỹ",
+     "tier": 1, "axis": "policy", "kind": "treasury",
+     "agency": "U.S. Department of the Treasury",
+     "url": "https://home.treasury.gov/news/press-releases"},
+    {"id": "ofr-briefs", "name": "OFR · rủi ro tài chính Mỹ",
+     "tier": 1, "axis": "expectation", "kind": "rss",
+     "agency": "Office of Financial Research",
+     "url": "https://www.financialresearch.gov/briefs/feed.rss"},
+    {"id": "cftc-press", "name": "CFTC · phái sinh/hàng hóa",
+     "tier": 1, "axis": "policy", "kind": "cftc",
+     "agency": "Commodity Futures Trading Commission",
+     "url": "https://www.cftc.gov/PressRoom/PressReleases"},
     {"id": "bis-speeches", "name": "BIS · phát biểu lãnh đạo", "tier": 1,
      "axis": "expectation", "kind": "rss",
      "agency": "Bank for International Settlements",
@@ -1744,10 +1890,10 @@ UNSCANNED_SOURCES = [
      "reason": "RSS/trang tin trả 403 cho máy quét; số BLS vẫn vào app qua snapshot FRED 113 mục."},
     {"name": "Congress.gov (dự luật Mỹ)", "url": "https://www.congress.gov/",
      "reason": "API cần khóa riêng/trả 403; luật Mỹ đã ban hành theo qua Federal Register."},
-    {"name": "OFR (rủi ro tài chính Mỹ)", "url": "https://www.financialresearch.gov/",
-     "reason": "Không có RSS/API danh mục bền khi kiểm chứng."},
-    {"name": "Treasury · thông cáo", "url": "https://home.treasury.gov/news/press-releases",
-     "reason": "Không có RSS bền; phát hành/đấu giá/buyback đã đo bằng số trong snapshot, luật Treasury qua Federal Register."},
+    {"name": "FDIC (bảo hiểm tiền gửi Mỹ)", "url": "https://www.fdic.gov/",
+     "reason": "Trang thông cáo trả 403 cho máy quét (kiểm lại 26/12/2026); quy định ngân hàng theo qua Fed/Federal Register."},
+    {"name": "Census (bán lẻ/nhà ở Mỹ)", "url": "https://www.census.gov/",
+     "reason": "Không feed danh mục bền, trang rất nặng (kiểm lại 26/12/2026); số bán lẻ/nhà ở vào app qua snapshot FRED 113 mục."},
     {"name": "Quốc hội Việt Nam", "url": "https://quochoi.vn/",
      "reason": "Trang chặn bot (thử thách cookie); luật đã ban hành theo qua Công báo Chính phủ."},
     {"name": "Bộ Tài chính", "url": "https://www.mof.gov.vn/",
@@ -1844,44 +1990,96 @@ def _anchors(raw: str) -> list:
     return out
 
 
+def _sbv_canonical_url(href: str) -> str:
+    """Link bài NHNN chuẩn: tuyệt đối sbv.gov.vn, bỏ redirect/
+    tracking để cùng một bài gốc không thành hai mục/Truy phả."""
+    url = html.unescape(href or "").strip()
+    if url.startswith("/"):
+        url = "https://sbv.gov.vn" + url
+    url = url.replace("https://www.sbv.gov.vn/",
+                      "https://sbv.gov.vn/")
+    return url.split("?")[0].split("#")[0]
+
+
 def parse_sbv_items(raw: str) -> list:
-    """Danh mục NHNN: ngày đăng + tiêu đề + đoạn mở đầu nằm cạnh
-    nhau trong cùng khối. Bản cũ chỉ lấy link/tiêu đề nên mọi mục
-    NHNN thành không ngày, điểm bị chặn và bị cắt khỏi kho."""
-    items = []
-    seen = set()
+    """Danh mục NHNN gốc (5.6.21): ngày đăng + tiêu đề + đoạn mở
+    đầu trong cùng khối. Parser chịu được khối thiếu đoạn mở đầu,
+    link tương đối, tiêu đề nằm ở thuộc tính title, ngày nằm
+    trước link trong cùng khối; link chuẩn hóa bỏ redirect, ngày
+    tương lai vô lý bị bỏ ngày (không bịa). Chỉ nhận bài /vi/w/
+    của sbv.gov.vn, tối đa 30 mục mới nhất theo ngày."""
+    by_url = {}
+
+    def add(href, title, date_raw, excerpt):
+        url = _sbv_canonical_url(href)
+        title = normalize(title or "")
+        if "/vi/w/" not in url or len(title) < 25:
+            return
+        date = parse_pub_date(date_raw or "")
+        if date:
+            today_vn = (datetime.now(timezone.utc)
+                        + timedelta(hours=7)).date().isoformat()
+            if date > today_vn:
+                date = ""
+        excerpt = normalize(excerpt or "")
+        old = by_url.get(url)
+        if old is None:
+            by_url[url] = {
+                "title": title, "url": url, "date": date,
+                "excerpt": excerpt[:280],
+                "original_excerpt": excerpt[:2400],
+                "original_lang": "vi", "origin": "original",
+            }
+        else:
+            if not old["date"] and date:
+                old["date"] = date
+            if len(excerpt) > len(old["excerpt"]):
+                old["excerpt"] = excerpt[:280]
+                old["original_excerpt"] = excerpt[:2400]
+
+    # Khối chuẩn: ngày metadata -> link -> đoạn mở đầu (tùy chọn).
     pattern = re.compile(
         r'metadata-publish-date.*?(\d{1,2}/\d{1,2}/\d{4})'
-        r'.*?<a[^>]+href=["\']([^"\']+/vi/w/[^"\']+)["\'][^>]*>'
-        r'(.*?)</a>\s*<span[^>]*class=["\'][^"\']*top-news-detail'
-        r'[^"\']*["\'][^>]*>(.*?)</span>',
+        r'.*?<a[^>]+href=["\']([^"\']*?/vi/w/[^"\']+)["\'][^>]*>'
+        r'(.*?)</a>(?:\s*<span[^>]*class=["\'][^"\']*'
+        r'top-news-detail[^"\']*["\'][^>]*>(.*?)</span>)?',
         re.S | re.I)
-    for date_raw, href, title_html, excerpt_html in pattern.findall(raw):
+    for date_raw, href, title_html, excerpt_html in \
+            pattern.findall(raw):
+        add(href, title_html, date_raw, excerpt_html or "")
+    # Bổ sung mục còn sót: mọi anchor /vi/w/, ngày/đoạn mở đầu
+    # tìm trong cửa sổ quanh link của chính khối đó.
+    anchor_re = re.compile(
+        r'<a([^>]+href=["\']([^"\']*?/vi/w/[^"\']+)["\'][^>]*)>'
+        r'(.*?)</a>', re.S | re.I)
+    for attrs, href, title_html in anchor_re.findall(raw):
         title = normalize(title_html)
-        url = html.unescape(href).split("?redirect=")[0]
-        if len(title) < 25 or url in seen:
+        if len(title) < 25:
+            m = re.search(r'title=["\']([^"\']+)["\']', attrs, re.I)
+            title = normalize(m.group(1)) if m else title
+        if len(title) < 25:
             continue
-        seen.add(url)
-        excerpt = normalize(excerpt_html)
-        items.append({
-            "title": title, "url": url,
-            "date": parse_pub_date(date_raw),
-            "excerpt": excerpt[:280],
-            "original_excerpt": excerpt[:2400],
-            "original_lang": "vi",
-        })
-    if items:
-        return items
-    for href, title in _anchors(raw):
-        if "/vi/w/" not in href or len(title) < 25:
-            continue
-        url = href.split("?redirect=")[0]
-        if url in seen:
-            continue
-        seen.add(url)
-        items.append({"title": title, "url": url, "date": "",
-                      "excerpt": "", "original_lang": "vi"})
-    return items
+        pos = raw.find(href)
+        before = raw[max(0, pos - 900):pos] if pos >= 0 else ""
+        # Ngày chỉ lấy trong chính khối: sau link bài trước đó,
+        # không mượn ngày của bài kề trước.
+        cut = before.rfind("</a>")
+        if cut >= 0:
+            before = before[cut:]
+        after = raw[pos:pos + 1600] if pos >= 0 else ""
+        date_m = None
+        for m in re.finditer(
+                r'metadata-publish-date.*?(\d{1,2}/\d{1,2}/\d{4})',
+                before, re.S | re.I):
+            date_m = m
+        excerpt_m = re.search(
+            r'top-news-detail[^>]*>(.*?)</span>', after, re.S | re.I)
+        add(href, title,
+            date_m.group(1) if date_m else "",
+            excerpt_m.group(1) if excerpt_m else "")
+    items = sorted(by_url.values(),
+                   key=lambda i: i["date"] or "", reverse=True)
+    return items[:30]
 
 
 def _vn_date_to_iso(raw: str) -> str:
@@ -1964,20 +2162,124 @@ def fetch_article_body_text(url: str) -> str:
     return " ".join(kept)
 
 
-def fetch_source_items(src: dict) -> list:
+def parse_treasury_items(raw: str) -> list:
+    """Danh mục thông cáo Kho bạc Mỹ có datetime + link sb####;
+    kiểm chứng trực tiếp 26/12/2026. Chỉ lấy trang đầu mới nhất."""
+    items, seen = [], set()
+    pattern = re.compile(
+        r'<time[^>]+datetime="?([0-9]{4}-[0-9]{2}-[0-9]{2})[^>]*>'
+        r'.*?<a[^>]+href="?(/news/press-releases/sb[0-9]+/?)"?'
+        r'[^>]*>(.*?)</a>', re.S | re.I)
+    for date, href, title_html in pattern.findall(raw):
+        title = normalize(title_html)
+        url = "https://home.treasury.gov" + href
+        if len(title) < 25 or url in seen:
+            continue
+        seen.add(url)
+        items.append({"title": title, "url": url, "date": date,
+                      "excerpt": "", "original_lang": "en"})
+    return items
+
+
+def parse_cftc_items(raw: str) -> list:
+    """Danh mục thông cáo CFTC (kiểm trực tiếp 26/12/2026): mỗi
+    mục có <time datetime> + link /PressRoom/PressReleases/NNNN-YY.
+    Chỉ trang đầu mới nhất; xử phạt đơn lẻ bị cổng trọng yếu loại
+    như SEC, quy định phái sinh/margin/crypto mới vào kho."""
+    items, seen = [], set()
+    pattern = re.compile(
+        r'<time[^>]+datetime="([0-9]{4}-[0-9]{2}-[0-9]{2})[^"]*"'
+        r'[^>]*>.*?<a[^>]+href="(/PressRoom/PressReleases/'
+        r'[0-9]+-[0-9]+)"[^>]*>(.*?)</a>', re.S | re.I)
+    for date, href, title_html in pattern.findall(raw):
+        title = normalize(title_html)
+        url = "https://www.cftc.gov" + href
+        if len(title) < 25 or url in seen:
+            continue
+        seen.add(url)
+        items.append({"title": title, "url": url, "date": date,
+                      "excerpt": "", "original_lang": "en"})
+    # Thứ tự time/link trong HTML có thể đảo: bổ sung mục còn sót
+    # bằng cặp link gần nhất phía trước time của nó.
+    if not items:
+        for href, title in _anchors(raw):
+            if not re.search(r"/PressRoom/PressReleases/[0-9]+-[0-9]+$",
+                             href) or len(title) < 25:
+                continue
+            url = ("https://www.cftc.gov" + href
+                   if href.startswith("/") else href)
+            if url in seen:
+                continue
+            seen.add(url)
+            items.append({"title": title, "url": url, "date": "",
+                          "excerpt": "", "original_lang": "en"})
+    return items[:30]
+
+
+class SbvFetchError(RuntimeError):
+    """NHNN từ chối lượt tải: ghi HTTP để app nói đúng nguyên
+    nhân; collector dừng ngay, không thử lại trong cùng lượt."""
+
+    def __init__(self, message, http_status=None, retry_after=""):
+        super().__init__(message)
+        self.http_status = http_status
+        self.retry_after = retry_after
+
+
+def fetch_sbv_items(src: dict, mode: str = "full") -> list:
+    """NHNN gốc qua GitHub collector (5.6.21), đúng điều kiện
+    truy cập: robots.txt sbv.gov.vn không cấm danh mục (kiểm
+    26/12/2026); mỗi lượt sâu chỉ MỘT request tới đúng danh mục
+    công khai, định danh thật của máy quét, không giả trình
+    duyệt, không cookie phiên, không thử host/trang chủ khác,
+    không vượt thử thách chống bot/CAPTCHA. WAF/HTTP lỗi thì
+    dừng ngay lượt này, ghi HTTP + lần thành công gần nhất;
+    gương chính thức vẫn dùng và gắn nhãn gương. Lượt nhanh
+    không gọi NHNN (scan_multi_sources giữ trạng thái lượt sâu
+    gần nhất) để giảm tải nguồn."""
+    req = urllib.request.Request(src["url"], headers={
+        **UA, "Accept": "text/html",
+        "Accept-Language": "vi-VN,vi;q=0.9",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=28) as res:
+            status = getattr(res, "status", 200)
+            raw = res.read(2_000_000).decode("utf-8", "ignore")
+    except urllib.error.HTTPError as exc:
+        raise SbvFetchError(
+            f"NHNN trả HTTP {exc.code} cho máy quét; đã dừng, "
+            "không thử lại trong lượt này",
+            http_status=exc.code,
+            retry_after=exc.headers.get("Retry-After", "")
+            if exc.headers else "")
+    items = parse_sbv_items(raw)
+    if items:
+        return items
+    if "Request Rejected" in raw or "/TSPD/" in raw \
+            or "Please enable JavaScript" in raw:
+        raise SbvFetchError(
+            "trang NHNN chặn máy quét bằng thử thách chống bot; "
+            "đã dừng, không vượt thử thách",
+            http_status=status)
+    raise SbvFetchError(
+        "trang NHNN tải được nhưng không đọc được danh mục",
+        http_status=status)
+
+
+def fetch_source_items(src: dict, mode: str = "full") -> list:
     kind = src["kind"]
     if kind == "sbv":
-        # NHNN chậm từ runner GitHub (timeout lượt 16:47
-        # 25/12/2026): thử lại một lần hạn dài hơn trước khi ghi
-        # chưa quét được; mục cũ vẫn giữ trong kho.
-        try:
-            return parse_sbv_items(fetch_text(src["url"], timeout=30))
-        except Exception:
-            return parse_sbv_items(fetch_text(src["url"], timeout=45))
+        return fetch_sbv_items(src, mode)
+    if kind == "treasury":
+        return parse_treasury_items(fetch_text(src["url"], timeout=20))
+    if kind == "cftc":
+        return parse_cftc_items(fetch_text(src["url"], timeout=20))
     if kind == "rss":
         return parse_rss_items(fetch_text(src["url"]))
     if kind == "fr":
-        data = json.loads(fetch_text(src["url"]))
+        url = src["url"].replace(
+            "per_page=40", "per_page=40" if mode == "full" else "per_page=20")
+        data = json.loads(fetch_text(url))
         today = datetime.now(timezone.utc).date().isoformat()
         items = []
         for r in data.get("results") or []:
@@ -2882,7 +3184,7 @@ def process_fed_direct_items(items: list, state: dict, now: str,
             "original_lang": "en",
             "relevance_score": score,
             "relevance_priority": ("now" if score >= 55 else
-                                   "watch" if score >= RELEVANCE_REPORT_MIN
+                                   "watch" if score >= RELEVANCE_MAIN_MIN
                                    else "reference"),
             "relevance_reason": (
                 f"Quét trực tiếp {item.get('feed') or 'Fed'}: "
@@ -2954,7 +3256,7 @@ def process_fed_direct_items(items: list, state: dict, now: str,
     return articles[:12], summary, lines
 
 
-def scan_fed_direct(data: dict, now: str) -> tuple:
+def scan_fed_direct(data: dict, now: str, mode: str = "full") -> tuple:
     """Quét thẳng RSS + báo cáo gốc Fed công khai. Không Gmail,
     không Secret, không cấu hình. Một feed lỗi ghi lỗi riêng; chỉ
     khi mọi nguồn Fed đều lỗi mới là trạng thái error."""
@@ -2963,7 +3265,10 @@ def scan_fed_direct(data: dict, now: str) -> tuple:
         "fed_direct_state", legacy if isinstance(legacy, dict) else {})
     items, errors = [], []
     feeds_ok = 0
-    for name, url in FED_DIRECT_FEEDS:
+    feeds = FED_DIRECT_FEEDS if mode == "full" else [
+        f for f in FED_DIRECT_FEEDS
+        if "working papers" not in f[0] and "FEDS Notes" not in f[0]]
+    for name, url in feeds:
         try:
             for item in parse_rss_items(fetch_text(url)):
                 items.append({**item, "feed": name})
@@ -2971,7 +3276,10 @@ def scan_fed_direct(data: dict, now: str) -> tuple:
         except Exception as exc:
             errors.append(f"{name}: {str(exc)[:120]}")
     reports_ok = 0
-    for category, title, url in FED_DIRECT_REPORTS:
+    # Lượt nhanh: báo cáo kỳ (H.4.1/Z.1/SLOOS...) chỉ đào ở quét
+    # sâu; thông cáo/phát biểu/điều trần gốc vẫn bắt ngay 2 giờ/lượt.
+    reports = FED_DIRECT_REPORTS if mode == "full" else []
+    for category, title, url in reports:
         item_url = url
         resolver = FED_REPORT_INDEX_RESOLVERS.get(category)
         if resolver:
@@ -3010,7 +3318,7 @@ def scan_fed_direct(data: dict, now: str) -> tuple:
             "latest_date": state.get("latest_date"),
             "listed": 0, "matched": 0, "rejected": 0, "unverified": 0,
             "duplicates": 0, "new_count": 0, "unread_clean": 0,
-            "feeds_ok": 0, "feeds_total": len(FED_DIRECT_FEEDS),
+            "feeds_ok": 0, "feeds_total": len(feeds),
             "error": "; ".join(errors[:3]) or "Không quét được Fed",
         }, []
     articles, summary, lines = process_fed_direct_items(
@@ -3024,10 +3332,10 @@ def scan_fed_direct(data: dict, now: str) -> tuple:
 
 
 def attach_fed_direct(data: dict, now: str, multi_matched: list,
-                      multi_statuses: list) -> tuple:
+                      multi_statuses: list, mode: str = "full") -> tuple:
     """Gộp Fed trực tiếp vào luồng ba trục: trùng sự kiện với RSS
     nông thì bản đã đọc sâu thắng, bản lan ghi spread."""
-    direct_articles, summary, lines = scan_fed_direct(data, now)
+    direct_articles, summary, lines = scan_fed_direct(data, now, mode)
     before = len(multi_matched) + len(direct_articles)
     combined = dedupe_spread(list(multi_matched) + direct_articles)
     data["_funnel_fed_dedupe"] = before - len(combined)
@@ -3065,6 +3373,92 @@ def attach_fed_direct(data: dict, now: str, multi_matched: list,
     return combined, statuses, list(UNSCANNED_SOURCES), summary, lines
 
 
+_EVENT_STOP = {
+    "ngan", "hang", "viet", "nam", "trung", "tam", "tai", "chinh",
+    "quoc", "te", "bank", "federal", "reserve", "board", "announces",
+    "thong", "bao", "quyet", "dinh", "chinh", "sach", "kinh",
+    "thi", "truong", "dau", "tien", "von", "luat", "quy",
+}
+
+
+def _rare_tokens(title: str) -> set:
+    return {w for w in title_fingerprint(title)
+            if len(w) >= 6 and w not in _EVENT_STOP}
+
+
+def _same_event(a: dict, b: dict) -> bool:
+    """5.6.15 trùng theo SỰ KIỆN khi tiêu đề viết khác hẳn: cùng
+    thực thể hiếm (vd techcombank) + cùng cụm chủ đề + ngày đăng
+    cách nhau <=4 ngày + vân tay giao nhau >=0,22. Kho thật
+    26/12: hai thẻ Techcombank VIFC (Báo Chính phủ + Thời báo
+    Ngân hàng) là một sự kiện nhưng vân tay chỉ ~0,3 nên lọt."""
+    ra, rb = _rare_tokens(a.get("title", "")), _rare_tokens(
+        b.get("title", ""))
+    if not (ra & rb):
+        return False
+    da, db = a.get("date") or "", b.get("date") or ""
+    if da and db:
+        gap = _days_between(min(da, db), max(da, db))
+        if gap is None or gap > 4:
+            return False
+    fa, fb = title_fingerprint(a.get("title", "")), \
+        title_fingerprint(b.get("title", ""))
+    union = fa | fb
+    return bool(union) and len(fa & fb) / len(union) >= 0.22
+
+
+def is_sbv_original_url(url: str) -> bool:
+    """5.6.22 link bài gốc NHNN: đúng tên miền sbv.gov.vn (kể cả
+    www), đường link bài — không phải trang chủ/danh mục. Kho cũ
+    đã có bài sbv.gov.vn mà thiếu origin/source_id nên app không
+    hiện nhãn NHNN gốc; nhận diện theo link gốc thắng trường ghi
+    kèm, gương ở tên miền khác không thành gốc."""
+    try:
+        parsed = urllib.parse.urlparse((url or "").strip())
+    except ValueError:
+        return False
+    if parsed.netloc.lower() not in ("sbv.gov.vn", "www.sbv.gov.vn"):
+        return False
+    path = parsed.path.rstrip("/")
+    return path not in ("", "/vi/tin-tuc-su-kien", "/tin-tuc-su-kien")
+
+
+def sbv_origin_of(art: dict) -> str:
+    if (is_sbv_original_url(art.get("url", ""))
+            or art.get("origin") == "original"
+            or art.get("source_id") == "sbv"):
+        return "original"
+    if art.get("origin") == "mirror" or art.get("mirror_of") == "sbv":
+        return "mirror"
+    return ""
+
+
+def normalize_sbv_article(art: dict) -> dict:
+    """Bài link sbv.gov.vn luôn thuộc nguồn NHNN trong kho (app
+    đếm khu Việt Nam/ba trục đúng) kể cả mục cũ ghi thiếu/lệch
+    source_id/tầng/trục; chỉ bổ sung phần thiếu, không đổi quét
+    nguồn khác."""
+    out = dict(art)
+    out["origin"] = sbv_origin_of(out)
+    nodes = out.get("spread_nodes")
+    if isinstance(nodes, list):
+        out["spread_nodes"] = [
+            {**n, "origin": sbv_origin_of(
+                {"url": n.get("url", ""), "origin": n.get("origin", "")})}
+            if isinstance(n, dict) else n for n in nodes]
+    if out["origin"] == "original":
+        out["mirror_of"] = ""
+        out["source_id"] = "sbv"
+        out["source_name"] = "NHNN · tin điều hành/văn bản"
+        if not out.get("source_tier"):
+            out["source_tier"] = 1
+        if not out.get("agency"):
+            out["agency"] = "Ngân hàng Nhà nước"
+        if not out.get("axis"):
+            out["axis"] = "policy"
+    return out
+
+
 def dedupe_spread(items: list) -> list:
     """Trùng/xào nấu: cùng URL gốc/mã sự kiện hoặc vân tay tiêu đề
     gần nhau thì giữ một bản — bản Fed trực tiếp đọc sâu thắng RSS,
@@ -3073,26 +3467,35 @@ def dedupe_spread(items: list) -> list:
     mục: ghi thêm spread_nodes (tiêu đề/nguồn/tầng/ngày/link từng
     bản lan, tối đa 12) để app hiện nút lan đủ nguồn/ngày/link;
     kho cũ chỉ có tên nguồn + tiêu đề đổi, app ghi chưa có ngày/link."""
+    items = [normalize_sbv_article(a) if isinstance(a, dict) else a
+             for a in items]
+
     def richness(a):
+        # 5.6.22 bản gốc NHNN thắng bản gương đăng lại.
         return (1 if (a.get("fed_direct") or a.get("fed_mail")) else 0,
+                1 if sbv_origin_of(a) == "original" else 0,
                 -a.get("source_tier", 9), a.get("relevance_score", 0))
     ordered = sorted(items, key=richness, reverse=True)
     kept = []
     for art in ordered:
-        fp = title_fingerprint(art["title"])
-        canon = canonical_fed_url(art.get("url", ""))
+        fp = title_fingerprint(art.get("title", ""))
+        canon = canonical_fed_url(art.get("url", "")).split("?")[0]
         host = None
         for other in kept:
-            if canon and canon == canonical_fed_url(other.get("url", "")):
+            if canon and canon == canonical_fed_url(
+                    other.get("url", "")).split("?")[0]:
                 host = other
                 break
             if art.get("event_id") and \
                     art["event_id"] == other.get("event_id"):
                 host = other
                 break
-            ofp = title_fingerprint(other["title"])
+            ofp = title_fingerprint(other.get("title", ""))
             union = fp | ofp
             if union and len(fp & ofp) / len(union) >= 0.55:
+                host = other
+                break
+            if _same_event(art, other):
                 host = other
                 break
         if host is None:
@@ -3117,12 +3520,24 @@ def dedupe_spread(items: list) -> list:
                     "source_tier": art.get("source_tier", 0),
                     "date": art.get("date", ""),
                     "url": art["url"],
+                    "origin": sbv_origin_of(art),
                 })
             host["dup_count"] = host.get("dup_count", 0) + 1
+            # Trùng của sự kiện cũ không badge lại: chỉ khi mọi bản
+            # đều mới đăng thật mới giữ cờ mới; giờ máy thấy giữ
+            # mốc sớm nhất để ngày đăng/máy thấy không nhảy.
+            host["is_new_publication"] = bool(
+                host.get("is_new_publication")
+                and art.get("is_new_publication"))
+            host["silent_backfill"] = not host["is_new_publication"]
+            detected = [x for x in (host.get("detected_at"),
+                                    art.get("detected_at")) if x]
+            if detected:
+                host["detected_at"] = min(detected)
     return kept
 
 
-def scan_multi_sources(data: dict, now: str) -> tuple:
+def scan_multi_sources(data: dict, now: str, mode: str = "full") -> tuple:
     """Quét mọi nguồn ba trục; trả (mục đạt, trạng thái nguồn, dòng
     lịch sử). Một nguồn lỗi không hỏng cả lượt và không bị gọi là
     0 tin: trạng thái nguồn ghi ok/error riêng từng nguồn."""
@@ -3130,23 +3545,77 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
     results = {}
 
     def load(src):
-        return src, fetch_source_items(src)
+        return src, fetch_source_items(src, mode)
 
+    # 5.6.21 NHNN chỉ thử ở lượt sâu/chạy tay: lượt nhanh giữ
+    # trạng thái lượt sâu gần nhất, không gọi sbv.gov.vn.
+    to_load = [s for s in MULTI_SOURCES
+               if not (mode == "fast" and s["id"] == "sbv")]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = {pool.submit(load, s): s for s in MULTI_SOURCES}
+        futures = {pool.submit(load, s): s for s in to_load}
         for future, src in futures.items():
             try:
                 _, items = future.result()
-                results[src["id"]] = (items, None)
+                results[src["id"]] = (items, None, None)
             except Exception as exc:
-                results[src["id"]] = ([], friendly_fetch_error(exc))
+                results[src["id"]] = (
+                    [], friendly_fetch_error(exc), exc)
     matched_all = []
     statuses = []
     lines = []
     funnel = {"listed": 0, "filtered": 0, "filtered_unread_clean": 0,
               "matched_before_dedupe": 0, "duplicates_merged": 0}
     for src in MULTI_SOURCES:
-        items, error = results[src["id"]]
+        if src["id"] not in results:
+            # Lượt nhanh: NHNN không bị gọi; hiện trạng thái lượt
+            # sâu gần nhất + cờ skipped_fast, gương vẫn quét.
+            st = state.get(src["id"]) or {}
+            prev = dict(st.get("last_status") or {})
+            prev.update({
+                "id": src["id"], "name": src["name"],
+                "tier": src["tier"], "axis": src["axis"],
+                "url": src["url"], "scan_mode": mode,
+                "skipped_fast": True,
+                "ok": bool(prev.get("ok")),
+                "error": prev.get("error") or (
+                    "Lượt nhanh không thử NHNN; chỉ lượt sâu "
+                    "06:07/18:07 VN và chạy tay mới tải danh mục "
+                    "gốc một lượt lịch sự"),
+                "last_success_at": st.get("last_success_at"),
+                "last_attempt_at": st.get("last_attempt_at"),
+                "consecutive_failures": int(
+                    st.get("consecutive_failures") or 0),
+                "listed": prev.get("listed") or 0,
+                "listed_checked": prev.get("listed_checked") or 0,
+                "matched": prev.get("matched") or 0,
+                "matched_before_dedupe":
+                    prev.get("matched_before_dedupe") or 0,
+                "new_count": 0,
+                "baseline": bool(prev.get("baseline")),
+                "latest_date": prev.get("latest_date"),
+                "latest_title": prev.get("latest_title"),
+                "latest_matched_date":
+                    prev.get("latest_matched_date"),
+                "latest_matched_title":
+                    prev.get("latest_matched_title"),
+                "axis_counts": prev.get("axis_counts") or {
+                    "data": 0, "policy": 0, "expectation": 0},
+                "capped_out": prev.get("capped_out") or 0,
+                "duplicates_merged": 0,
+                "retained_in_store": 0,
+                "retained_axis_counts": {
+                    "data": 0, "policy": 0, "expectation": 0},
+                "http_status": prev.get("http_status"),
+                "mirror_count": prev.get("mirror_count") or 0,
+            })
+            for key in ("filtered", "filtered_unread_clean",
+                        "filtered_index", "filtered_old",
+                        "filtered_ceremonial",
+                        "filtered_low_relevance"):
+                prev.setdefault(key, 0)
+            statuses.append(prev)
+            continue
+        items, error, fetch_exc = results[src["id"]]
         if error is None and not items:
             # 5.6.10: NHNN liệt kê 0 mục lượt 15:57 25/12/2026 mà
             # báo ok/16-16 — trang nguồn không đọc được danh mục là
@@ -3159,14 +3628,26 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
         prev_latest = st.get("latest_date") or ""
         matched = []
         new_count = 0
-        detail_budget = 16
-        body_budget = 16
+        detail_budget = 16 if mode == "full" else 8
+        # NHNN: đoạn mở đầu danh mục là chính; thân bài gốc chỉ
+        # tải tối đa 3 mục/lượt sâu khi chưa đọc sạch, giảm tải
+        # sbv.gov.vn thay vì đốt 16 request như nguồn khác.
+        body_budget = (3 if src["id"] == "sbv"
+                       else 16 if mode == "full" else 8)
+        # Danh mục lưu trữ khổng lồ (NY Fed 384 mục) không đốt lượt
+        # nhanh: chỉ xét cửa sổ mới nhất. 5.6.15 phễu ghi listed
+        # THẬT của nguồn, listed_checked là số thật sự xét — trước
+        # đây listed bị cắt theo cửa sổ nên phễu thiếu mục.
+        listed_true = len(items)
+        if mode == "fast" and len(items) > 60:
+            items = sorted(items, key=lambda x: x.get("date") or "",
+                           reverse=True)[:60]
         diag = {
             "filtered": 0, "filtered_unread_clean": 0,
             "filtered_index": 0, "filtered_old": 0,
             "filtered_ceremonial": 0, "filtered_low_relevance": 0,
         }
-        funnel["listed"] += len(items)
+        funnel["listed"] += listed_true
         # Cửa sổ tươi 120 ngày: kho lưu trữ NY Fed/BEA chứa nhiều
         # năm, mục cũ không phải sự thật mới. Luật sắp hiệu lực giữ
         # bất kể ngày đăng. Nguồn không ngày (danh mục hiện tại
@@ -3217,19 +3698,27 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             # 5.6.10: boost tầng nguồn không hồi sinh mục đã bị
             # penalty nặng (dự toán nội bộ, học viện, bán lẻ...).
             hard_penalty = (rel.get("penalty_points") or 0) >= 16
-            if src["tier"] == 1 and not rel["ceremonial"] \
-                    and not hard_penalty:
-                if any(t in title_f for t in LAW_FINANCE_TERMS):
-                    score = max(score, 34)
-                if raw_item.get("law_status") or src["id"] == "congbao":
-                    if any(t in haystack for t in LAW_FINANCE_TERMS):
-                        score = max(score, 42)
-            if src["tier"] == 2 and not rel["ceremonial"] \
-                    and not hard_penalty and any(
-                    t in title_f for t in LAW_FINANCE_TERMS):
-                # Báo chính sách VN: chạm tài chính ở tiêu đề thì
-                # đáng theo dõi, nhưng không tự lên Đọc ngay.
-                score = max(score, 28)
+            # 5.6.14 cổng trọng yếu: tầng nguồn chỉ là độ tin cậy,
+            # không tự nâng tin rác thành Theo dõi. Nguồn gốc tầng 1
+            # chạm tài chính ở tiêu đề được sàn 34 (vào danh sách
+            # chính); báo tầng 2 phải tự có tín hiệu mạnh ở tiêu đề/
+            # trích đoạn, không còn sàn 28 cho sản phẩm bán lẻ/PR.
+            # 5.6.21 gương quyết định NHNN ở báo chính thức:
+            # khi sbv.gov.vn chặn máy quét, bản gương là bản duy
+            # nhất của mục quan trọng nên được sàn 34 như nguồn
+            # gốc; lễ nghi/penalty nặng vẫn bị loại như thường.
+            sbv_mirror = bool(
+                src["id"] in ("baochinhphu", "thoibaonganhang",
+                              "congbao")
+                and "nhnn" in haystack and any(
+                    t in haystack for t in (
+                        "ban hanh", "chi dao", "dieu hanh",
+                        "quyet dinh", "thong tu", "lai suat",
+                        "tin dung", "ty gia")))
+            if not rel["ceremonial"] and not hard_penalty and (
+                    sbv_mirror or (src["tier"] == 1 and any(
+                        t in title_f for t in LAW_FINANCE_TERMS))):
+                score = max(score, 34)
             if rel["ceremonial"] or score < RELEVANCE_MAIN_MIN:
                 funnel["filtered"] += 1
                 diag["filtered"] += 1
@@ -3239,12 +3728,23 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                     diag["filtered_low_relevance"] += 1
                 continue
             date = raw_item.get("date") or ""
+            # 5.6.15: bài thứ hai cùng ngày với bài mới nhất trước
+            # đó vẫn là mới thật nếu còn tươi <=3 ngày và URL chưa
+            # thấy; bài tồn đọng cũ (ngày cũ) vẫn im lặng.
+            age_days = _days_between(date, now[:10]) if date else None
             is_new = bool(not baseline and raw_item["url"] not in seen
                           and (not date or not prev_latest
-                               or date > prev_latest))
+                               or date > prev_latest
+                               or (date == prev_latest
+                                   and age_days is not None
+                                   and 0 <= age_days <= 3)))
             law_status = normalize_law_status(
                 law_status_of(raw_item, src),
                 raw_item.get("effective_date") or "", now[:10])
+            # 5.6.15: công bố số liệu gốc mới đăng thật = Đọc ngay
+            # (badge), không kẹt Theo dõi như tin thường.
+            if is_new and is_data_release(title):
+                score = max(score, RELEVANCE_REPORT_MIN)
             score, gate_note = apply_event_gate(
                 score, date, is_new, law_status,
                 raw_item.get("effective_date") or "",
@@ -3268,7 +3768,8 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 and not re.search(r"\d", fact))
             if (not fact or weak_data_fact) and body_budget > 0 and src["id"] in (
                     "sbv", "congbao", "nso", "baochinhphu",
-                    "thoibaonganhang", "nyfed-news"):
+                    "thoibaonganhang", "nyfed-news", "treasury-press",
+                    "cftc-press"):
                 body_budget -= 1
                 try:
                     if src["id"] == "congbao" and detail_budget > 0:
@@ -3329,7 +3830,7 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 "relevance_score": score,
                 "relevance_priority": (
                     "now" if score >= 55 else
-                    "watch" if score >= RELEVANCE_REPORT_MIN
+                    "watch" if score >= RELEVANCE_MAIN_MIN
                     else "reference"),
                 "relevance_reason": rel["reason"]
                 + (f" {gate_note}" if gate_note else ""),
@@ -3345,7 +3846,17 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
                 "is_new_publication": is_new,
                 "silent_backfill": not is_new,
                 "spread_sources": [], "spread_nodes": [], "dup_count": 0,
+                # Gương chính thức NHNN khi sbv.gov.vn chặn máy quét:
+                # báo nhà nước dẫn quyết định NHNN, ghi rõ là gương,
+                # không giả là đã quét trực tiếp NHNN.
+                "mirror_of": "sbv" if sbv_mirror else "",
+                # 5.6.21 gốc/gương rõ từng mục: bài sbv.gov.vn là
+                # original; bản đăng lại quyết định NHNN là mirror.
+                "origin": ("original" if src["id"] == "sbv"
+                           else "mirror" if sbv_mirror
+                           else ""),
             }
+            art["rank_score"] = rank_score_of(art, now[:10])
             matched.append(art)
             if is_new and score >= RELEVANCE_REPORT_MIN:
                 lines.append(json.dumps({
@@ -3362,6 +3873,7 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
         capped_out = max(0, len(matched) - 12)
         funnel["matched_before_dedupe"] += len(matched[:12])
         funnel["filtered"] += capped_out
+        funnel["capped_out"] = funnel.get("capped_out", 0) + capped_out
         diag["filtered"] += capped_out
         matched_all.extend(matched[:12])
         latest_matched = max(
@@ -3379,16 +3891,28 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
         for raw_item in items:
             if raw_item["url"] not in seen:
                 seen.append(raw_item["url"])
+        failures = 0 if error is None else int(
+            st.get("consecutive_failures") or 0) + 1
+        last_success = now if error is None else st.get("last_success_at")
         state[src["id"]] = {
             "seen_urls": seen[-500:], "latest_date": latest_date,
             "last_checked_at": now,
+            "last_attempt_at": now,
             "last_error": error,
+            "last_success_at": last_success,
+            "consecutive_failures": failures,
+            "last_status": (state.get(src["id"]) or {}).get(
+                "last_status"),
         }
         statuses.append({
             "id": src["id"], "name": src["name"], "tier": src["tier"],
             "axis": src["axis"], "url": src["url"],
             "ok": error is None, "error": error,
-            "listed": len(items), "matched": len(matched),
+            "last_success_at": last_success,
+            "consecutive_failures": failures,
+            "scan_mode": mode,
+            "listed": listed_true, "listed_checked": len(items),
+            "matched": len(matched),
             "matched_before_dedupe": len(matched),
             "new_count": new_count, "baseline": baseline,
             "latest_date": latest_date or None,
@@ -3406,8 +3930,17 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
             "retained_in_store": 0,
             "retained_axis_counts": {
                 "data": 0, "policy": 0, "expectation": 0},
+            "skipped_fast": False,
+            "last_attempt_at": now,
+            "http_status": getattr(fetch_exc, "http_status", None),
             **diag,
         })
+        # Giữ trạng thái lượt thật gần nhất để lượt nhanh (NHNN
+        # không bị gọi) hiện đúng số lượt sâu, không hiện 0 giả.
+        state[src["id"]]["last_status"] = {
+            k: v for k, v in statuses[-1].items()
+            if k not in ("retained_in_store",
+                         "retained_axis_counts")}
     before_dedupe = len(matched_all)
     before_by_source = {}
     for art in matched_all:
@@ -3419,6 +3952,9 @@ def scan_multi_sources(data: dict, now: str) -> tuple:
         after_by_source[art.get("source_id")] = (
             after_by_source.get(art.get("source_id"), 0) + 1)
     for status in statuses:
+        if status["id"] == "sbv":
+            status["mirror_count"] = sum(
+                1 for a in matched_all if a.get("mirror_of") == "sbv")
         status["duplicates_merged"] = max(
             0, before_by_source.get(status["id"], 0)
             - after_by_source.get(status["id"], 0))
@@ -3460,12 +3996,27 @@ def clean_recent_articles_with_stats(prev_recent: list,
                         + art.get("excerpt", "") + " "
                         + (art.get("original_excerpt") or ""))
         boost = 0
-        if (rel.get("penalty_points") or 0) < 16 and any(
-                t in haystack for t in LAW_FINANCE_TERMS):
-            boost = 42 if (art.get("source_tier") or 9) == 1 else 28
+        if (rel.get("penalty_points") or 0) < 16 and (
+                art.get("mirror_of") == "sbv"
+                or sbv_origin_of(art) == "original"
+                or ((art.get("source_tier") or 9) == 1 and any(
+                    t in fold(art.get("title", ""))
+                    for t in LAW_FINANCE_TERMS))):
+            # Gương quyết định NHNN + bài gốc NHNN kho cũ giữ
+            # sàn 34 như đường quét mới (5.6.21/5.6.22), không
+            # bị thanh lọc kho cũ cắt mất.
+            boost = 34
         ceiling = max(rel["score"], boost)
         score = min(stored, ceiling) \
             if isinstance(stored, (int, float)) else rel["score"]
+        # 5.6.15: công bố số liệu gốc chấm lại theo luật mới được
+        # nâng (điểm lưu cũ 34 phẳng không chặn), và mục số liệu
+        # mới đăng thật giữ Đọc ngay trong cửa sổ cổng sự kiện.
+        if is_data_release(art.get("title", "")):
+            score = max(score, ceiling)
+            if art.get("is_new_publication") and isinstance(
+                    stored, (int, float)) and stored >= 55:
+                score = max(score, 55)
         if rel["ceremonial"]:
             stats["filtered"] += 1
             continue
@@ -3515,7 +4066,7 @@ def clean_recent_articles_with_stats(prev_recent: list,
             "relevance_score": score,
             "relevance_priority": (
                 "now" if score >= 55 else
-                "watch" if score >= RELEVANCE_REPORT_MIN
+                "watch" if score >= RELEVANCE_MAIN_MIN
                 else "reference"),
             "relevance_reason": (art.get("relevance_reason")
                                  or rel["reason"])
@@ -3525,7 +4076,11 @@ def clean_recent_articles_with_stats(prev_recent: list,
             "primary_topic": art.get("primary_topic")
             or rel["primary_topic"],
             "law_status": law_status,
+            # 5.6.22 kho cũ chưa có origin: suy từ link gốc
+            # sbv.gov.vn trước, rồi nguồn/gương đã ghi.
+            "origin": sbv_origin_of(art),
         }
+        repaired = normalize_sbv_article(repaired)
         fd = repaired.get("fed_direct") or repaired.get("fed_mail")
         if isinstance(fd, dict) and isinstance(fd.get("deep"), dict):
             deep = dict(fd["deep"])
@@ -3557,11 +4112,53 @@ def clean_recent_articles(prev_recent: list, now: str) -> list:
     return clean_recent_articles_with_stats(prev_recent, now)[0]
 
 
+ARCHIVE_CAP = 300
+RECENT_MAX_AGE_DAYS = 60
+
+
+def split_recent_archive(recent: list, prev_archive: list,
+                         now: str) -> tuple:
+    """5.6.15 kho hai tầng: danh sách chính chỉ mục <=60 ngày
+    hoặc còn mốc luật tương lai; mục cũ hơn chuyển kho lưu trữ
+    (tối đa 300, vẫn tìm bài cũ được, ghi rõ lưu trữ) thay vì
+    chiếm chỗ mục mới hoặc bị trần 90 xóa mất. Truy phả/nút lan
+    giữ nguyên trong mục lưu trữ. Mục lưu trữ không badge lại:
+    cờ mới thật tắt khi rời danh sách chính."""
+    today = now[:10]
+    keep, aged = [], []
+    for art in recent or []:
+        age = _days_between(art.get("date") or "", today)
+        future = has_future_milestone(
+            art.get("law_status") or "",
+            art.get("effective_date") or "",
+            art.get("comments_close") or "", today)
+        if future or age is None or age <= RECENT_MAX_AGE_DAYS:
+            keep.append(art)
+        else:
+            aged.append({**art, "is_new_publication": False,
+                         "silent_backfill": True,
+                         "archived_at": now})
+    pool = aged + [a for a in (prev_archive or [])
+                   if isinstance(a, dict) and a.get("url")]
+    pool = [a for a in pool
+            if not is_index_page(a.get("url", ""), a.get("title", ""))
+            and article_clean_fact(a)
+            and (a.get("relevance_score") or 0) >= RELEVANCE_MAIN_MIN]
+    archive = dedupe_spread(pool)
+    archive.sort(key=lambda a: (a.get("date") or "",
+                                a.get("rank_score") or 0),
+                 reverse=True)
+    for art in keep + archive:
+        art["rank_score"] = rank_score_of(art, today)
+    return keep, archive[:ARCHIVE_CAP]
+
+
 def build_scan_funnel(data: dict, fed_direct: dict,
                       tapchi_listed: int, tapchi_matched: int,
                       matched_this_run: int,
                       recent_articles: list,
-                      clean_stats: dict) -> dict:
+                      clean_stats: dict,
+                      archive_articles: list = None) -> dict:
     """Phễu minh bạch từng tầng (5.6.6): tổng liệt kê theo nguồn,
     trùng/xào gộp, loại chỉ mục/lễ nghi/cũ/không đủ liên quan,
     trong đó chưa đọc sạch, đủ liên quan lượt này và trong kho."""
@@ -3591,10 +4188,12 @@ def build_scan_funnel(data: dict, fed_direct: dict,
         "filtered_unread_clean": unread,
         "relevant_matched_this_run": matched_this_run,
         "relevant_in_store": relevant_in_store,
+        "archive_in_store": len(archive_articles or []),
+        "capped_out": multi.get("capped_out", 0) or 0,
     }
 
 
-def scan_new_articles(data: dict, now: str) -> tuple:
+def scan_new_articles(data: dict, now: str, mode: str = "full") -> tuple:
     """Quét bài mới; trả (số bài đạt tiêu chí vừa gắn, dòng history).
 
     Lần đầu sau nâng cấp (chưa có scan_seen_urls) là lượt nền:
@@ -3618,8 +4217,9 @@ def scan_new_articles(data: dict, now: str) -> tuple:
 
     # Song song có giới hạn: trang tạp chí chậm, quét tuần tự 9 trang
     # + 40 bài mất nhiều phút; 6 luồng vẫn lịch sự với nguồn.
+    pages = SCAN_PAGES if mode == "full" else SCAN_PAGES[:1]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = {pool.submit(load_page, p): p for p in SCAN_PAGES}
+        futures = {pool.submit(load_page, p): p for p in pages}
         for future, page in futures.items():
             try:
                 _, links = future.result()
@@ -3631,10 +4231,10 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         # Tạp chí lỗi không được nuốt cả kho: các nguồn ba trục còn
         # lại vẫn quét, lỗi ghi riêng từng nguồn, không gọi là 0 tin.
         multi_matched, multi_statuses, multi_lines = \
-            scan_multi_sources(data, now)
+            scan_multi_sources(data, now, mode)
         multi_matched, multi_statuses, unscanned, fed_direct, \
             direct_lines = attach_fed_direct(
-                data, now, multi_matched, multi_statuses)
+                data, now, multi_matched, multi_statuses, mode)
         multi_lines = multi_lines + direct_lines
         multi_fresh = [a for a in multi_matched
                        if a["is_new_publication"]][:30]
@@ -3644,6 +4244,9 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         recent_articles = merge_scan_recent(
             prev_recent,
             select_recent_fresh(multi_matched, multi_fresh))
+        recent_articles, archive_articles = split_recent_archive(
+            recent_articles,
+            prev_scan.get("archive_articles") or [], now)
         multi_statuses = annotate_source_retention(
             multi_statuses, recent_articles)
         tapchi_error_status = {
@@ -3700,11 +4303,16 @@ def scan_new_articles(data: dict, now: str) -> tuple:
                     a.get("effective_date") or "",
                     a.get("comments_close") or "", now[:10])),
             "new_articles": multi_fresh,
+            "important_new_count": sum(
+                1 for a in multi_fresh
+                if a.get("relevance_score", 0) >= RELEVANCE_REPORT_MIN),
             "recent_articles": recent_articles,
+            "archive_articles": archive_articles,
             "funnel": build_scan_funnel(
                 data, fed_direct, 0, 0, len(multi_matched),
-                recent_articles, clean_stats),
-            "scan_version": 9,
+                recent_articles, clean_stats, archive_articles),
+            "scan_version": 12,
+        "scan_mode": mode,
         }
         return 0, multi_lines
     unseen = [u for u in listed if u not in known]
@@ -3724,7 +4332,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
     # để giữ mục trọng yếu gần nhất; chúng là nền/lưu trữ im lặng,
     # không badge, không gọi là mới đăng.
     archive_urls = []
-    if len(unseen) < 12:
+    if mode == "full" and len(unseen) < 12:
         known_listed = [u for u in listed if u not in unseen]
         known_listed.sort(
             key=lambda u: int(
@@ -3762,7 +4370,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
                     cand = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
                     if cand > prev_latest_date:
                         prev_latest_date = cand
-    fetched = classify_scan_articles(fetched, baseline, prev_latest_date)
+    fetched = classify_scan_articles(fetched, baseline,
+                                     prev_latest_date, now[:10])
     unseen_set = set(unseen)
     fetched_unseen = sum(1 for a in fetched if a["url"] in unseen_set)
     pending_after = max(0, len(unseen) - fetched_unseen)
@@ -3893,9 +4502,9 @@ def scan_new_articles(data: dict, now: str) -> tuple:
     # cáo/badge; mục nền/current của nguồn mới hiện trong ba trục
     # nhưng im lặng, không badge.
     multi_matched, multi_statuses, multi_lines = \
-        scan_multi_sources(data, now)
+        scan_multi_sources(data, now, mode)
     multi_matched, multi_statuses, unscanned, fed_direct, direct_lines = \
-        attach_fed_direct(data, now, multi_matched, multi_statuses)
+        attach_fed_direct(data, now, multi_matched, multi_statuses, mode)
     lines.extend(multi_lines)
     lines.extend(direct_lines)
     multi_new = [a for a in multi_matched if a["is_new_publication"]]
@@ -3929,6 +4538,8 @@ def scan_new_articles(data: dict, now: str) -> tuple:
     recent_articles = merge_scan_recent(
         prev_recent,
         select_recent_fresh(multi_matched, fresh_report))
+    recent_articles, archive_articles = split_recent_archive(
+        recent_articles, prev_scan.get("archive_articles") or [], now)
     failed_sources = [x["name"] for x in multi_statuses if not x["ok"]]
     direct_text = (
         f" Fed trực tiếp lỗi: {fed_direct.get('error') or 'không rõ'} "
@@ -4006,7 +4617,7 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "checked_at": now,
         "source": "tapchinganhang.gov.vn",
         "pages_ok": pages_ok,
-        "pages_total": len(SCAN_PAGES),
+        "pages_total": len(pages),
         "page_errors": page_errors[:3],
         "articles_listed": len(listed),
         "baseline": baseline,
@@ -4023,13 +4634,18 @@ def scan_new_articles(data: dict, now: str) -> tuple:
         "pending_count": pending_after,
         "latest_article": latest or None,
         "new_articles": fresh_report,
+        "important_new_count": sum(
+            1 for a in fresh_report
+            if a.get("relevance_score", 0) >= RELEVANCE_REPORT_MIN),
         "recent_articles": recent_articles,
+        "archive_articles": archive_articles,
         "funnel": build_scan_funnel(
             data, fed_direct, len(listed), len(matched),
             len(multi_matched) + len(matched),
-            recent_articles, clean_stats),
-        "relevance_version": 2,
-        "scan_version": 9,
+            recent_articles, clean_stats, archive_articles),
+        "relevance_version": 4,
+        "scan_version": 12,
+        "scan_mode": mode,
         "fed_direct": fed_direct,
         "sources": multi_statuses + [tapchi_status],
         "unscanned_sources": unscanned,
@@ -4120,7 +4736,7 @@ def main(argv: list[str]) -> int:
             changed += 1
     # Quét bài mới thật (5.4.6): không có bước này kho chỉ băm lại
     # link cũ và tab Thông tin đứng yên ở bản đo hạt giống.
-    scan_attached, scan_lines = scan_new_articles(data, now)
+    scan_attached, scan_lines = scan_new_articles(data, now, scan_mode(now))
     lines.extend(scan_lines)
     scan = data.get("scan") or {}
     # Nhịp kiểm tra mỗi lượt chạy thật: app chấm Tươi/Đang chờ/Quá
