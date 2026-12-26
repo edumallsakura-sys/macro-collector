@@ -611,11 +611,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam Thứ bảy 26/12/2026 21:35 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hà",
-     "sha256": "979d8eb0944bb91f6b21f356ca623cb7b83dd0d1524307dac1d789afc4bab968",
+     "excerpt": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam Thứ bảy 26/12/2026 23:25 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hà",
+     "sha256": "cd013685e80b9f0397475d969bc0278fc882bcc23156e6c6ef9ed41ac503ef5c",
      "seen_title": "Ứng dụng học máy trong phân loại rủi ro tín dụng khách hàng cá nhân tại các ngân hàng thương mại Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T14:35:18.665205+00:00"
+     "last_checked_at": "2026-12-26T16:25:19.714872+00:00"
     },
     {
      "stage": "scan",
@@ -643,11 +643,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng Thứ bảy 26/12/2026 18:57 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng",
-     "sha256": "06c953caf3d6f292ae51347b103fc45cd28aa3734017db672418acd1a11e3586",
+     "excerpt": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng Thứ bảy 26/12/2026 23:22 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng",
+     "sha256": "7b6e7b09ca841f47807bf5a0e46d4a73c32c3deac9d7334ae29dbe3bb24c64a6",
      "seen_title": "Giải pháp hoàn thiện pháp luật về cầm cố, thế chấp tài sản trong hoạt động tín dụng",
      "last_status": "ok",
-     "last_checked_at": "2026-12-26T12:01:35.719510+00:00"
+     "last_checked_at": "2026-12-26T16:25:19.714872+00:00"
     },
     {
      "stage": "scan",
@@ -1106,10 +1106,10 @@
    ]
   }
  ],
- "generated_at": "2026-12-26T14:35:18.665205+00:00",
+ "generated_at": "2026-12-26T16:25:19.714872+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
+ "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
  "scan_seen_urls": [
   "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
   "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
@@ -1230,7 +1230,7 @@
   "https://tapchinganhang.gov.vn/tac-dong-cua-bat-on-dia-chinh-tri-den-su-on-dinh-cua-he-thong-ngan-hang-va-vai-tro-cua-cac-chinh-sach-vi-mo-17641.html"
  ],
  "scan": {
-  "checked_at": "2026-12-26T14:35:18.665205+00:00",
+  "checked_at": "2026-12-26T16:25:19.714872+00:00",
   "source": "tapchinganhang.gov.vn",
   "pages_ok": 1,
   "pages_total": 1,
@@ -1284,7 +1284,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 3,
+    "dup_count": 4,
     "event_id": "d5728961515963f32049d048",
     "fed_direct": {
      "event_id": "d5728961515963f32049d048",
@@ -1401,7 +1401,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 5,
+    "dup_count": 6,
     "event_id": "724174bfd0ca04468f195a8f",
     "fed_direct": {
      "event_id": "724174bfd0ca04468f195a8f",
@@ -1522,7 +1522,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 2,
+    "dup_count": 3,
     "event_id": "e5e3ea662eb32af79830c9fe",
     "fed_direct": {
      "event_id": "e5e3ea662eb32af79830c9fe",
@@ -1603,6 +1603,7 @@
     },
     "spread_titles": [
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
+     "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin"
     ],
     "original_excerpt": "Federal Reserve Board - Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect Official w",
@@ -1649,7 +1650,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 2,
+    "dup_count": 3,
     "event_id": "db66f9a7ddfc7448476d5741",
     "fed_direct": {
      "event_id": "db66f9a7ddfc7448476d5741",
@@ -2163,7 +2164,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 2,
+    "dup_count": 3,
     "event_id": "e6e027f17524ab51f287ad78",
     "fed_direct": {
      "event_id": "e6e027f17524ab51f287ad78",
@@ -2443,7 +2444,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 81
+    "rank_score": 81,
+    "spread_titles": []
    },
    {
     "title": "Luật số 26/2026/QH16 luật sửa đổi, bổ sung một số điều của Luật Chứng khoán",
@@ -2756,7 +2758,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 44
+    "rank_score": 44,
+    "spread_titles": []
    },
    {
     "title": "Short- and Medium-Term Inflation Expectations Decline; Household Finance Expectations Mixed",
@@ -2948,7 +2951,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 44
+    "rank_score": 44,
+    "spread_titles": []
    },
    {
     "title": "Regulation D: Reserve Requirements of Depository Institutions",
@@ -3084,7 +3088,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 41
+    "rank_score": 41,
+    "spread_titles": []
    },
    {
     "title": "Treasury International Capital Data for October",
@@ -3116,7 +3121,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 41
+    "rank_score": 41,
+    "spread_titles": []
    },
    {
     "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
@@ -3267,8 +3273,8 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-26T14:35:18.665205+00:00",
-    "baseline": true,
+    "detected_at": "2026-12-26T16:25:19.714872+00:00",
+    "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
     "spread_sources": [],
@@ -3308,7 +3314,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 39
+    "rank_score": 39,
+    "spread_titles": []
    },
    {
     "title": "Basel Committee review of prudential standard for banks’ cryptoasset exposures",
@@ -3372,7 +3379,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 39
+    "rank_score": 39,
+    "spread_titles": []
    },
    {
     "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
@@ -3468,7 +3476,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 39
+    "rank_score": 39,
+    "spread_titles": []
    },
    {
     "title": "CFTC Publishes Final Rule Concerning Data Reporting Requirements for Certain Event Contracts",
@@ -3500,7 +3509,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 39
+    "rank_score": 39,
+    "spread_titles": []
    },
    {
     "title": "Basel Committee discusses risks and vulnerabilities faced by global banking system",
@@ -3564,7 +3574,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 39
+    "rank_score": 39,
+    "spread_titles": []
    },
    {
     "title": "CFTC Staff Addresses Use of Trust Companies for Daily Settlements",
@@ -3587,8 +3598,8 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-26T14:35:18.665205+00:00",
-    "baseline": true,
+    "detected_at": "2026-12-26T16:25:19.714872+00:00",
+    "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
     "spread_sources": [],
@@ -3628,7 +3639,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 37
+    "rank_score": 37,
+    "spread_titles": []
    },
    {
     "title": "Ngân hàng tăng tốc tín dụng, giữ mặt bằng lãi suất cho vay hợp lý",
@@ -3841,12 +3853,21 @@
     "is_new_publication": false,
     "silent_backfill": true,
     "spread_sources": [],
-    "dup_count": 0,
-    "spread_nodes": [],
-    "spread_titles": [],
+    "spread_nodes": [
+     {
+      "title": "Artificial intelligence, monetary policy and financial stability",
+      "source_name": "BIS · phát biểu lãnh đạo",
+      "source_tier": 1,
+      "date": "2026-10-21",
+      "url": "https://www.bis.org/speeches/20261021-artificial-intelligence-monetary-policy-and-financial-stability",
+      "origin": ""
+     }
+    ],
+    "dup_count": 1,
+    "mirror_of": "",
     "origin": "",
-    "archived_at": "2026-12-26T14:35:18.665205+00:00",
-    "rank_score": 37
+    "rank_score": 37,
+    "archived_at": "2026-12-26T16:25:19.714872+00:00"
    },
    {
     "title": "Short- and Medium-Term Inflation Expectations Increase; Labor Market Expectations Improve",
@@ -3874,12 +3895,21 @@
     "is_new_publication": false,
     "silent_backfill": true,
     "spread_sources": [],
-    "dup_count": 0,
-    "spread_nodes": [],
-    "spread_titles": [],
+    "spread_nodes": [
+     {
+      "title": "Short- and Medium-Term Inflation Expectations Increase; Labor Market Expectations Improve",
+      "source_name": "NY Fed · tin/số liệu",
+      "source_tier": 1,
+      "date": "2026-10-07",
+      "url": "https://www.newyorkfed.org/newsevents/news/research/2026/20261007",
+      "origin": ""
+     }
+    ],
+    "dup_count": 1,
+    "mirror_of": "",
     "origin": "",
-    "archived_at": "2026-12-26T14:35:18.665205+00:00",
-    "rank_score": 37
+    "rank_score": 37,
+    "archived_at": "2026-12-26T16:25:19.714872+00:00"
    },
    {
     "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
@@ -3942,19 +3972,28 @@
     "is_new_publication": false,
     "silent_backfill": true,
     "spread_sources": [],
-    "dup_count": 0,
-    "spread_nodes": [],
-    "spread_titles": [],
+    "spread_nodes": [
+     {
+      "title": "Medium-Term Inflation Expectations Tick Down; Unemployment Expectations Deteriorate",
+      "source_name": "NY Fed · tin/số liệu",
+      "source_tier": 1,
+      "date": "2026-09-08",
+      "url": "https://www.newyorkfed.org/newsevents/news/research/2026/20260908",
+      "origin": ""
+     }
+    ],
+    "dup_count": 1,
+    "mirror_of": "",
     "origin": "",
-    "archived_at": "2026-12-26T14:35:18.665205+00:00",
-    "rank_score": 57
+    "rank_score": 57,
+    "archived_at": "2026-12-26T16:25:19.714872+00:00"
    }
   ],
   "funnel": {
    "listed_total": 825,
    "duplicates_merged": 41,
-   "filtered_total": 452,
-   "filtered_index_ceremonial_old": 441,
+   "filtered_total": 417,
+   "filtered_index_ceremonial_old": 406,
    "filtered_unread_clean": 11,
    "relevant_matched_this_run": 45,
    "relevant_in_store": 54,
@@ -3967,7 +4006,7 @@
   "fed_direct": {
    "status": "ok",
    "configured": true,
-   "checked_at": "2026-12-26T14:35:18.665205+00:00",
+   "checked_at": "2026-12-26T16:25:19.714872+00:00",
    "baseline": false,
    "latest_date": "2026-12-24",
    "error": null,
@@ -3990,7 +4029,7 @@
     "url": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -4017,7 +4056,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 2,
@@ -4034,7 +4073,7 @@
     "url": "https://www.federalreserve.gov/feeds/speeches.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 15,
@@ -4061,7 +4100,7 @@
      "expectation": 2
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 3,
@@ -4078,7 +4117,7 @@
     "url": "https://www.newyorkfed.org/newsevents/news",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 384,
@@ -4105,7 +4144,7 @@
      "expectation": 2
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 53,
     "filtered_unread_clean": 0,
@@ -4122,7 +4161,7 @@
     "url": "https://apps.bea.gov/rss/rss.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 52,
@@ -4149,7 +4188,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 49,
     "filtered_unread_clean": 0,
@@ -4166,7 +4205,7 @@
     "url": "https://www.sec.gov/news/pressreleases.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -4193,7 +4232,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 21,
     "filtered_unread_clean": 0,
@@ -4210,7 +4249,7 @@
     "url": "https://www.sec.gov/news/speeches-statements.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -4237,7 +4276,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 25,
     "filtered_unread_clean": 4,
@@ -4254,7 +4293,7 @@
     "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&conditions%5Bagencies%5D%5B%5D=federal-reserve-system&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bagencies%5D%5B%5D=treasury-department",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -4281,7 +4320,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 15,
     "filtered_unread_clean": 0,
@@ -4298,7 +4337,7 @@
     "url": "https://www.bis.org/doclist/all_pressrels.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 7,
@@ -4325,7 +4364,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 3,
     "filtered_unread_clean": 1,
@@ -4342,7 +4381,7 @@
     "url": "https://home.treasury.gov/news/press-releases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -4350,7 +4389,7 @@
     "matched": 4,
     "matched_before_dedupe": 4,
     "new_count": 0,
-    "baseline": true,
+    "baseline": false,
     "latest_date": "2026-12-23",
     "latest_title": "Treasury Issues GENIUS Act Final Rule Providing Clarity for State-level Regulatory Regimes and Establishing a Transitional Safe Harbor",
     "latest_matched_date": "2026-12-23",
@@ -4369,7 +4408,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 6,
     "filtered_unread_clean": 0,
@@ -4386,7 +4425,7 @@
     "url": "https://www.financialresearch.gov/briefs/feed.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -4394,7 +4433,7 @@
     "matched": 0,
     "matched_before_dedupe": 0,
     "new_count": 0,
-    "baseline": true,
+    "baseline": false,
     "latest_date": "2026-08-18",
     "latest_title": "A Closer Look at the U.S. NCCBR Market",
     "latest_matched_date": null,
@@ -4413,7 +4452,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 10,
     "filtered_unread_clean": 0,
@@ -4430,7 +4469,7 @@
     "url": "https://www.cftc.gov/PressRoom/PressReleases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 30,
@@ -4438,7 +4477,7 @@
     "matched": 8,
     "matched_before_dedupe": 8,
     "new_count": 0,
-    "baseline": true,
+    "baseline": false,
     "latest_date": "2026-12-22",
     "latest_title": "CFTC Highlights 2026 Accomplishments",
     "latest_matched_date": "2026-12-22",
@@ -4457,7 +4496,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 22,
     "filtered_unread_clean": 0,
@@ -4474,7 +4513,7 @@
     "url": "https://www.bis.org/doclist/mgmtspeeches.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -4501,7 +4540,7 @@
      "expectation": 1
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 8,
     "filtered_unread_clean": 1,
@@ -4563,7 +4602,7 @@
     "url": "https://congbao.chinhphu.vn/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 11,
@@ -4590,7 +4629,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 11,
     "filtered_unread_clean": 0,
@@ -4607,7 +4646,7 @@
     "url": "https://www.nso.gov.vn/feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -4634,7 +4673,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 9,
     "filtered_unread_clean": 0,
@@ -4651,7 +4690,7 @@
     "url": "https://baochinhphu.vn/rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 50,
@@ -4661,7 +4700,7 @@
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-26",
-    "latest_title": "Quy định mới về thẩm quyền cấp giấy chứng nhận huấn luyện kỹ thuật an toàn vật liệu nổ công nghiệp, tiền chất thuốc nổ",
+    "latest_title": "Thủ tướng Lê Minh Hưng: Phát huy vai trò định hướng chiến lược của ngoại giao nguyên thủ",
     "latest_matched_date": null,
     "latest_matched_title": null,
     "axis_counts": {
@@ -4678,14 +4717,14 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 50,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 4,
-    "filtered_low_relevance": 46
+    "filtered_ceremonial": 5,
+    "filtered_low_relevance": 45
    },
    {
     "id": "thoibaonganhang",
@@ -4695,7 +4734,7 @@
     "url": "https://thoibaonganhang.vn/rss_feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -4705,7 +4744,7 @@
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-26",
-    "latest_title": "Chi bộ Vụ Dự báo thống kê và Đảng bộ Thời báo Ngân hàng sinh hoạt chuyên đề tại Khu Di tích K9 Đá Chông",
+    "latest_title": "Thủ tướng Lê Minh Hưng Phát huy vai trò định hướng chiến lược của ngoại giao nguyên thủ",
     "latest_matched_date": "2026-12-26",
     "latest_matched_title": "Emagazine Nhìn lại một năm điều hành chính sách tiền tệ Giữ vững ổn định tạo đà tăng trưởng",
     "axis_counts": {
@@ -4722,14 +4761,14 @@
      "expectation": 1
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 24,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 3,
-    "filtered_low_relevance": 21
+    "filtered_ceremonial": 4,
+    "filtered_low_relevance": 20
    },
    {
     "id": "fed-direct",
@@ -4860,10 +4899,10 @@
   },
   "law_upcoming_count": 0,
   "cluster_attached": {},
-  "prev_matched_count": 1,
+  "prev_matched_count": 0,
   "prev_new_count": 0,
-  "prev_checked_at": "2026-12-26T14:32:31.076546+00:00",
-  "message": "Đã quét tapchinganhang.gov.vn 21:35 26/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 18/19 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí; nguồn lỗi: NHNN · tin điều hành/văn bản (không kết luận 0 tin ở nguồn lỗi). Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 38 trùng."
+  "prev_checked_at": "2026-12-26T14:35:18.665205+00:00",
+  "message": "Đã quét tapchinganhang.gov.vn 23:25 26/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 18/19 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí; nguồn lỗi: NHNN · tin điều hành/văn bản (không kết luận 0 tin ở nguồn lỗi). Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 38 trùng."
  },
  "scan_sources_state": {
   "fed-press": {
@@ -4890,10 +4929,10 @@
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "fed-press",
@@ -4903,7 +4942,7 @@
     "url": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -4924,7 +4963,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 2,
@@ -4953,10 +4992,10 @@
     "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "fed-speeches",
@@ -4966,7 +5005,7 @@
     "url": "https://www.federalreserve.gov/feeds/speeches.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 15,
@@ -4987,7 +5026,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 3,
@@ -5385,10 +5424,10 @@
     "https://www.newyorkfed.org/newsevents/news/aboutthefed/2019/20190109"
    ],
    "latest_date": "2026-12-07",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "nyfed-news",
@@ -5398,7 +5437,7 @@
     "url": "https://www.newyorkfed.org/newsevents/news",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 384,
@@ -5419,7 +5458,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 53,
     "filtered_unread_clean": 0,
@@ -5485,10 +5524,10 @@
     "https://apps.bea.gov/newsreleases/international/mnc/2013/mnc2011.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bea",
@@ -5498,7 +5537,7 @@
     "url": "https://apps.bea.gov/rss/rss.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 52,
@@ -5519,7 +5558,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 49,
     "filtered_unread_clean": 0,
@@ -5558,10 +5597,10 @@
     "https://www.sec.gov/newsroom/press-releases/2026-113-sec-announces-enforcement-annual-results-fiscal-year-2026"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "sec-press",
@@ -5571,7 +5610,7 @@
     "url": "https://www.sec.gov/news/pressreleases.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -5592,7 +5631,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 21,
     "filtered_unread_clean": 0,
@@ -5631,10 +5670,10 @@
     "https://www.sec.gov/newsroom/speeches-statements/uyeda-remarks-2026-fia-asia-derivatives-conference-120226"
    ],
    "latest_date": "2026-12-20",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "sec-speeches",
@@ -5644,7 +5683,7 @@
     "url": "https://www.sec.gov/news/speeches-statements.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -5665,7 +5704,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 25,
     "filtered_unread_clean": 4,
@@ -5719,10 +5758,10 @@
     "https://www.federalregister.gov/documents/2026/11/19/2026-23614/customer-due-diligence-requirements-for-covered-financial-institutions"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "federal-register",
@@ -5732,7 +5771,7 @@
     "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&conditions%5Bagencies%5D%5B%5D=federal-reserve-system&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bagencies%5D%5B%5D=treasury-department",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -5753,7 +5792,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 15,
     "filtered_unread_clean": 0,
@@ -5774,10 +5813,10 @@
     "https://www.bis.org/media-releases/20261110-appointments-bis-global-payments-standard-setting-body-and-consultative-council-americas"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bis-press",
@@ -5787,7 +5826,7 @@
     "url": "https://www.bis.org/doclist/all_pressrels.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 7,
@@ -5808,7 +5847,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 3,
     "filtered_unread_clean": 1,
@@ -5832,10 +5871,10 @@
     "https://www.bis.org/speeches/20261013-periphery-core-financial-health-and-central-banks-mandates"
    ],
    "latest_date": "2026-12-01",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bis-speeches",
@@ -5845,7 +5884,7 @@
     "url": "https://www.bis.org/doclist/mgmtspeeches.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5866,7 +5905,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 8,
     "filtered_unread_clean": 1,
@@ -5933,10 +5972,10 @@
     "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-124-2026-vbhn-tt-nhnn-472258.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "congbao",
@@ -5946,7 +5985,7 @@
     "url": "https://congbao.chinhphu.vn/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 11,
@@ -5967,7 +6006,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 11,
     "filtered_unread_clean": 0,
@@ -5994,10 +6033,10 @@
     "https://www.nso.gov.vn/su-kien/2026/12/cuc-thong-ke-lam-viec-voi-ubnd-tinh-tay-ninh-ve-viec-su-dung-so-lieu-thong-tin-thong-ke-nha-nuoc/"
    ],
    "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "nso",
@@ -6007,7 +6046,7 @@
     "url": "https://www.nso.gov.vn/feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -6028,7 +6067,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 9,
     "filtered_unread_clean": 0,
@@ -6173,13 +6212,15 @@
     "https://baochinhphu.vn/khi-nao-vien-chuc-duoc-ky-hop-dong-khong-xac-dinh-thoi-han-102261224135442511.htm",
     "https://baochinhphu.vn/muc-phu-cap-uu-dai-nghe-voi-vien-chuc-phong-chi-dao-tuyen-tai-benh-vien-102261222220525593.htm",
     "https://baochinhphu.vn/quy-dinh-moi-ve-tham-quyen-cap-giay-chung-nhan-huan-luyen-ky-thuat-an-toan-vat-lieu-no-cong-nghiep-tien-chat-thuoc-no-102261226171047913.htm",
-    "https://baochinhphu.vn/tong-ket-cong-tac-bien-gioi-tren-dat-lien-nam-2026-tu-quan-ly-bao-ve-bien-gioi-den-kien-tao-khong-gian-phat-trien-10226122616081915.htm"
+    "https://baochinhphu.vn/tong-ket-cong-tac-bien-gioi-tren-dat-lien-nam-2026-tu-quan-ly-bao-ve-bien-gioi-den-kien-tao-khong-gian-phat-trien-10226122616081915.htm",
+    "https://baochinhphu.vn/thu-tuong-le-minh-hung-phat-huy-vai-tro-dinh-huong-chien-luoc-cua-ngoai-giao-nguyen-thu-102261226215922756.htm",
+    "https://baochinhphu.vn/pho-thu-tuong-pham-thi-thanh-tra-du-chuong-trinh-no-drugs-concert-keu-goi-gioi-tre-noi-khong-voi-ma-tuy-102261226211226123.htm"
    ],
    "latest_date": "2026-12-26",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "baochinhphu",
@@ -6189,7 +6230,7 @@
     "url": "https://baochinhphu.vn/rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 50,
@@ -6199,7 +6240,7 @@
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-26",
-    "latest_title": "Quy định mới về thẩm quyền cấp giấy chứng nhận huấn luyện kỹ thuật an toàn vật liệu nổ công nghiệp, tiền chất thuốc nổ",
+    "latest_title": "Thủ tướng Lê Minh Hưng: Phát huy vai trò định hướng chiến lược của ngoại giao nguyên thủ",
     "latest_matched_date": null,
     "latest_matched_title": null,
     "axis_counts": {
@@ -6210,14 +6251,14 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 50,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 4,
-    "filtered_low_relevance": 46
+    "filtered_ceremonial": 5,
+    "filtered_low_relevance": 45
    }
   },
   "thoibaonganhang": {
@@ -6312,13 +6353,14 @@
     "https://thoibaonganhang.vn/vietjet-ky-niem-15-nam-cat-canh-mang-the-gioi-den-viet-nam-kien-tao-tam-voc-hang-khong-toan-cau-192715.html",
     "https://thoibaonganhang.vn/chuan-hoa-du-lieu-vung-trong-mo-duong-cho-nong-nghiep-phat-trien-ben-vung-192709.html",
     "https://thoibaonganhang.vn/chi-bo-vu-du-bao-thong-ke-va-dang-bo-thoi-bao-ngan-hang-sinh-hoat-chuyen-de-tai-khu-di-tich-k9-da-chong-192716.html",
-    "https://thoibaonganhang.vn/thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-tro-lai-muc-10-192717.html"
+    "https://thoibaonganhang.vn/thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-tro-lai-muc-10-192717.html",
+    "https://thoibaonganhang.vn/thu-tuong-le-minh-hung-phat-huy-vai-tro-dinh-huong-chien-luoc-cua-ngoai-giao-nguyen-thu-192720.html"
    ],
    "latest_date": "2026-12-26",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "thoibaonganhang",
@@ -6328,7 +6370,7 @@
     "url": "https://thoibaonganhang.vn/rss_feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -6338,7 +6380,7 @@
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-26",
-    "latest_title": "Chi bộ Vụ Dự báo thống kê và Đảng bộ Thời báo Ngân hàng sinh hoạt chuyên đề tại Khu Di tích K9 Đá Chông",
+    "latest_title": "Thủ tướng Lê Minh Hưng Phát huy vai trò định hướng chiến lược của ngoại giao nguyên thủ",
     "latest_matched_date": "2026-12-26",
     "latest_matched_title": "Emagazine Nhìn lại một năm điều hành chính sách tiền tệ Giữ vững ổn định tạo đà tăng trưởng",
     "axis_counts": {
@@ -6349,14 +6391,14 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 24,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 3,
-    "filtered_low_relevance": 21
+    "filtered_ceremonial": 4,
+    "filtered_low_relevance": 20
    }
   },
   "treasury-press": {
@@ -6373,10 +6415,10 @@
     "https://home.treasury.gov/news/press-releases/sb0712/"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "treasury-press",
@@ -6386,7 +6428,7 @@
     "url": "https://home.treasury.gov/news/press-releases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -6394,7 +6436,7 @@
     "matched": 4,
     "matched_before_dedupe": 4,
     "new_count": 0,
-    "baseline": true,
+    "baseline": false,
     "latest_date": "2026-12-23",
     "latest_title": "Treasury Issues GENIUS Act Final Rule Providing Clarity for State-level Regulatory Regimes and Establishing a Transitional Safe Harbor",
     "latest_matched_date": "2026-12-23",
@@ -6407,7 +6449,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 6,
     "filtered_unread_clean": 0,
@@ -6431,10 +6473,10 @@
     "https://www.financialresearch.gov/briefs/2024/11/13/a-spread-based-measure-of-household-financial-stress/"
    ],
    "latest_date": "2026-08-18",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "ofr-briefs",
@@ -6444,7 +6486,7 @@
     "url": "https://www.financialresearch.gov/briefs/feed.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -6452,7 +6494,7 @@
     "matched": 0,
     "matched_before_dedupe": 0,
     "new_count": 0,
-    "baseline": true,
+    "baseline": false,
     "latest_date": "2026-08-18",
     "latest_title": "A Closer Look at the U.S. NCCBR Market",
     "latest_matched_date": null,
@@ -6465,7 +6507,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 10,
     "filtered_unread_clean": 0,
@@ -6509,10 +6551,10 @@
     "https://www.cftc.gov/PressRoom/PressReleases/9312-26"
    ],
    "latest_date": "2026-12-22",
-   "last_checked_at": "2026-12-26T14:35:18.665205+00:00",
-   "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_checked_at": "2026-12-26T16:25:19.714872+00:00",
+   "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+   "last_success_at": "2026-12-26T16:25:19.714872+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "cftc-press",
@@ -6522,7 +6564,7 @@
     "url": "https://www.cftc.gov/PressRoom/PressReleases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_success_at": "2026-12-26T16:25:19.714872+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 30,
@@ -6530,7 +6572,7 @@
     "matched": 8,
     "matched_before_dedupe": 8,
     "new_count": 0,
-    "baseline": true,
+    "baseline": false,
     "latest_date": "2026-12-22",
     "latest_title": "CFTC Highlights 2026 Accomplishments",
     "latest_matched_date": "2026-12-22",
@@ -6543,7 +6585,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-26T14:35:18.665205+00:00",
+    "last_attempt_at": "2026-12-26T16:25:19.714872+00:00",
     "http_status": null,
     "filtered": 22,
     "filtered_unread_clean": 0,
@@ -6902,6 +6944,6 @@
   ],
   "latest_date": "2026-12-24",
   "baseline_done": true,
-  "last_checked_at": "2026-12-26T14:35:18.665205+00:00"
+  "last_checked_at": "2026-12-26T16:25:19.714872+00:00"
  }
 }
