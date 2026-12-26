@@ -273,11 +273,11 @@
      "change": "Bài sớm nhất trong cụm đo được: đóng khung vị thế, chưa lộ trình kỹ thuật.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, đọc ẩn ý.",
      "limit": "Là bài sớm nhất trong 7 bài đã đo, không khẳng định là bài đầu tiên toàn internet.",
-     "sha256": "f75c00f50d268467a49ad5d9b45db510523080a6d472356534cdf2eb361da90f",
+     "sha256": "9a4f4de055639ed7be37cc60fdacc7df8ca33047b8d8026192e2343ffb22da48",
      "seen_title": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu",
-     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ bảy 26/12/2026 00:45 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thàn",
+     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ bảy 26/12/2026 07:35 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thàn",
      "last_status": "ok",
-     "last_checked_at": "2026-12-25T17:45:14.573107+00:00"
+     "last_checked_at": "2026-12-26T00:35:43.256623+00:00"
     },
     {
      "stage": "analysis",
@@ -1106,10 +1106,10 @@
    ]
   }
  ],
- "generated_at": "2026-12-25T17:45:14.573107+00:00",
+ "generated_at": "2026-12-26T00:35:43.256623+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+ "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
  "scan_seen_urls": [
   "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
   "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
@@ -1230,7 +1230,7 @@
   "https://tapchinganhang.gov.vn/tac-dong-cua-bat-on-dia-chinh-tri-den-su-on-dinh-cua-he-thong-ngan-hang-va-vai-tro-cua-cac-chinh-sach-vi-mo-17641.html"
  ],
  "scan": {
-  "checked_at": "2026-12-25T17:45:14.573107+00:00",
+  "checked_at": "2026-12-26T00:35:43.256623+00:00",
   "source": "tapchinganhang.gov.vn",
   "pages_ok": 9,
   "pages_total": 9,
@@ -1265,7 +1265,7 @@
     "excerpt": "Việc hình thành Trung tâm tài chính quốc tế (IFC) mở ra cơ hội để Việt Nam thu hút dòng vốn toàn cầu, nâng cao năng lực cạnh tranh tài chính khu vực, đồng thời đòi hỏi những đột phá về thể chế, hạ tầng, địa kinh tế và nguồn nhân lực chất lượng cao.",
     "original_excerpt": "Ngày 28/8/2026, Tổng Bí thư, Chủ tịch nước Tô Lâm ký ban hành Nghị quyết số 27-NQ/TW của Bộ Chính trị về phát triển các vùng và tổ chức không gian phát triển quốc gia trong giai đoạn mới. Đây không chỉ là một văn bản pháp lý thông thường, mà là một tuyên bố chiến lược về tham vọng và bước chuyển mình của Việt Nam trong kỷ nguyên mới. Nghị quyết đã xác định rõ tầm nhìn đến năm 2030: Vùng Đông Nam Bộ là vùng động lực tăng trưởng lớn nhất cả nước, trung tâm công nghiệp công nghệ cao và logistics quốc tế. Trong đó, Thành phố Hồ Chí Minh đóng vai trò là \"đô thị đặc biệt văn minh, hiện đại, IFC, cực tăng trưởng của vùng, giữ vai trò đầu tàu, dẫn dắt, lan tỏa\". Điều này không chỉ khẳng định vị thế của Thành phố Hồ Chí Minh mà còn đặt ra nhiệm vụ cấp bách: Làm thế nào để xây dựng thành công IFC tại Việt Nam (VIFC) giữa bối cảnh nền kinh tế toàn cầu đang trải qua những biến động sâu sắc chưa từng có tiền lệ, được định hình bởi căng thẳng địa chính trị leo thang, sự đứt gãy dai dẳng của các chuỗi cung ứng truyền thống và quá trình tái cấu trúc mạnh mẽ của dòng vốn quốc tế? VIFC được kỳ vọng là bệ phóng cho nền kinh tế, hướng đến mục tiêu tăng trưởng hai con số, thu hút dòng vốn đầu tư ước tính lên tới 1,5 nghìn tỉ USD cho các dự án hạ tầng và phát triển trọng điểm (Thời báo Ngân hàng, 2026). Đây không phải tham vọng trở thành \"thiên đường tài chính\" cho giới siêu giàu như Dubai hay Singapore, mà hướng đến mô hình một cửa ngõ hiệu quả để dẫn dòng vốn quốc tế vào phục vụ tăng trưởng kinh tế đất nước. Thời điểm hiện tại được đánh giá là cơ hội \"có một không hai\" cho Thành phố Hồ Chí Minh, khi ba yếu tố then chốt hội tụ: Sự quan tâm và định hướng mạnh mẽ từ Trung ương; khung pháp lý đột phá và vị thế địa - kinh tế ngày càng được củng cố. Cột mốc quan trọng nhất là Luật Phát triển đô thị (Luật số 18/2026/QH16), có hiệu lực từ ngày 01/10/2026, xác lập các cơ chế, chính sách đặc thù, vượt trội dành riêng cho Thành phố Hồ Chí Minh với tư cách là một đô thị đặc biệt. Luật này không chỉ mở ra không gian pháp lý để thành lập khu thương mại tự do, khu kinh tế đặc biệt mà quan trọng nhất là củng cố nền tảng vững chắc cho VIFC - một hành lang pháp lý riêng biệt, nơi các giao dịch tài chính quốc tế có thể vận hành với sự thông thoáng chưa từng có. Không dừng lại ở các ưu đãi tài chính, VIFC đã có những bước tiến vượt bậc về thể chế tư pháp - yếu tố được xem là \"xương sống\" của bất k",
     "original_lang": "vi",
-    "detected_at": "2026-12-25T17:45:14.573107+00:00",
+    "detected_at": "2026-12-26T00:35:43.256623+00:00",
     "baseline": true,
     "relevance_score": 50,
     "relevance_priority": "watch",
@@ -1281,6 +1281,37 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
+    "spread_sources": [],
+    "spread_nodes": [],
+    "dup_count": 0
+   },
+   {
+    "title": "Ngân hàng tăng lớp bảo vệ cho khách hàng thanh toán không tiếp xúc",
+    "date": "2026-12-26",
+    "url": "https://thoibaonganhang.vn/ngan-hang-tang-lop-bao-ve-cho-khach-hang-thanh-toan-khong-tiep-xuc-192532.html",
+    "criteria": [
+     "Plumbing"
+    ],
+    "cluster_id": "global-plumbing",
+    "excerpt": "Để đáp ứng các yêu cầu bảo mật theo phiên bản 4.0.1, Sacombank đã nâng cấp các lớp bảo vệ dữ liệu thẻ, siết chặt kiểm soát truy cập, tăng cường mã hóa và duy trì giám sát an ninh 24/7.",
+    "original_excerpt": "Theo kết quả tái thẩm định tiêu chuẩn bảo mật dữ liệu ngành thẻ quốc tế (PCI DSS) được Sacombank công bố vào trung tuần tháng 12/2026, ngoài hệ thống máy ATM và ứng dụng ngân hàng số Sacombank Pay, phạm vi đánh giá còn bao gồm ứng dụng mMerchant dành cho các đơn vị kinh doanh chấp nhận thanh toán thẻ qua điện thoại di động. Đại diện ngân hàng này cho biết, đây là năm thứ 13 liên tiếp ngân hàng duy trì chứng nhận PCI DSS cấp độ 1. Để đáp ứng các yêu cầu bảo mật theo phiên bản 4.0.1, Sacombank đã nâng cấp các lớp bảo vệ dữ liệu thẻ, siết chặt kiểm soát truy cập, tăng cường mã hóa và duy trì giám sát an ninh 24/7. Theo công bố của VietinBank, ngân hàng đã phối hợp với các đối tác công nghệ tăng cường bảo vệ thông tin chủ thẻ trong suốt quá trình lưu trữ, xử lý và truyền tải dữ liệu giao dịch. Ngay cả khi hiển thị trên màn hình thiết bị thanh toán, hóa đơn giao dịch hay báo cáo đối soát, số thẻ cũng phải được che bớt một phần, trừ trường hợp người sử dụng cần xem đầy đủ thông tin để thực hiện nhiệm vụ được giao. Theo ghi nhận của Thời báo Ngân hàng đến giữa tháng 12/2026 cho thấy, cùng với sự phát triển của mạng lưới chấp nhận thanh toán không tiếp xúc, các NHTM đang mở rộng phạm vi bảo vệ dữ liệu thẻ từ hệ thống ATM, máy POS chuyên dụng đến cả điện thoại di động của chủ cửa hàng, nhân viên bán hàng và giao nhận hàng hóa. Chẳng hạn, tại Sacombank, với tính năng Tap to Phone tích hợp trên ứng dụng mMerchant, sau khi nhập số tiền cần thanh toán, người bán hàng chỉ cần đề nghị khách hàng chạm thẻ không tiếp xúc vào điện thoại của mình để thực hiện giao dịch. Theo Vietcombank, ngoài đáp ứng tiêu chuẩn bảo mật dữ liệu thẻ PCI DSS, ngay khi ra mắt, giải pháp VCB Tap to Phone còn đạt tiêu chuẩn bảo mật dành riêng cho hoạt động chấp nhận thanh toán không tiếp xúc trên thiết bị di động (PCI CPoC). Bên cạnh đó, ông Christian Damour, chuyên gia của Fime (doanh nghiệp chuyên tư vấn, kiểm thử các giải pháp thanh toán điện tử) lưu ý, khi triển khai SoftPOS trên nhiều dòng điện thoại khác nhau, nhà cung cấp dịch vụ phải tính đến cả trường hợp thiết bị của người bán đã bị can thiệp vào hệ điều hành hoặc nhiễm phần mềm độc hại. Cùng với duy trì hiệu lực các chứng nhận đã cấp theo thời hạn hiện hành, tổ chức này khuyến nghị các nhà cung cấp phát triển sản phẩm theo tiêu chuẩn PCI MPoC. Trong điều khoản cung cấp dịch vụ, VNPAY yêu cầu người bán thông báo ngay khi phát hiện thiết b",
+    "original_lang": "vi",
+    "relevance_score": 28,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chạm trực tiếp luật/quy định tài chính đổi luật chơi; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Luật & quy định",
+    "source_id": "thoibaonganhang",
+    "source_name": "Thời báo Ngân hàng",
+    "source_tier": 2,
+    "agency": "Thời báo Ngân hàng",
+    "axis": "expectation",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-26T00:35:43.256623+00:00",
+    "baseline": false,
+    "is_new_publication": true,
+    "silent_backfill": false,
     "spread_sources": [],
     "spread_nodes": [],
     "dup_count": 0
@@ -1600,7 +1631,8 @@
     "silent_backfill": true,
     "spread_sources": [],
     "spread_nodes": [],
-    "dup_count": 0
+    "dup_count": 0,
+    "spread_titles": []
    },
    {
     "title": "Đề xuất hạn ngạch thuế quan nhập khẩu mặt hàng muối năm 2027",
@@ -1673,6 +1705,37 @@
     "spread_titles": []
    },
    {
+    "title": "Ngân hàng tăng lớp bảo vệ cho khách hàng thanh toán không tiếp xúc",
+    "date": "2026-12-26",
+    "url": "https://thoibaonganhang.vn/ngan-hang-tang-lop-bao-ve-cho-khach-hang-thanh-toan-khong-tiep-xuc-192532.html",
+    "criteria": [
+     "Plumbing"
+    ],
+    "cluster_id": "global-plumbing",
+    "excerpt": "Để đáp ứng các yêu cầu bảo mật theo phiên bản 4.0.1, Sacombank đã nâng cấp các lớp bảo vệ dữ liệu thẻ, siết chặt kiểm soát truy cập, tăng cường mã hóa và duy trì giám sát an ninh 24/7.",
+    "original_excerpt": "Theo kết quả tái thẩm định tiêu chuẩn bảo mật dữ liệu ngành thẻ quốc tế (PCI DSS) được Sacombank công bố vào trung tuần tháng 12/2026, ngoài hệ thống máy ATM và ứng dụng ngân hàng số Sacombank Pay, phạm vi đánh giá còn bao gồm ứng dụng mMerchant dành cho các đơn vị kinh doanh chấp nhận thanh toán thẻ qua điện thoại di động. Đại diện ngân hàng này cho biết, đây là năm thứ 13 liên tiếp ngân hàng duy trì chứng nhận PCI DSS cấp độ 1. Để đáp ứng các yêu cầu bảo mật theo phiên bản 4.0.1, Sacombank đã nâng cấp các lớp bảo vệ dữ liệu thẻ, siết chặt kiểm soát truy cập, tăng cường mã hóa và duy trì giám sát an ninh 24/7. Theo công bố của VietinBank, ngân hàng đã phối hợp với các đối tác công nghệ tăng cường bảo vệ thông tin chủ thẻ trong suốt quá trình lưu trữ, xử lý và truyền tải dữ liệu giao dịch. Ngay cả khi hiển thị trên màn hình thiết bị thanh toán, hóa đơn giao dịch hay báo cáo đối soát, số thẻ cũng phải được che bớt một phần, trừ trường hợp người sử dụng cần xem đầy đủ thông tin để thực hiện nhiệm vụ được giao. Theo ghi nhận của Thời báo Ngân hàng đến giữa tháng 12/2026 cho thấy, cùng với sự phát triển của mạng lưới chấp nhận thanh toán không tiếp xúc, các NHTM đang mở rộng phạm vi bảo vệ dữ liệu thẻ từ hệ thống ATM, máy POS chuyên dụng đến cả điện thoại di động của chủ cửa hàng, nhân viên bán hàng và giao nhận hàng hóa. Chẳng hạn, tại Sacombank, với tính năng Tap to Phone tích hợp trên ứng dụng mMerchant, sau khi nhập số tiền cần thanh toán, người bán hàng chỉ cần đề nghị khách hàng chạm thẻ không tiếp xúc vào điện thoại của mình để thực hiện giao dịch. Theo Vietcombank, ngoài đáp ứng tiêu chuẩn bảo mật dữ liệu thẻ PCI DSS, ngay khi ra mắt, giải pháp VCB Tap to Phone còn đạt tiêu chuẩn bảo mật dành riêng cho hoạt động chấp nhận thanh toán không tiếp xúc trên thiết bị di động (PCI CPoC). Bên cạnh đó, ông Christian Damour, chuyên gia của Fime (doanh nghiệp chuyên tư vấn, kiểm thử các giải pháp thanh toán điện tử) lưu ý, khi triển khai SoftPOS trên nhiều dòng điện thoại khác nhau, nhà cung cấp dịch vụ phải tính đến cả trường hợp thiết bị của người bán đã bị can thiệp vào hệ điều hành hoặc nhiễm phần mềm độc hại. Cùng với duy trì hiệu lực các chứng nhận đã cấp theo thời hạn hiện hành, tổ chức này khuyến nghị các nhà cung cấp phát triển sản phẩm theo tiêu chuẩn PCI MPoC. Trong điều khoản cung cấp dịch vụ, VNPAY yêu cầu người bán thông báo ngay khi phát hiện thiết b",
+    "original_lang": "vi",
+    "relevance_score": 28,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chạm trực tiếp luật/quy định tài chính đổi luật chơi; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Luật & quy định",
+    "source_id": "thoibaonganhang",
+    "source_name": "Thời báo Ngân hàng",
+    "source_tier": 2,
+    "agency": "Thời báo Ngân hàng",
+    "axis": "expectation",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-26T00:35:43.256623+00:00",
+    "baseline": false,
+    "is_new_publication": true,
+    "silent_backfill": false,
+    "spread_sources": [],
+    "spread_nodes": [],
+    "dup_count": 0
+   },
+   {
     "title": "VIFC DN từ hoàn thiện thể chế đến thu hút dòng vốn",
     "date": "2026-12-25",
     "url": "https://thoibaonganhang.vn/vifc-dn-tu-hoan-thien-the-che-den-thu-hut-dong-von-192692.html",
@@ -1715,7 +1778,7 @@
     "excerpt": "Tại buổi lễ, thừa ủy quyền của Đảng ủy cấp trên, đồng chí Bùi Quang Sơn - Phó Chánh Văn phòng kiêm Phó Trưởng Ban Tổ chức Đảng ủy NHNN đã công bố Quyết định của Đảng ủy Chính phủ về việc tặng Huy hiệu 30 năm tuổi Đảng cho đồng chí Đào Xuân Tuấn.",
     "original_excerpt": "Tại buổi lễ, thừa ủy quyền của Đảng ủy cấp trên, đồng chí Bùi Quang Sơn - Phó Chánh Văn phòng kiêm Phó Trưởng Ban Tổ chức Đảng ủy NHNN đã công bố Quyết định của Đảng ủy Chính phủ về việc tặng Huy hiệu 30 năm tuổi Đảng cho đồng chí Đào Xuân Tuấn. Phát biểu tại buổi lễ, Phó Thống đốc Phạm Thanh Hà nhấn mạnh, Huy hiệu 30 năm tuổi Đảng không đơn thuần là một mốc thời gian mà còn là sự ghi nhận trân trọng đối với quá trình phấn đấu, rèn luyện, cống hiến bền bỉ của cá nhân đồng chí Đào Xuân Tuấn đối với sự nghiệp cách mạng của Đảng nói chung và sự phát triển của ngành Ngân hàng nói riêng. Trên các cương vị lãnh đạo, đồng chí đã để lại những dấu ấn sâu sắc trong công tác tham mưu giúp Ban Lãnh đạo NHNN thực hiện điều hành quản lý nhà nước về ngoại hối, điều hành tỷ giá, quản lý dòng vốn xuyên biên giới và giám sát thị trường vàng tại Việt Nam. Phó Thống đốc mong rằng trong thời gian tới, với bề dày kinh nghiệm và uy tín của mình, đồng chí Đào Xuân Tuấn sẽ tiếp tục đóng góp những ý kiến quý báu cho Ban Thường vụ Đảng ủy, Ban Lãnh đạo NHNN, góp phần dìu dắt thế hệ kế cận hoàn thành tốt các nhiệm vụ chính trị được giao. Đồng chí khẳng định những kết quả đạt được luôn gắn liền với sự nỗ lực, đoàn kết của tập thể; việc đón nhận Huy hiệu 30 năm tuổi Đảng vừa là niềm vinh dự, vừa là lời nhắc nhở bản thân về trách nhiệm của người đảng viên. Đồng chí Đào Xuân Tuấn nguyện tiếp tục giữ gìn phẩm chất đạo đức, phát huy tinh thần trách nhiệm, không ngừng tu dưỡng, rèn luyện, cùng tập thể Chi bộ và Cục Quản lý ngoại hối giữ vững tinh thần đoàn kết, xây dựng Chi bộ trong sạch, vững mạnh và hoàn thành tốt mọi nhiệm vụ được giao.",
     "original_lang": "vi",
-    "relevance_score": 50,
+    "relevance_score": 34,
     "relevance_priority": "watch",
     "relevance_reason": "Chạm trực tiếp tỷ giá/ngoại hối; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
     "primary_topic": "Tỷ giá",
@@ -1733,7 +1796,8 @@
     "silent_backfill": true,
     "spread_sources": [],
     "spread_nodes": [],
-    "dup_count": 0
+    "dup_count": 0,
+    "spread_titles": []
    },
    {
     "title": "Quản lý dự trữ ngoại hối sẽ linh hoạt hơn theo diễn biến thị trường",
@@ -1755,38 +1819,6 @@
     "source_tier": 2,
     "agency": "Thời báo Ngân hàng",
     "axis": "policy",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-25T08:57:22.244664+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0,
-    "spread_nodes": [],
-    "spread_titles": []
-   },
-   {
-    "title": "Các ngân hàng tăng tốc vào Trung tâm Tài chính quốc tế",
-    "date": "2026-12-25",
-    "url": "https://thoibaonganhang.vn/cac-ngan-hang-tang-toc-vao-trung-tam-tai-chinh-quoc-te-192669.html",
-    "criteria": [
-     "Trung tâm tài chính quốc tế"
-    ],
-    "cluster_id": "ifc",
-    "excerpt": "Đây là ngân hàng thương mại đầu tiên được cấp phép thành lập tại trung tâm, với vốn điều lệ 3.000 tỷ đồng.",
-    "original_excerpt": "Ngày 27/12 tới đây, tại TP. Hồ Chí Minh, Ngân hàng TMCP Quân đội (MB) dự kiến sẽ tổ chức lễ trao giấy phép thành lập và hoạt động Ngân hàng TNHH Một thành viên MB Toàn cầu (MB Global). Đây là ngân hàng thương mại đầu tiên được cấp phép thành lập tại trung tâm, với vốn điều lệ 3.000 tỷ đồng. Theo đó, cũng trong ngày 24/12, Techcombank đã được cơ quan có thẩm quyền chấp thuận thành lập Ngân hàng TNHH Một thành viên Kỹ Thương Quốc tế (Techcombank International), với vốn điều lệ dự kiến 3.000 tỷ đồng. Trong khi đó, HDBank cũng đã thông qua phương án góp 3.000 tỷ đồng thành lập HDBank Global, dự kiến triển khai trong giai đoạn 2026-2027 còn VPBank thì đang xúc tiến kế hoạch mở ngân hàng con tại VIFC-HCMC, hướng đến khai thác mạng lưới đối tác quốc tế, trong đó có cổ đông chiến lược SMBC của Nhật Bản. Theo thông tin từ VIFC-HCMC, một số ngân hàng khác như Vietcombank, MSB, SHB, TPBank, LPBank và Nam A Bank cũng đã công bố chủ trương hoặc xúc tiến các bước tham gia trung tâm. Riêng với MB, việc thành lập MB Global diễn ra chỉ sáu ngày sau khi ngân hàng khai trương Văn phòng đại diện tại Singapore ngày 18/12. Đây là nền tảng để MB tiếp tục mở rộng quan hệ đối tác, phát triển các kênh tiếp cận vốn quốc tế trong thời gian tới. Để tháo gỡ vướng mắc này, tại Quyết định số 07/QĐ-HĐĐHTTTC ngày 30/11/2026, VIFC-HCMC đã bổ sung cơ chế cho phép các thành viên sử dụng tài khoản tại ngân hàng ngoài trung tâm để thực hiện một số giao dịch đầu tư, cho vay theo quy định. Theo VIFC-HCMC, thời gian qua Trung tâm này đã giới thiệu 17 thành viên với tổng vốn dự kiến huy động và đầu tư khoảng 7,7 tỷ USD, tập trung vào các lĩnh vực hạ tầng, năng lượng, hàng hải, logistics, giáo dục và công nghệ tài chính. Đây cũng là cơ hội để các NHTM mở rộng thị trường, tăng nguồn thu dịch vụ và từng bước tham gia sâu hơn vào chuỗi cung ứng tài chính khu vực.",
-    "original_lang": "vi",
-    "relevance_score": 34,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Trung tâm tài chính quốc tế",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "expectation",
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
@@ -2156,6 +2188,38 @@
     "spread_titles": []
    },
    {
+    "title": "Các ngân hàng tăng tốc vào Trung tâm Tài chính quốc tế",
+    "date": "2026-12-25",
+    "url": "https://thoibaonganhang.vn/cac-ngan-hang-tang-toc-vao-trung-tam-tai-chinh-quoc-te-192669.html",
+    "criteria": [
+     "Trung tâm tài chính quốc tế"
+    ],
+    "cluster_id": "ifc",
+    "excerpt": "Đây là ngân hàng thương mại đầu tiên được cấp phép thành lập tại trung tâm, với vốn điều lệ 3.000 tỷ đồng.",
+    "original_excerpt": "Ngày 27/12 tới đây, tại TP. Hồ Chí Minh, Ngân hàng TMCP Quân đội (MB) dự kiến sẽ tổ chức lễ trao giấy phép thành lập và hoạt động Ngân hàng TNHH Một thành viên MB Toàn cầu (MB Global). Đây là ngân hàng thương mại đầu tiên được cấp phép thành lập tại trung tâm, với vốn điều lệ 3.000 tỷ đồng. Theo đó, cũng trong ngày 24/12, Techcombank đã được cơ quan có thẩm quyền chấp thuận thành lập Ngân hàng TNHH Một thành viên Kỹ Thương Quốc tế (Techcombank International), với vốn điều lệ dự kiến 3.000 tỷ đồng. Trong khi đó, HDBank cũng đã thông qua phương án góp 3.000 tỷ đồng thành lập HDBank Global, dự kiến triển khai trong giai đoạn 2026-2027 còn VPBank thì đang xúc tiến kế hoạch mở ngân hàng con tại VIFC-HCMC, hướng đến khai thác mạng lưới đối tác quốc tế, trong đó có cổ đông chiến lược SMBC của Nhật Bản. Theo thông tin từ VIFC-HCMC, một số ngân hàng khác như Vietcombank, MSB, SHB, TPBank, LPBank và Nam A Bank cũng đã công bố chủ trương hoặc xúc tiến các bước tham gia trung tâm. Riêng với MB, việc thành lập MB Global diễn ra chỉ sáu ngày sau khi ngân hàng khai trương Văn phòng đại diện tại Singapore ngày 18/12. Đây là nền tảng để MB tiếp tục mở rộng quan hệ đối tác, phát triển các kênh tiếp cận vốn quốc tế trong thời gian tới. Để tháo gỡ vướng mắc này, tại Quyết định số 07/QĐ-HĐĐHTTTC ngày 30/11/2026, VIFC-HCMC đã bổ sung cơ chế cho phép các thành viên sử dụng tài khoản tại ngân hàng ngoài trung tâm để thực hiện một số giao dịch đầu tư, cho vay theo quy định. Theo VIFC-HCMC, thời gian qua Trung tâm này đã giới thiệu 17 thành viên với tổng vốn dự kiến huy động và đầu tư khoảng 7,7 tỷ USD, tập trung vào các lĩnh vực hạ tầng, năng lượng, hàng hải, logistics, giáo dục và công nghệ tài chính. Đây cũng là cơ hội để các NHTM mở rộng thị trường, tăng nguồn thu dịch vụ và từng bước tham gia sâu hơn vào chuỗi cung ứng tài chính khu vực.",
+    "original_lang": "vi",
+    "relevance_score": 34,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chạm trực tiếp IFC/VIFC; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Trung tâm tài chính quốc tế",
+    "source_id": "thoibaonganhang",
+    "source_name": "Thời báo Ngân hàng",
+    "source_tier": 2,
+    "agency": "Thời báo Ngân hàng",
+    "axis": "expectation",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-25T08:57:22.244664+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0,
+    "spread_nodes": [],
+    "spread_titles": []
+   },
+   {
     "title": "Tiền bắt đáy kéo VN Index hồi nhẹ cổ phiếu thép hút tiền",
     "date": "2026-12-25",
     "url": "https://thoibaonganhang.vn/tien-bat-day-keo-vn-index-hoi-nhe-co-phieu-thep-hut-tien-192687.html",
@@ -2264,36 +2328,6 @@
     "source_name": "Fed · phát biểu",
     "source_tier": 1,
     "agency": "Federal Reserve",
-    "axis": "expectation",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-25T03:09:44.866146+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0,
-    "spread_nodes": [],
-    "spread_titles": []
-   },
-   {
-    "title": "Inflation Expectations Stable; Labor Market Expectations Mixed",
-    "date": "2026-11-09",
-    "url": "https://www.newyorkfed.org/newsevents/news/research/2026/20261109",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "NEW YORK—The Federal Reserve Bank of New York’s Center for Microeconomic Data today released the October 2026 Survey of Consumer Expectations , which shows that households’ inflation expectations remained unchanged at the short-, medium-, and longer-term horizons.",
-    "original_excerpt": "At the New York Fed, our mission is to make the U.S. economy stronger and the financial system more stable for all segments of society. We do this by executing monetary policy, providing financial services, supervising banks and conducting research and providing expertise on issues that impact the nation and communities we serve. The Teller Window is a publication featuring expert knowledge and insight from the New York Fed, including thoughts and perspectives from senior leaders. Learn about the history of the New York Fed and central banking in the United States through articles, speeches, photos and video. As part of our core mission, we supervise and regulate financial institutions in the Second District. Our primary objective is to maintain a safe and competitive U.S. and global banking system. The Governance & Culture Reform hub is designed to foster discussion about corporate governance and the reform of culture and behavior in the financial services industry. Here are all of the forms, instructions and other information related to regulatory and statistical reporting in one spot. The Federal Reserve Bank of New York works to promote sound and well-functioning financial systems and markets through its provision of industry and payment services, advancement of infrastructure reform in key markets and training and educational support to international institutions. The growing role of nonbank financial institutions, or NBFIs, in U.S. financial markets is a transformational trend with implications for monetary policy and financial stability. The New York Fed offers the Central Banking Seminar and several specialized courses for central bankers and financial supervisors. The Governance & Culture Reform hub is designed to foster discussion about corporate governance and the reform of culture and behavior in the financial services industry. NEW YORK—The Federal Reserve Bank of New York’s Center for Microeconomic Data today released the October 2026 Survey of Consumer Expectations , which shows that households’ inflation expectations remained unchanged at the short-, medium-, and longer-term horizons. Labor market expectations were mixed with unemployment and job loss expectations deteriorating, while job finding expectations improved. Income and spending growth expectations were broadly stable while delinquency expectations deteriorated.",
-    "original_lang": "en",
-    "relevance_score": 34,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp kỳ vọng/tâm lý đo trực tiếp; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Kỳ vọng thị trường",
-    "source_id": "nyfed-news",
-    "source_name": "NY Fed · tin/số liệu",
-    "source_tier": 1,
-    "agency": "Federal Reserve Bank of New York",
     "axis": "expectation",
     "law_status": "",
     "effective_date": "",
@@ -3319,6 +3353,36 @@
     "spread_titles": []
    },
    {
+    "title": "Inflation Expectations Stable; Labor Market Expectations Mixed",
+    "date": "2026-11-09",
+    "url": "https://www.newyorkfed.org/newsevents/news/research/2026/20261109",
+    "criteria": [],
+    "cluster_id": "",
+    "excerpt": "NEW YORK—The Federal Reserve Bank of New York’s Center for Microeconomic Data today released the October 2026 Survey of Consumer Expectations , which shows that households’ inflation expectations remained unchanged at the short-, medium-, and longer-term horizons.",
+    "original_excerpt": "At the New York Fed, our mission is to make the U.S. economy stronger and the financial system more stable for all segments of society. We do this by executing monetary policy, providing financial services, supervising banks and conducting research and providing expertise on issues that impact the nation and communities we serve. The Teller Window is a publication featuring expert knowledge and insight from the New York Fed, including thoughts and perspectives from senior leaders. Learn about the history of the New York Fed and central banking in the United States through articles, speeches, photos and video. As part of our core mission, we supervise and regulate financial institutions in the Second District. Our primary objective is to maintain a safe and competitive U.S. and global banking system. The Governance & Culture Reform hub is designed to foster discussion about corporate governance and the reform of culture and behavior in the financial services industry. Here are all of the forms, instructions and other information related to regulatory and statistical reporting in one spot. The Federal Reserve Bank of New York works to promote sound and well-functioning financial systems and markets through its provision of industry and payment services, advancement of infrastructure reform in key markets and training and educational support to international institutions. The growing role of nonbank financial institutions, or NBFIs, in U.S. financial markets is a transformational trend with implications for monetary policy and financial stability. The New York Fed offers the Central Banking Seminar and several specialized courses for central bankers and financial supervisors. The Governance & Culture Reform hub is designed to foster discussion about corporate governance and the reform of culture and behavior in the financial services industry. NEW YORK—The Federal Reserve Bank of New York’s Center for Microeconomic Data today released the October 2026 Survey of Consumer Expectations , which shows that households’ inflation expectations remained unchanged at the short-, medium-, and longer-term horizons. Labor market expectations were mixed with unemployment and job loss expectations deteriorating, while job finding expectations improved. Income and spending growth expectations were broadly stable while delinquency expectations deteriorated.",
+    "original_lang": "en",
+    "relevance_score": 34,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chạm trực tiếp kỳ vọng/tâm lý đo trực tiếp; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
+    "primary_topic": "Kỳ vọng thị trường",
+    "source_id": "nyfed-news",
+    "source_name": "NY Fed · tin/số liệu",
+    "source_tier": 1,
+    "agency": "Federal Reserve Bank of New York",
+    "axis": "expectation",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-25T03:09:44.866146+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "dup_count": 0,
+    "spread_nodes": [],
+    "spread_titles": []
+   },
+   {
     "title": "The central bank balance sheet",
     "date": "2026-11-05",
     "url": "https://www.bis.org/speeches/20261106-central-bank-balance-sheet",
@@ -3499,7 +3563,8 @@
     "silent_backfill": true,
     "spread_sources": [],
     "spread_nodes": [],
-    "dup_count": 0
+    "dup_count": 0,
+    "spread_titles": []
    },
    {
     "title": "Vikki Digital Bank mang đến trải nghiệm thanh toán số đa tiện ích mùa lễ hội",
@@ -3592,37 +3657,6 @@
     "spread_nodes": [],
     "dup_count": 0,
     "spread_titles": []
-   },
-   {
-    "title": "Nợ xấu giảm nhiệt ngân hàng tiếp tục củng cố bộ đệm dự phòng",
-    "date": "2026-12-25",
-    "url": "https://thoibaonganhang.vn/no-xau-giam-nhiet-ngan-hang-tiep-tuc-cung-co-bo-dem-du-phong-192685.html",
-    "criteria": [
-     "Tín dụng"
-    ],
-    "cluster_id": "credit-rates-fx",
-    "excerpt": "MBS Research dự báo chi phí dự phòng của 13 ngân hàng trong quý IV/2026 tăng 13,1% so với cùng kỳ năm trước, dù giảm 11,6% so với quý III.",
-    "original_excerpt": "Theo báo cáo ngành Ngân hàng công bố ngày 24/12/2026 của MBS Research, tỷ lệ nợ xấu bình quân tại 13 ngân hàng niêm yết trong phạm vi theo dõi dự kiến giảm 10 điểm cơ bản so với quý trước, xuống còn 2,02% vào cuối quý IV/2026. Cùng với việc đẩy mạnh thu hồi và xử lý các khoản nợ có vấn đề, các ngân hàng cũng tăng cường trích lập dự phòng rủi ro tín dụng. MBS Research dự báo chi phí dự phòng của 13 ngân hàng trong quý IV/2026 tăng 13,1% so với cùng kỳ năm trước, dù giảm 11,6% so với quý III. Tính chung cả năm 2026, chi phí này dự kiến tăng 29,7%. Ở nhóm NHTM nhà nước được dự báo tăng chi phí trích lập dự phòng 84,8% trong quý IV/2026 so với cùng kỳ. Ở nhóm NHTM cổ phần, chi phí trích lập dự kiến giảm khoảng 8% so với cùng kỳ, chủ yếu do mức nền cao của Sacombank trong quý IV/2025. Nếu loại trừ ngân hàng này, chi phí dự phòng của nhóm vẫn tăng khoảng 19%. Việc gia tăng trích lập có thể tạo sức ép lên lợi nhuận trong ngắn hạn, nhưng giúp các ngân hàng củng cố bộ đệm tài chính, nâng cao khả năng hấp thụ tổn thất và chủ động hơn trong xử lý các khoản nợ có vấn đề. Tiếp tục cơ cấu lại hệ thống, kiểm soát nợ xấu phát sinh mới Bên cạnh nỗ lực của từng TCTD, công tác xử lý nợ xấu còn được thúc đẩy thông qua quá trình cơ cấu lại hệ thống ngân hàng. Tại Hội nghị tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027 ngành Ngân hàng ngày 24/12, NHNN đánh giá công tác cơ cấu lại hệ thống các TCTD gắn với xử lý nợ xấu tiếp tục đạt nhiều kết quả tích cực. Đặc biệt, việc triển khai phương án chuyển giao bắt buộc đối với 4 ngân hàng đã bước đầu tạo chuyển biến tích cực về quản trị, tài chính, kết quả kinh doanh và xử lý nợ xấu. Tại Hội nghị, Thủ tướng Chính phủ Lê Minh Hưng yêu cầu ngành Ngân hàng tiếp tục cơ cấu lại thực chất, toàn diện hệ thống TCTD, tập trung xử lý nợ xấu và các TCTD yếu kém. Trong đó, cần tiếp tục nâng cao chất lượng tín dụng, kiểm soát chặt chẽ các lĩnh vực tiềm ẩn rủi ro, đẩy mạnh cơ cấu lại TCTD gắn với xử lý nợ xấu và hạn chế tối đa nợ xấu phát sinh mới. Tuy nhiên, tỷ lệ nợ xấu được dự báo giảm trong quý cuối năm không đồng nghĩa áp lực rủi ro đã được giải quyết căn bản. Theo MBS Research, quy mô nợ xấu của 13 ngân hàng trong phạm vi theo dõi vẫn tăng 29,6% so với cùng kỳ, gần gấp đôi tốc độ tăng dư nợ. Trong khi đó, tỷ lệ bao phủ nợ xấu bình quân dự kiến đạt 79,1% vào cuối quý IV, cải thiện so với mức 76% cuối quý III nhưng vẫn thấp hơn đáng kể mứ",
-    "original_lang": "vi",
-    "relevance_score": 28,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
-    "primary_topic": "Tín dụng",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "policy",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-25T17:45:14.573107+00:00",
-    "baseline": false,
-    "is_new_publication": false,
-    "silent_backfill": true,
-    "spread_sources": [],
-    "spread_nodes": [],
-    "dup_count": 0
    },
    {
     "title": "Federal Reserve Board - Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
@@ -5042,7 +5076,7 @@
   "fed_direct": {
    "status": "ok",
    "configured": true,
-   "checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "checked_at": "2026-12-26T00:35:43.256623+00:00",
    "baseline": false,
    "latest_date": "2026-12-24",
    "error": null,
@@ -5514,8 +5548,8 @@
     "matched_before_dedupe": 6,
     "new_count": 0,
     "baseline": false,
-    "latest_date": "2026-12-25",
-    "latest_title": "Chính phủ ban hành chính sách đặc thù tháo gỡ khó khăn về tạm hoãn xuất cảnh, xử lý mã số thuế tồn đọng",
+    "latest_date": "2026-12-26",
+    "latest_title": "Chỉ đạo, điều hành của Chính phủ, Thủ tướng Chính phủ nổi bật tuần 19-25/12/2026",
     "latest_matched_date": "2026-12-25",
     "latest_matched_title": "Techcombank được chấp thuận thành lập ngân hàng tại VIFC",
     "axis_counts": {
@@ -5547,33 +5581,33 @@
     "ok": true,
     "error": null,
     "listed": 25,
-    "matched": 13,
-    "matched_before_dedupe": 13,
-    "new_count": 0,
+    "matched": 14,
+    "matched_before_dedupe": 14,
+    "new_count": 1,
     "baseline": false,
-    "latest_date": "2026-12-25",
-    "latest_title": "NAPAS và Trung ương Hội Sinh viên Việt Nam ký kết hợp tác thúc đẩy thanh toán số trong cộng đồng sinh viên",
-    "latest_matched_date": "2026-12-25",
-    "latest_matched_title": "VIFC DN từ hoàn thiện thể chế đến thu hút dòng vốn",
+    "latest_date": "2026-12-26",
+    "latest_title": "Ngân hàng tăng lớp bảo vệ cho khách hàng thanh toán không tiếp xúc",
+    "latest_matched_date": "2026-12-26",
+    "latest_matched_title": "Ngân hàng tăng lớp bảo vệ cho khách hàng thanh toán không tiếp xúc",
     "axis_counts": {
      "data": 0,
      "policy": 4,
-     "expectation": 9
+     "expectation": 10
     },
-    "capped_out": 1,
+    "capped_out": 2,
     "duplicates_merged": 1,
     "retained_in_store": 12,
     "retained_axis_counts": {
      "data": 0,
-     "policy": 2,
-     "expectation": 10
+     "policy": 1,
+     "expectation": 11
     },
     "filtered": 13,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
     "filtered_ceremonial": 1,
-    "filtered_low_relevance": 11
+    "filtered_low_relevance": 10
    },
    {
     "id": "fed-direct",
@@ -5696,18 +5730,18 @@
   ],
   "sources_ok": 15,
   "sources_total": 16,
-  "multi_new_count": 0,
+  "multi_new_count": 1,
   "axis_counts": {
    "data": 7,
-   "policy": 46,
-   "expectation": 18
+   "policy": 45,
+   "expectation": 19
   },
   "law_upcoming_count": 0,
   "cluster_attached": {},
   "prev_matched_count": 1,
   "prev_new_count": 0,
-  "prev_checked_at": "2026-12-25T14:05:57.436243+00:00",
-  "message": "Đã quét tapchinganhang.gov.vn 00:45 26/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; ghi nhận bổ sung im lặng 12 bài cũ chưa thấy, không tính bài mới; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 15/16 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí; nguồn lỗi: NHNN · tin điều hành/văn bản (không kết luận 0 tin ở nguồn lỗi). Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 90 trùng."
+  "prev_checked_at": "2026-12-25T17:45:14.573107+00:00",
+  "message": "Đã quét tapchinganhang.gov.vn 07:35 26/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; ghi nhận bổ sung im lặng 12 bài cũ chưa thấy, không tính bài mới; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 15/16 nguồn trực tiếp, 1 mục mới thật ngoài tạp chí; nguồn lỗi: NHNN · tin điều hành/văn bản (không kết luận 0 tin ở nguồn lỗi). Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 90 trùng."
  },
  "scan_sources_state": {
   "fed-press": {
@@ -5734,7 +5768,7 @@
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "fed-speeches": {
@@ -5756,7 +5790,7 @@
     "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "nyfed-news": {
@@ -6147,7 +6181,7 @@
     "https://www.newyorkfed.org/newsevents/news/aboutthefed/2019/20190109"
    ],
    "latest_date": "2026-12-07",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "bea": {
@@ -6206,7 +6240,7 @@
     "https://apps.bea.gov/newsreleases/international/mnc/2013/mnc2011.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "sec-press": {
@@ -6238,7 +6272,7 @@
     "https://www.sec.gov/newsroom/press-releases/2026-113-sec-announces-enforcement-annual-results-fiscal-year-2026"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "sec-speeches": {
@@ -6270,7 +6304,7 @@
     "https://www.sec.gov/newsroom/speeches-statements/uyeda-remarks-2026-fia-asia-derivatives-conference-120226"
    ],
    "latest_date": "2026-12-20",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "federal-register": {
@@ -6317,7 +6351,7 @@
     "https://www.federalregister.gov/documents/2026/11/19/2026-23614/customer-due-diligence-requirements-for-covered-financial-institutions"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "bis-press": {
@@ -6331,7 +6365,7 @@
     "https://www.bis.org/media-releases/20261110-appointments-bis-global-payments-standard-setting-body-and-consultative-council-americas"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "bis-speeches": {
@@ -6348,7 +6382,7 @@
     "https://www.bis.org/speeches/20261013-periphery-core-financial-health-and-central-banks-mandates"
    ],
    "latest_date": "2026-12-01",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "sbv": {
@@ -6374,7 +6408,7 @@
     "https://sbv.gov.vn/vi/w/h%E1%BB%99i-ngh%E1%BB%8B-ban-th%C6%B0%E1%BB%9Dng-v%E1%BB%A5-ban-ch%E1%BA%A5p-h%C3%A0nh-c%C3%B4ng-%C4%91o%C3%A0n-ng%C3%A2n-h%C3%A0ng-vi%E1%BB%87t-nam-l%E1%BA%A7n-th%E1%BB%A9-t%C6%B0-kh%C3%B3a-viii-nhi%E1%BB%87m-k%E1%BB%B3-2025-2030"
    ],
    "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": "Liệt kê 0 mục — trang nguồn không đọc được danh mục trong lượt này"
   },
   "congbao": {
@@ -6407,7 +6441,7 @@
     "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-124-2026-vbhn-tt-nhnn-472258.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "nso": {
@@ -6427,7 +6461,7 @@
     "https://www.nso.gov.vn/su-kien/2026/12/cuc-thong-ke-lam-viec-voi-ubnd-tinh-tay-ninh-ve-viec-su-dung-so-lieu-thong-tin-thong-ke-nha-nuoc/"
    ],
    "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "baochinhphu": {
@@ -6533,10 +6567,12 @@
     "https://baochinhphu.vn/tong-ket-giai-doan-bao-ve-nen-doc-lap-1945-1975-tao-nhung-gia-tri-moi-dong-gop-moi-ve-ly-luan-va-thuc-tien-102261225181052874.htm",
     "https://baochinhphu.vn/mo-rong-ho-tro-cong-nhan-lao-dong-co-hoan-canh-kho-khan-102261225183705675.htm",
     "https://baochinhphu.vn/gelex-sbi-holdings-fpt-va-vixex-hop-tac-thuc-day-cong-nghe-blockchain-va-tai-chinh-so-102261225183251316.htm",
-    "https://baochinhphu.vn/chinh-phu-ban-hanh-chinh-sach-dac-thu-thao-go-kho-khan-cho-nguoi-nop-thue-102261225223555799.htm"
+    "https://baochinhphu.vn/chinh-phu-ban-hanh-chinh-sach-dac-thu-thao-go-kho-khan-cho-nguoi-nop-thue-102261225223555799.htm",
+    "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-noi-bat-tuan-19-25-12-2026-102261224161135344.htm",
+    "https://baochinhphu.vn/chuong-trinh-cong-tac-cua-uy-ban-thuong-vu-quoc-hoi-nam-2027-102261226010045223.htm"
    ],
-   "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "latest_date": "2026-12-26",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   },
   "thoibaonganhang": {
@@ -6606,10 +6642,12 @@
     "https://thoibaonganhang.vn/van-hoa-minh-bach-giup-sme-ra-quyet-dinh-nhanh-hon-192690.html",
     "https://thoibaonganhang.vn/ngan-hang-tiep-suc-doanh-nghiep-mua-cao-diem-192688.html",
     "https://thoibaonganhang.vn/v-green-dong-loat-khai-truong-10-sieu-tram-sac-dau-tien-tien-toi-hoan-thien-83-tram-sac-truoc-tet-nguyen-dan-192696.html",
-    "https://thoibaonganhang.vn/napas-va-trung-uong-hoi-sinh-vien-viet-nam-ky-ket-hop-tac-thuc-day-thanh-toan-so-trong-cong-dong-sinh-vien-192697.html"
+    "https://thoibaonganhang.vn/napas-va-trung-uong-hoi-sinh-vien-viet-nam-ky-ket-hop-tac-thuc-day-thanh-toan-so-trong-cong-dong-sinh-vien-192697.html",
+    "https://thoibaonganhang.vn/ngan-hang-tang-lop-bao-ve-cho-khach-hang-thanh-toan-khong-tiep-xuc-192532.html",
+    "https://thoibaonganhang.vn/den-nam-2030-ca-nuoc-co-khoang-140-nghin-to-hop-tac-192695.html"
    ],
-   "latest_date": "2026-12-25",
-   "last_checked_at": "2026-12-25T17:45:14.573107+00:00",
+   "latest_date": "2026-12-26",
+   "last_checked_at": "2026-12-26T00:35:43.256623+00:00",
    "last_error": null
   }
  },
@@ -6961,6 +6999,6 @@
   ],
   "latest_date": "2026-12-24",
   "baseline_done": true,
-  "last_checked_at": "2026-12-25T17:45:14.573107+00:00"
+  "last_checked_at": "2026-12-26T00:35:43.256623+00:00"
  }
 }
