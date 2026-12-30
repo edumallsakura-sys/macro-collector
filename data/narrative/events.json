@@ -273,11 +273,11 @@
      "change": "Bài sớm nhất trong cụm đo được: đóng khung vị thế, chưa lộ trình kỹ thuật.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, đọc ẩn ý.",
      "limit": "Là bài sớm nhất trong 7 bài đã đo, không khẳng định là bài đầu tiên toàn internet.",
-     "sha256": "c9a77de8d707e137ade006b3bfdc55c24cabf97ae6a0cb64404f10d3b41095ff",
+     "sha256": "f75c00f50d268467a49ad5d9b45db510523080a6d472356534cdf2eb361da90f",
      "seen_title": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu",
-     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ ba 29/12/2026 13:09 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thành",
+     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ tư 30/12/2026 09:11 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thành",
      "last_status": "ok",
-     "last_checked_at": "2026-12-29T06:09:25.760474+00:00"
+     "last_checked_at": "2026-12-30T02:11:24.418409+00:00"
     },
     {
      "stage": "analysis",
@@ -289,11 +289,11 @@
      "change": "Thêm lộ trình 3 giai đoạn và điều kiện rủi ro — phần quyết định tốc độ tiền thật.",
      "reliability": "Tầng 2 — phân tích chuyên môn, không phải văn bản điều hành.",
      "limit": "Lộ trình là đề xuất của tác giả, chưa phải cam kết chính thức có mốc pháp lý.",
-     "sha256": "99485c1d9ae53816fde4eba82b02708abba5a9775cee754158b4ad31bb6e58a7",
+     "sha256": "71da63d555f4a0f47e1e466f717cb214ead1fce84d210ac63ed835a56241a30e",
      "seen_title": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam",
-     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam Thứ ba 29/12/2026 13:09 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Ho",
+     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam Thứ tư 30/12/2026 09:03 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Ho",
      "last_status": "ok",
-     "last_checked_at": "2026-12-29T06:09:25.760474+00:00"
+     "last_checked_at": "2026-12-30T02:11:24.418409+00:00"
     },
     {
      "stage": "repost",
@@ -325,11 +325,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động Thứ ba 29/12/2026 13:09 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ ",
-     "sha256": "d95008a60a306a1d460d6e7913f55ed0214618a974eff596699ada74f2b73de0",
+     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động Thứ tư 30/12/2026 09:03 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ ",
+     "sha256": "bff6d493b032c41647890df5d165d23aa924c3a68a73844f12dc2d52d9f1c72b",
      "seen_title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
      "last_status": "ok",
-     "last_checked_at": "2026-12-29T06:09:25.760474+00:00"
+     "last_checked_at": "2026-12-30T02:11:24.418409+00:00"
     },
     {
      "stage": "scan",
@@ -373,11 +373,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam Thứ ba 29/12/2026 13:09 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng H",
-     "sha256": "af6368a7ee8688309abfedd30afb53fd891e5c64ad76d406732c790a14df8eb6",
+     "excerpt": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam Thứ tư 30/12/2026 09:03 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng H",
+     "sha256": "3240eda983412dd98832559f27364956797f4e08949b775ae3efeefa2d7f73e1",
      "seen_title": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-29T06:09:25.760474+00:00"
+     "last_checked_at": "2026-12-30T02:11:24.418409+00:00"
     },
     {
      "stage": "scan",
@@ -389,11 +389,11 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế Thứ ba 29/12/2026 13:09 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạ",
-     "sha256": "155bf2782047a867e0d21e779053fd65a71c8fb69c93ef72e6acc0698d5c93d2",
+     "excerpt": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế Thứ tư 30/12/2026 09:03 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạ",
+     "sha256": "a9eb1f66351279b5640bf108a66dbabe560630590714924295fe07bc18d10488",
      "seen_title": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế",
      "last_status": "ok",
-     "last_checked_at": "2026-12-29T06:09:25.760474+00:00"
+     "last_checked_at": "2026-12-30T02:11:24.418409+00:00"
     },
     {
      "stage": "scan",
@@ -627,11 +627,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới Thứ ba 29/12/2026 13:09 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàn",
-     "sha256": "ee21538e0a03d3d4f512f47a78eeb8f65db706cce0838c3acc85460d64febf70",
+     "excerpt": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới Thứ tư 30/12/2026 09:02 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiệ",
+     "sha256": "ae59cfb2d6c6744e2353057fa73bc99dc273ec8f620f08744f2dfb3381bd9965",
      "seen_title": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới",
      "last_status": "ok",
-     "last_checked_at": "2026-12-29T06:09:25.760474+00:00"
+     "last_checked_at": "2026-12-30T02:11:24.418409+00:00"
     },
     {
      "stage": "scan",
@@ -1106,10 +1106,10 @@
    ]
   }
  ],
- "generated_at": "2026-12-29T11:56:36.087178+00:00",
+ "generated_at": "2026-12-30T02:11:24.418409+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
+ "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
  "scan_seen_urls": [
   "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
   "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
@@ -1230,7 +1230,7 @@
   "https://tapchinganhang.gov.vn/tac-dong-cua-bat-on-dia-chinh-tri-den-su-on-dinh-cua-he-thong-ngan-hang-va-vai-tro-cua-cac-chinh-sach-vi-mo-17641.html"
  ],
  "scan": {
-  "checked_at": "2026-12-29T21:03:15.515209+00:00",
+  "checked_at": "2026-12-30T02:11:24.418409+00:00",
   "source": "tapchinganhang.gov.vn",
   "pages_ok": 1,
   "pages_total": 1,
@@ -1284,7 +1284,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 40,
+    "dup_count": 41,
     "event_id": "d5728961515963f32049d048",
     "fed_direct": {
      "event_id": "d5728961515963f32049d048",
@@ -1401,7 +1401,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 42,
+    "dup_count": 43,
     "event_id": "724174bfd0ca04468f195a8f",
     "fed_direct": {
      "event_id": "724174bfd0ca04468f195a8f",
@@ -1625,7 +1625,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 39,
+    "dup_count": 40,
     "event_id": "e5e3ea662eb32af79830c9fe",
     "fed_direct": {
      "event_id": "e5e3ea662eb32af79830c9fe",
@@ -1743,6 +1743,7 @@
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
+     "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin"
     ],
     "original_excerpt": "Federal Reserve Board - Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect Official w",
@@ -1789,7 +1790,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 39,
+    "dup_count": 40,
     "event_id": "db66f9a7ddfc7448476d5741",
     "fed_direct": {
      "event_id": "db66f9a7ddfc7448476d5741",
@@ -2303,7 +2304,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 39,
+    "dup_count": 40,
     "event_id": "e6e027f17524ab51f287ad78",
     "fed_direct": {
      "event_id": "e6e027f17524ab51f287ad78",
@@ -2545,10 +2546,23 @@
     "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
-    "spread_sources": [],
-    "dup_count": 0,
-    "spread_nodes": [],
-    "spread_titles": [],
+    "spread_sources": [
+     "Công báo Chính phủ · văn bản luật"
+    ],
+    "dup_count": 1,
+    "spread_nodes": [
+     {
+      "title": "Thông tư số 60/2026/TT-NHNN quy định về điều kiện, hồ sơ, thủ tục chấp thuận việc tổ chức lại tổ chức tài chính vi mô",
+      "source_name": "Công báo Chính phủ · văn bản luật",
+      "source_tier": 1,
+      "date": "2026-12-17",
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-60-2026-tt-nhnn-472227.htm",
+      "origin": "mirror"
+     }
+    ],
+    "spread_titles": [
+     "Thông tư số 60/2026/TT-NHNN quy định về điều kiện, hồ sơ, thủ tục chấp thuận việc tổ chức lại tổ chức tài chính vi mô"
+    ],
     "origin": "original",
     "mirror_of": "",
     "rank_score": 41
@@ -2805,6 +2819,40 @@
     "rank_score": 57
    },
    {
+    "title": "Nghị định số 447/2026/NĐ-CP về quản lý cán cân thanh toán quốc tế và trạng thái đầu tư quốc tế của Việt Nam",
+    "date": "2026-12-18",
+    "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-447-2026-nd-cp-472230.htm",
+    "criteria": [
+     "Plumbing"
+    ],
+    "cluster_id": "global-plumbing",
+    "excerpt": "Nghị định số 447/2026/NĐ-CP về quản lý cán cân thanh toán quốc tế và trạng thái đầu tư quốc tế của Việt Nam do Chính phủ ban hành ngày 18/12/2026. Văn bản có hiệu lực từ ngày 01/01/2027. Đăng Công báo số 670.",
+    "original_excerpt": "Nghị định số 447/2026/NĐ-CP về quản lý cán cân thanh toán quốc tế và trạng thái đầu tư quốc tế của Việt Nam do Chính phủ ban hành ngày 18/12/2026.",
+    "original_lang": "vi",
+    "relevance_score": 34,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
+    "primary_topic": "Plumbing",
+    "source_id": "congbao",
+    "source_name": "Công báo Chính phủ · văn bản luật",
+    "source_tier": 1,
+    "agency": "Chính phủ",
+    "axis": "policy",
+    "law_status": "upcoming",
+    "effective_date": "2027-01-01",
+    "comments_close": "",
+    "detected_at": "2026-12-30T02:11:24.418409+00:00",
+    "baseline": false,
+    "is_new_publication": false,
+    "silent_backfill": true,
+    "spread_sources": [],
+    "spread_nodes": [],
+    "dup_count": 0,
+    "mirror_of": "",
+    "origin": "",
+    "rank_score": 49
+   },
+   {
     "title": "The Federal Reserve Did Not Intervene in FX Markets During the Third Quarter; The U.S. Treasury Purchased Japanese Yen in FX Markets During the Same Period",
     "date": "2026-11-12",
     "url": "https://www.newyorkfed.org/newsevents/news/markets/2026/20261112",
@@ -2899,39 +2947,6 @@
     "spread_titles": [],
     "origin": "",
     "rank_score": 37
-   },
-   {
-    "title": "Treasury, IRS Issue Proposed Regulations on New Reporting for Fiscal Sponsorship Arrangements",
-    "date": "2026-12-29",
-    "url": "https://home.treasury.gov/news/press-releases/sb0722/",
-    "criteria": [],
-    "cluster_id": "",
-    "excerpt": "The proposed regulations would establish the definitions used to determine which arrangements must be reported while advancing Treasury’s broader Form 990 transparency initiative , which includes plans for clearer reporting on government contracts, government grants, and fiscal sponsorship arrangements.",
-    "original_excerpt": "Share sensitive information only on official, secure websites. WASHINGTON — The Department of the Treasury and the Internal Revenue Service today issued proposed regulations that would require public charities serving as fiscal sponsors to report information about certain fiscal sponsorship arrangements on their annual information returns. “Treasury and the IRS are continuing to improve transparency, strengthen tax administration, and provide clearer reporting on the activities of tax-exempt organizations involved in fiscal sponsorship arrangements. Today’s proposed rules help to prevent nonprofit status from being used to enable or conceal fraud, abuse, and illegal extremist activity.” “The proposed rules improve transparency for donors to tax-exempt charities,” said IRS Chief Executive Officer Frank J. “With the rules in place, the public will have a better view into how exempt organizations use donated funds to support the activities of other entities they sponsor. The rules will similarly aid the IRS in ensuring that donated funds are being used to further the entity’s charitable purpose.” If finalized as proposed, the regulations would require fiscal sponsors to report a limited set of information for tax years beginning in 2026, with the option of using a streamlined format to be described at a later date. Full reporting on the new Schedule P would be required for tax years beginning in 2027 or later. Because most Form 990 information is available for public inspection, the proposal would provide the public with more project-specific information about how charitable funds are used. The additional information would help Treasury and the IRS understand the scope of fiscal sponsorship activity, including activities and grants outside the United States; assess the risk of noncompliance; and allocate examination and other resources. Tax law generally requires most tax-exempt organizations to file an annual information return reporting information about their finances and activities. Current Form 990 rules do not require fiscal sponsors to separately identify and report each fiscal sponsorship arrangement. The proposed regulations would add reporting requirements but would not establish or imply any conclusion for purposes of any other provision of the Code. Fiscal sponsorship is an umbrella term for several types of arrangements in which a public charity re",
-    "original_lang": "en",
-    "relevance_score": 34,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
-    "primary_topic": "Thông tin",
-    "source_id": "treasury-press",
-    "source_name": "Treasury · thông cáo Kho bạc Mỹ",
-    "source_tier": 1,
-    "agency": "U.S. Department of the Treasury",
-    "axis": "policy",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-29T16:24:24.153807+00:00",
-    "baseline": false,
-    "is_new_publication": true,
-    "silent_backfill": false,
-    "spread_sources": [],
-    "spread_nodes": [],
-    "dup_count": 0,
-    "mirror_of": "",
-    "origin": "",
-    "rank_score": 53,
-    "spread_titles": []
    },
    {
     "title": "Short- and Medium-Term Inflation Expectations Decline; Household Finance Expectations Mixed",
@@ -3094,6 +3109,39 @@
     "rank_score": 37
    },
    {
+    "title": "Treasury, IRS Issue Proposed Regulations on New Reporting for Fiscal Sponsorship Arrangements",
+    "date": "2026-12-29",
+    "url": "https://home.treasury.gov/news/press-releases/sb0722/",
+    "criteria": [],
+    "cluster_id": "",
+    "excerpt": "The proposed regulations would establish the definitions used to determine which arrangements must be reported while advancing Treasury’s broader Form 990 transparency initiative , which includes plans for clearer reporting on government contracts, government grants, and fiscal sponsorship arrangements.",
+    "original_excerpt": "Share sensitive information only on official, secure websites. WASHINGTON — The Department of the Treasury and the Internal Revenue Service today issued proposed regulations that would require public charities serving as fiscal sponsors to report information about certain fiscal sponsorship arrangements on their annual information returns. “Treasury and the IRS are continuing to improve transparency, strengthen tax administration, and provide clearer reporting on the activities of tax-exempt organizations involved in fiscal sponsorship arrangements. Today’s proposed rules help to prevent nonprofit status from being used to enable or conceal fraud, abuse, and illegal extremist activity.” “The proposed rules improve transparency for donors to tax-exempt charities,” said IRS Chief Executive Officer Frank J. “With the rules in place, the public will have a better view into how exempt organizations use donated funds to support the activities of other entities they sponsor. The rules will similarly aid the IRS in ensuring that donated funds are being used to further the entity’s charitable purpose.” If finalized as proposed, the regulations would require fiscal sponsors to report a limited set of information for tax years beginning in 2026, with the option of using a streamlined format to be described at a later date. Full reporting on the new Schedule P would be required for tax years beginning in 2027 or later. Because most Form 990 information is available for public inspection, the proposal would provide the public with more project-specific information about how charitable funds are used. The additional information would help Treasury and the IRS understand the scope of fiscal sponsorship activity, including activities and grants outside the United States; assess the risk of noncompliance; and allocate examination and other resources. Tax law generally requires most tax-exempt organizations to file an annual information return reporting information about their finances and activities. Current Form 990 rules do not require fiscal sponsors to separately identify and report each fiscal sponsorship arrangement. The proposed regulations would add reporting requirements but would not establish or imply any conclusion for purposes of any other provision of the Code. Fiscal sponsorship is an umbrella term for several types of arrangements in which a public charity re",
+    "original_lang": "en",
+    "relevance_score": 34,
+    "relevance_priority": "watch",
+    "relevance_reason": "Chỉ khớp từ khóa chung, chưa thấy tín hiệu dòng tiền hệ thống.",
+    "primary_topic": "Thông tin",
+    "source_id": "treasury-press",
+    "source_name": "Treasury · thông cáo Kho bạc Mỹ",
+    "source_tier": 1,
+    "agency": "U.S. Department of the Treasury",
+    "axis": "policy",
+    "law_status": "",
+    "effective_date": "",
+    "comments_close": "",
+    "detected_at": "2026-12-29T16:24:24.153807+00:00",
+    "baseline": false,
+    "is_new_publication": true,
+    "silent_backfill": false,
+    "spread_sources": [],
+    "spread_nodes": [],
+    "dup_count": 0,
+    "mirror_of": "",
+    "origin": "",
+    "rank_score": 53,
+    "spread_titles": []
+   },
+   {
     "title": "CFTC Obtains Civil Monetary Penalty and Trading Ban Against Former Head of Rates for Interest Rate Swap Violations",
     "date": "2026-12-22",
     "url": "https://www.cftc.gov/PressRoom/PressReleases/9340-26",
@@ -3123,7 +3171,7 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 44,
+    "rank_score": 41,
     "spread_titles": []
    },
    {
@@ -3390,7 +3438,7 @@
     "spread_nodes": [],
     "spread_titles": [],
     "origin": "",
-    "rank_score": 41
+    "rank_score": 39
    },
    {
     "title": "Basel Committee publishes a targeted review of the Principles for Sound Liquidity Risk Management and Supervision",
@@ -3422,7 +3470,7 @@
     "spread_nodes": [],
     "spread_titles": [],
     "origin": "",
-    "rank_score": 41
+    "rank_score": 39
    },
    {
     "title": "CFTC Staff Extends Temporary No-Action Letter on Capital and Financial Reporting for Certain U.K. Nonbank Swap Dealers",
@@ -3445,7 +3493,7 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-29T21:03:15.515209+00:00",
+    "detected_at": "2026-12-30T02:11:24.418409+00:00",
     "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
@@ -3783,7 +3831,7 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-29T21:03:15.515209+00:00",
+    "detected_at": "2026-12-30T02:11:24.418409+00:00",
     "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
@@ -4381,7 +4429,7 @@
     "dup_count": 0,
     "spread_titles": [],
     "origin": "",
-    "rank_score": 44
+    "rank_score": 41
    },
    {
     "title": "VIFC DN từ hoàn thiện thể chế đến thu hút dòng vốn",
@@ -4459,7 +4507,7 @@
     "mirror_of": "",
     "origin": "",
     "rank_score": 37,
-    "archived_at": "2026-12-29T21:03:15.515209+00:00"
+    "archived_at": "2026-12-30T02:11:24.418409+00:00"
    },
    {
     "title": "Artificial intelligence, monetary policy and financial stability",
@@ -4501,7 +4549,7 @@
     "mirror_of": "",
     "origin": "",
     "rank_score": 37,
-    "archived_at": "2026-12-29T21:03:15.515209+00:00"
+    "archived_at": "2026-12-30T02:11:24.418409+00:00"
    },
    {
     "title": "Short- and Medium-Term Inflation Expectations Increase; Labor Market Expectations Improve",
@@ -4543,7 +4591,7 @@
     "mirror_of": "",
     "origin": "",
     "rank_score": 37,
-    "archived_at": "2026-12-29T21:03:15.515209+00:00"
+    "archived_at": "2026-12-30T02:11:24.418409+00:00"
    },
    {
     "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
@@ -4628,17 +4676,17 @@
     "mirror_of": "",
     "origin": "",
     "rank_score": 57,
-    "archived_at": "2026-12-29T21:03:15.515209+00:00"
+    "archived_at": "2026-12-30T02:11:24.418409+00:00"
    }
   ],
   "funnel": {
-   "listed_total": 820,
+   "listed_total": 823,
    "duplicates_merged": 41,
-   "filtered_total": 412,
-   "filtered_index_ceremonial_old": 401,
+   "filtered_total": 413,
+   "filtered_index_ceremonial_old": 402,
    "filtered_unread_clean": 11,
-   "relevant_matched_this_run": 45,
-   "relevant_in_store": 67,
+   "relevant_matched_this_run": 47,
+   "relevant_in_store": 68,
    "archive_in_store": 5,
    "capped_out": 0
   },
@@ -4648,7 +4696,7 @@
   "fed_direct": {
    "status": "ok",
    "configured": true,
-   "checked_at": "2026-12-29T21:03:15.515209+00:00",
+   "checked_at": "2026-12-30T02:11:24.418409+00:00",
    "baseline": false,
    "latest_date": "2026-12-28",
    "error": null,
@@ -4671,7 +4719,7 @@
     "url": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -4698,7 +4746,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 2,
@@ -4715,7 +4763,7 @@
     "url": "https://www.federalreserve.gov/feeds/speeches.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 15,
@@ -4742,7 +4790,7 @@
      "expectation": 2
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 3,
@@ -4759,7 +4807,7 @@
     "url": "https://www.newyorkfed.org/newsevents/news",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 384,
@@ -4786,7 +4834,7 @@
      "expectation": 2
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 53,
     "filtered_unread_clean": 0,
@@ -4803,7 +4851,7 @@
     "url": "https://apps.bea.gov/rss/rss.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 52,
@@ -4830,7 +4878,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 49,
     "filtered_unread_clean": 0,
@@ -4847,7 +4895,7 @@
     "url": "https://www.sec.gov/news/pressreleases.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -4874,7 +4922,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 21,
     "filtered_unread_clean": 0,
@@ -4891,7 +4939,7 @@
     "url": "https://www.sec.gov/news/speeches-statements.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -4918,7 +4966,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 25,
     "filtered_unread_clean": 4,
@@ -4935,7 +4983,7 @@
     "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&conditions%5Bagencies%5D%5B%5D=federal-reserve-system&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bagencies%5D%5B%5D=treasury-department",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -4962,7 +5010,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 15,
     "filtered_unread_clean": 0,
@@ -4979,7 +5027,7 @@
     "url": "https://www.bis.org/doclist/all_pressrels.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 7,
@@ -5006,7 +5054,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 3,
     "filtered_unread_clean": 1,
@@ -5023,7 +5071,7 @@
     "url": "https://home.treasury.gov/news/press-releases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5050,7 +5098,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 6,
     "filtered_unread_clean": 0,
@@ -5067,7 +5115,7 @@
     "url": "https://www.financialresearch.gov/briefs/feed.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5094,7 +5142,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 10,
     "filtered_unread_clean": 0,
@@ -5111,7 +5159,7 @@
     "url": "https://www.cftc.gov/PressRoom/PressReleases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 30,
@@ -5138,7 +5186,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 22,
     "filtered_unread_clean": 0,
@@ -5155,7 +5203,7 @@
     "url": "https://www.bis.org/doclist/mgmtspeeches.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5182,7 +5230,7 @@
      "expectation": 1
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 8,
     "filtered_unread_clean": 1,
@@ -5234,7 +5282,7 @@
      "policy": 5,
      "expectation": 0
     },
-    "mirror_count": 0
+    "mirror_count": 1
    },
    {
     "id": "congbao",
@@ -5244,41 +5292,41 @@
     "url": "https://congbao.chinhphu.vn/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
-    "listed": 6,
-    "listed_checked": 6,
-    "matched": 0,
-    "matched_before_dedupe": 0,
+    "listed": 9,
+    "listed_checked": 9,
+    "matched": 2,
+    "matched_before_dedupe": 2,
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-23",
-    "latest_title": "Văn bản hợp nhất số 81/2026/VBHN-TT-BQP hợp nhất Thông tư Quy định về tuyển chọn, tuyển dụng quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng",
-    "latest_matched_date": null,
-    "latest_matched_title": null,
+    "latest_title": "Nghị định số 447/2026/NĐ-CP về quản lý cán cân thanh toán quốc tế và trạng thái đầu tư quốc tế của Việt Nam",
+    "latest_matched_date": "2026-12-18",
+    "latest_matched_title": "Nghị định số 447/2026/NĐ-CP về quản lý cán cân thanh toán quốc tế và trạng thái đầu tư quốc tế của Việt Nam",
     "axis_counts": {
      "data": 0,
-     "policy": 0,
+     "policy": 2,
      "expectation": 0
     },
     "capped_out": 0,
     "duplicates_merged": 0,
-    "retained_in_store": 1,
+    "retained_in_store": 2,
     "retained_axis_counts": {
      "data": 0,
-     "policy": 1,
+     "policy": 2,
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
-    "filtered": 6,
+    "filtered": 7,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
     "filtered_ceremonial": 1,
-    "filtered_low_relevance": 5
+    "filtered_low_relevance": 6
    },
    {
     "id": "nso",
@@ -5288,7 +5336,7 @@
     "url": "https://www.nso.gov.vn/feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5315,7 +5363,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 9,
     "filtered_unread_clean": 0,
@@ -5332,7 +5380,7 @@
     "url": "https://baochinhphu.vn/rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 50,
@@ -5341,8 +5389,8 @@
     "matched_before_dedupe": 1,
     "new_count": 0,
     "baseline": false,
-    "latest_date": "2026-12-29",
-    "latest_title": "ACB vào Top 10 doanh nghiệp tư nhân đóng góp ngân sách lớn nhất Việt Nam",
+    "latest_date": "2026-12-30",
+    "latest_title": "Kết luận của Ban Bí thư về phát triển Viện Hàn lâm Khoa học và Công nghệ Việt Nam phục vụ đất nước trong kỷ nguyên mới",
     "latest_matched_date": "2026-12-29",
     "latest_matched_title": "Chứng khoán Việt năm 2026: 10 dấu mốc lớn định hình thị trường mới",
     "axis_counts": {
@@ -5359,14 +5407,14 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 49,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 8,
-    "filtered_low_relevance": 41
+    "filtered_ceremonial": 9,
+    "filtered_low_relevance": 40
    },
    {
     "id": "thoibaonganhang",
@@ -5376,7 +5424,7 @@
     "url": "https://thoibaonganhang.vn/rss_feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -5385,8 +5433,8 @@
     "matched_before_dedupe": 0,
     "new_count": 0,
     "baseline": false,
-    "latest_date": "2026-12-29",
-    "latest_title": "Thủ tướng Mỗi đồng vốn phải được sử dụng tiết kiệm hiệu quả mỗi dự án bị chậm là có lỗi với sự phát triển",
+    "latest_date": "2026-12-30",
+    "latest_title": "OCB thông báo thay đổi địa điểm hoạt động Chi nhánh Long An",
     "latest_matched_date": null,
     "latest_matched_title": null,
     "axis_counts": {
@@ -5403,14 +5451,14 @@
      "expectation": 8
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 25,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 4,
-    "filtered_low_relevance": 21
+    "filtered_ceremonial": 1,
+    "filtered_low_relevance": 24
    },
    {
     "id": "fed-direct",
@@ -5536,15 +5584,15 @@
   "multi_new_count": 0,
   "axis_counts": {
    "data": 5,
-   "policy": 32,
+   "policy": 34,
    "expectation": 8
   },
-  "law_upcoming_count": 0,
+  "law_upcoming_count": 2,
   "cluster_attached": {},
   "prev_matched_count": 0,
   "prev_new_count": 0,
-  "prev_checked_at": "2026-12-29T18:50:12.313148+00:00",
-  "message": "Đã quét tapchinganhang.gov.vn 04:03 30/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 19/19 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí. Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 38 trùng."
+  "prev_checked_at": "2026-12-29T21:03:15.515209+00:00",
+  "message": "Đã quét tapchinganhang.gov.vn 09:11 30/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 19/19 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí. Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 38 trùng."
  },
  "scan_sources_state": {
   "fed-press": {
@@ -5572,10 +5620,10 @@
     "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm"
    ],
    "latest_date": "2026-12-29",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "fed-press",
@@ -5585,7 +5633,7 @@
     "url": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -5606,7 +5654,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 2,
@@ -5635,10 +5683,10 @@
     "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "fed-speeches",
@@ -5648,7 +5696,7 @@
     "url": "https://www.federalreserve.gov/feeds/speeches.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 15,
@@ -5669,7 +5717,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 3,
@@ -6067,10 +6115,10 @@
     "https://www.newyorkfed.org/newsevents/news/aboutthefed/2019/20190109"
    ],
    "latest_date": "2026-12-07",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "nyfed-news",
@@ -6080,7 +6128,7 @@
     "url": "https://www.newyorkfed.org/newsevents/news",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 384,
@@ -6101,7 +6149,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 53,
     "filtered_unread_clean": 0,
@@ -6167,10 +6215,10 @@
     "https://apps.bea.gov/newsreleases/international/mnc/2013/mnc2011.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bea",
@@ -6180,7 +6228,7 @@
     "url": "https://apps.bea.gov/rss/rss.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 52,
@@ -6201,7 +6249,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 49,
     "filtered_unread_clean": 0,
@@ -6240,10 +6288,10 @@
     "https://www.sec.gov/newsroom/press-releases/2026-113-sec-announces-enforcement-annual-results-fiscal-year-2026"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "sec-press",
@@ -6253,7 +6301,7 @@
     "url": "https://www.sec.gov/news/pressreleases.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -6274,7 +6322,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 21,
     "filtered_unread_clean": 0,
@@ -6313,10 +6361,10 @@
     "https://www.sec.gov/newsroom/speeches-statements/uyeda-remarks-2026-fia-asia-derivatives-conference-120226"
    ],
    "latest_date": "2026-12-20",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "sec-speeches",
@@ -6326,7 +6374,7 @@
     "url": "https://www.sec.gov/news/speeches-statements.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -6347,7 +6395,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 25,
     "filtered_unread_clean": 4,
@@ -6401,10 +6449,10 @@
     "https://www.federalregister.gov/documents/2026/11/19/2026-23614/customer-due-diligence-requirements-for-covered-financial-institutions"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "federal-register",
@@ -6414,7 +6462,7 @@
     "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&conditions%5Bagencies%5D%5B%5D=federal-reserve-system&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bagencies%5D%5B%5D=treasury-department",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -6435,7 +6483,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 15,
     "filtered_unread_clean": 0,
@@ -6456,10 +6504,10 @@
     "https://www.bis.org/media-releases/20261110-appointments-bis-global-payments-standard-setting-body-and-consultative-council-americas"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bis-press",
@@ -6469,7 +6517,7 @@
     "url": "https://www.bis.org/doclist/all_pressrels.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 7,
@@ -6490,7 +6538,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 3,
     "filtered_unread_clean": 1,
@@ -6514,10 +6562,10 @@
     "https://www.bis.org/speeches/20261013-periphery-core-financial-health-and-central-banks-mandates"
    ],
    "latest_date": "2026-12-01",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bis-speeches",
@@ -6527,7 +6575,7 @@
     "url": "https://www.bis.org/doclist/mgmtspeeches.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -6548,7 +6596,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 8,
     "filtered_unread_clean": 1,
@@ -6685,13 +6733,17 @@
     "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-83-2026-vbhn-tt-bqp-472273.htm",
     "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-84-2026-vbhn-tt-bqp-472274.htm",
     "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-85-2026-vbhn-tt-bqp-472275.htm",
-    "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-86-2026-vbhn-tt-bqp-472276.htm"
+    "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-86-2026-vbhn-tt-bqp-472276.htm",
+    "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-447-2026-nd-cp-472230.htm",
+    "https://congbao.chinhphu.vn/van-ban/quyet-dinh-so-57-2026-qd-ttg-472236.htm",
+    "https://congbao.chinhphu.vn/van-ban/thong-tu-so-231-2026-tt-bqp-472228.htm",
+    "https://congbao.chinhphu.vn/van-ban/thong-tu-so-60-2026-tt-nhnn-472227.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "congbao",
@@ -6701,35 +6753,35 @@
     "url": "https://congbao.chinhphu.vn/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
-    "listed": 6,
-    "listed_checked": 6,
-    "matched": 0,
-    "matched_before_dedupe": 0,
+    "listed": 9,
+    "listed_checked": 9,
+    "matched": 2,
+    "matched_before_dedupe": 2,
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-23",
-    "latest_title": "Văn bản hợp nhất số 81/2026/VBHN-TT-BQP hợp nhất Thông tư Quy định về tuyển chọn, tuyển dụng quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng",
-    "latest_matched_date": null,
-    "latest_matched_title": null,
+    "latest_title": "Nghị định số 447/2026/NĐ-CP về quản lý cán cân thanh toán quốc tế và trạng thái đầu tư quốc tế của Việt Nam",
+    "latest_matched_date": "2026-12-18",
+    "latest_matched_title": "Nghị định số 447/2026/NĐ-CP về quản lý cán cân thanh toán quốc tế và trạng thái đầu tư quốc tế của Việt Nam",
     "axis_counts": {
      "data": 0,
-     "policy": 0,
+     "policy": 2,
      "expectation": 0
     },
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
-    "filtered": 6,
+    "filtered": 7,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
     "filtered_ceremonial": 1,
-    "filtered_low_relevance": 5
+    "filtered_low_relevance": 6
    }
   },
   "nso": {
@@ -6752,10 +6804,10 @@
     "https://www.nso.gov.vn/su-kien/2026/12/hoi-thao-tham-van-ve-cong-tac-chuan-bi-tong-dieu-tra-dan-so-va-nha-o-nam-2029/"
    ],
    "latest_date": "2026-12-29",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "nso",
@@ -6765,7 +6817,7 @@
     "url": "https://www.nso.gov.vn/feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -6786,7 +6838,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 9,
     "filtered_unread_clean": 0,
@@ -7084,13 +7136,19 @@
     "https://baochinhphu.vn/vien-dan-cuoi-cung-tai-hien-ky-tich-cua-the-thao-viet-nam-va-nhung-dau-an-cua-xa-thu-hoang-xuan-vinh-102261229213339325.htm",
     "https://baochinhphu.vn/nganh-tai-chinh-can-doi-moi-tu-duy-tao-da-tang-truong-hai-con-so-nam-2027-102261229204729637.htm",
     "https://baochinhphu.vn/zalopay-lap-cu-dup-tai-make-in-viet-nam-mo-rong-thanh-toan-toi-60-nuoc-102261229195515054.htm",
-    "https://baochinhphu.vn/chung-khoan-viet-nam-2026-10-dau-moc-lon-dinh-hinh-thi-truong-moi-102261229192952475.htm"
+    "https://baochinhphu.vn/chung-khoan-viet-nam-2026-10-dau-moc-lon-dinh-hinh-thi-truong-moi-102261229192952475.htm",
+    "https://baochinhphu.vn/ket-luan-cua-ban-bi-thu-ve-phat-trien-vien-han-lam-khoa-hoc-va-cong-nghe-viet-nam-phuc-vu-dat-nuoc-trong-ky-nguyen-moi-10226123008542481.htm",
+    "https://baochinhphu.vn/thu-tuong-du-hoi-nghi-toan-quoc-tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-cua-nganh-van-hoa-thong-tin-the-thao-va-du-lich-102261230081953968.htm",
+    "https://baochinhphu.vn/thu-tuong-du-hoi-nghi-tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-nganh-tai-chinh-102261230081456329.htm",
+    "https://baochinhphu.vn/doi-moi-dieu-hanh-thao-go-diem-nghen-trong-dau-tu-cong-de-tao-suc-bat-tang-truong-2027-102261229222501229.htm",
+    "https://baochinhphu.vn/mo-nhom-lop-mam-non-co-bat-buoc-su-dung-dat-phuc-vu-giao-duc-102261230085211227.htm",
+    "https://baochinhphu.vn/xu-ly-hon-21000-vi-pham-giao-thong-duong-sat-trong-nam-2026-102261229222448338.htm"
    ],
-   "latest_date": "2026-12-29",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "latest_date": "2026-12-30",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "baochinhphu",
@@ -7100,7 +7158,7 @@
     "url": "https://baochinhphu.vn/rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 50,
@@ -7109,8 +7167,8 @@
     "matched_before_dedupe": 1,
     "new_count": 0,
     "baseline": false,
-    "latest_date": "2026-12-29",
-    "latest_title": "ACB vào Top 10 doanh nghiệp tư nhân đóng góp ngân sách lớn nhất Việt Nam",
+    "latest_date": "2026-12-30",
+    "latest_title": "Kết luận của Ban Bí thư về phát triển Viện Hàn lâm Khoa học và Công nghệ Việt Nam phục vụ đất nước trong kỷ nguyên mới",
     "latest_matched_date": "2026-12-29",
     "latest_matched_title": "Chứng khoán Việt năm 2026: 10 dấu mốc lớn định hình thị trường mới",
     "axis_counts": {
@@ -7121,14 +7179,14 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 49,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 8,
-    "filtered_low_relevance": 41
+    "filtered_ceremonial": 9,
+    "filtered_low_relevance": 40
    }
   },
   "thoibaonganhang": {
@@ -7336,13 +7394,22 @@
     "https://thoibaonganhang.vn/vietbank-thong-bao-thay-doi-dia-diem-pgd-kham-thien-192842.html",
     "https://thoibaonganhang.vn/quy-tin-dung-nhan-dan-chuyen-minh-trong-dong-chay-chuyen-doi-so-192828.html",
     "https://thoibaonganhang.vn/thu-tuong-moi-dong-von-phai-duoc-su-dung-tiet-kiem-hieu-qua-moi-du-an-bi-cham-la-co-loi-voi-su-phat-trien-192849.html",
-    "https://thoibaonganhang.vn/chuan-song-tinh-hoa-dua-vinhomes-royal-island-thanh-chon-an-cu-xung-tam-cho-gioi-thanh-dat-dat-cang-192847.html"
+    "https://thoibaonganhang.vn/chuan-song-tinh-hoa-dua-vinhomes-royal-island-thanh-chon-an-cu-xung-tam-cho-gioi-thanh-dat-dat-cang-192847.html",
+    "https://thoibaonganhang.vn/ocb-thong-bao-thay-doi-dia-diem-hoat-dong-chi-nhanh-long-an-192831-192831.html",
+    "https://thoibaonganhang.vn/agribank-vinh-du-don-nhan-danh-hieu-top-10-sao-vang-dat-viet-2026-192852.html",
+    "https://thoibaonganhang.vn/quan-ly-thue-thong-minh-trong-ky-nguyen-du-lieu-192841.html",
+    "https://thoibaonganhang.vn/gia-vang-the-gioi-chiu-suc-ep-cuoi-nam-cho-dong-luc-phuc-hoi-192851.html",
+    "https://thoibaonganhang.vn/ho-tro-1000-doanh-nghiep-tien-phong-chon-dung-de-tao-suc-lan-toa-192801.html",
+    "https://thoibaonganhang.vn/kiem-soat-cho-vay-tieu-dung-qua-ung-dung-doi-tac-192814.html",
+    "https://thoibaonganhang.vn/canh-giac-bay-dat-coc-doi-tien-moi-tien-le-dip-tet-192843.html",
+    "https://thoibaonganhang.vn/chung-khoan-my-suy-yeu-truoc-them-nam-moi-192850.html",
+    "https://thoibaonganhang.vn/tong-bi-thu-chu-tich-nuoc-to-lam-phai-kien-tao-nang-luc-loi-the-de-xac-lap-vi-the-phat-trien-moi-cua-dat-nuoc-192853.html"
    ],
-   "latest_date": "2026-12-29",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "latest_date": "2026-12-30",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "thoibaonganhang",
@@ -7352,7 +7419,7 @@
     "url": "https://thoibaonganhang.vn/rss_feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -7361,8 +7428,8 @@
     "matched_before_dedupe": 0,
     "new_count": 0,
     "baseline": false,
-    "latest_date": "2026-12-29",
-    "latest_title": "Thủ tướng Mỗi đồng vốn phải được sử dụng tiết kiệm hiệu quả mỗi dự án bị chậm là có lỗi với sự phát triển",
+    "latest_date": "2026-12-30",
+    "latest_title": "OCB thông báo thay đổi địa điểm hoạt động Chi nhánh Long An",
     "latest_matched_date": null,
     "latest_matched_title": null,
     "axis_counts": {
@@ -7373,14 +7440,14 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 25,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 4,
-    "filtered_low_relevance": 21
+    "filtered_ceremonial": 1,
+    "filtered_low_relevance": 24
    }
   },
   "treasury-press": {
@@ -7398,10 +7465,10 @@
     "https://home.treasury.gov/news/press-releases/sb0722/"
    ],
    "latest_date": "2026-12-29",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "treasury-press",
@@ -7411,7 +7478,7 @@
     "url": "https://home.treasury.gov/news/press-releases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -7432,7 +7499,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 6,
     "filtered_unread_clean": 0,
@@ -7456,10 +7523,10 @@
     "https://www.financialresearch.gov/briefs/2024/11/13/a-spread-based-measure-of-household-financial-stress/"
    ],
    "latest_date": "2026-08-18",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "ofr-briefs",
@@ -7469,7 +7536,7 @@
     "url": "https://www.financialresearch.gov/briefs/feed.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -7490,7 +7557,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 10,
     "filtered_unread_clean": 0,
@@ -7534,10 +7601,10 @@
     "https://www.cftc.gov/PressRoom/PressReleases/9312-26"
    ],
    "latest_date": "2026-12-22",
-   "last_checked_at": "2026-12-29T21:03:15.515209+00:00",
-   "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_checked_at": "2026-12-30T02:11:24.418409+00:00",
+   "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+   "last_success_at": "2026-12-30T02:11:24.418409+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "cftc-press",
@@ -7547,7 +7614,7 @@
     "url": "https://www.cftc.gov/PressRoom/PressReleases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_success_at": "2026-12-30T02:11:24.418409+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 30,
@@ -7568,7 +7635,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-29T21:03:15.515209+00:00",
+    "last_attempt_at": "2026-12-30T02:11:24.418409+00:00",
     "http_status": null,
     "filtered": 22,
     "filtered_unread_clean": 0,
@@ -7928,6 +7995,6 @@
   ],
   "latest_date": "2026-12-28",
   "baseline_done": true,
-  "last_checked_at": "2026-12-29T21:03:15.515209+00:00"
+  "last_checked_at": "2026-12-30T02:11:24.418409+00:00"
  }
 }
