@@ -273,11 +273,11 @@
      "change": "Bài sớm nhất trong cụm đo được: đóng khung vị thế, chưa lộ trình kỹ thuật.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, đọc ẩn ý.",
      "limit": "Là bài sớm nhất trong 7 bài đã đo, không khẳng định là bài đầu tiên toàn internet.",
-     "sha256": "f75c00f50d268467a49ad5d9b45db510523080a6d472356534cdf2eb361da90f",
+     "sha256": "c9a77de8d707e137ade006b3bfdc55c24cabf97ae6a0cb64404f10d3b41095ff",
      "seen_title": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu",
-     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ năm 31/12/2026 10:42 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thàn",
+     "excerpt": "VIFC-DN: Xác lập vị thế Việt Nam trên bản đồ tài chính toàn cầu Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ niệm 70 năm thàn",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "analysis",
@@ -289,11 +289,11 @@
      "change": "Thêm lộ trình 3 giai đoạn và điều kiện rủi ro — phần quyết định tốc độ tiền thật.",
      "reliability": "Tầng 2 — phân tích chuyên môn, không phải văn bản điều hành.",
      "limit": "Lộ trình là đề xuất của tác giả, chưa phải cam kết chính thức có mốc pháp lý.",
-     "sha256": "71da63d555f4a0f47e1e466f717cb214ead1fce84d210ac63ed835a56241a30e",
+     "sha256": "99485c1d9ae53816fde4eba82b02708abba5a9775cee754158b4ad31bb6e58a7",
      "seen_title": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam",
-     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam Thứ năm 31/12/2026 10:42 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng H",
+     "excerpt": "Dịch vụ ngân hàng số trong Trung tâm tài chính quốc tế: Khung năng lực vận hành và hàm ý cho Việt Nam Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng H",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "repost",
@@ -325,11 +325,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động Thứ năm 31/12/2026 10:42 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ",
-     "sha256": "bff6d493b032c41647890df5d165d23aa924c3a68a73844f12dc2d52d9f1c72b",
+     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động Thứ năm 31/12/2026 12:51 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng Kỷ",
+     "sha256": "d95008a60a306a1d460d6e7913f55ed0214618a974eff596699ada74f2b73de0",
      "seen_title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "scan",
@@ -341,11 +341,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới Thứ năm 31/12/2026 10:42 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân",
-     "sha256": "10e8db1e881f9a47a445c37161e215c717735c8721dc27ce0713b67ac4e40262",
+     "excerpt": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân",
+     "sha256": "e0384f5832ec4b2a05ff730c26cb2b85bd08bcff4c51ecdd28f6ccd5cc65ac53",
      "seen_title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Vai trò kiến tạo của hạ tầng thanh toán xuyên biên giới",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "scan",
@@ -357,11 +357,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam Thứ năm 31/12/2026 10:43 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiệ",
-     "sha256": "50dc5c6a3e22c5a4fbbb232e92859759d63635f1522c706498fd5df7a6f72044",
+     "excerpt": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàn",
+     "sha256": "37e12cfcb83a2ea85b2b53831f654d35df29b447154cd58607476e54f3f33a5e",
      "seen_title": "Tác động của chuyển đổi số ngân hàng đến năng lực cạnh tranh của các Trung tâm tài chính quốc tế: Phân tích vĩ mô và hàm ý cho Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "scan",
@@ -373,11 +373,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam Thứ năm 31/12/2026 10:43 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng ",
-     "sha256": "3240eda983412dd98832559f27364956797f4e08949b775ae3efeefa2d7f73e1",
+     "excerpt": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng ",
+     "sha256": "af6368a7ee8688309abfedd30afb53fd891e5c64ad76d406732c790a14df8eb6",
      "seen_title": "Hệ sinh thái sản phẩm, dịch vụ ngân hàng: Nền tảng phát triển Trung tâm tài chính quốc tế tại Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "scan",
@@ -389,11 +389,11 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế Thứ năm 31/12/2026 10:43 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Ho",
-     "sha256": "a9eb1f66351279b5640bf108a66dbabe560630590714924295fe07bc18d10488",
+     "excerpt": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Ho",
+     "sha256": "155bf2782047a867e0d21e779053fd65a71c8fb69c93ef72e6acc0698d5c93d2",
      "seen_title": "Phát triển hoạt động ngân hàng trong Trung tâm tài chính quốc tế: Từ thiết kế chính sách đến khả năng triển khai thực tế",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "scan",
@@ -421,11 +421,11 @@
      "change": "Bài đủ liên quan phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Trung tâm tài chính quốc tế tại Việt Nam: Từ kiến tạo đến động lực phát triển đất nước Thứ năm 31/12/2026 10:43 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân h",
-     "sha256": "c4ea59bb2325db23d38a12aceb19e116286467ed5fd4ed85b58ed1e08578a0a5",
+     "excerpt": "Trung tâm tài chính quốc tế tại Việt Nam: Từ kiến tạo đến động lực phát triển đất nước Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân h",
+     "sha256": "f06553acc37bc89e1f1d7abc027e68c37584016fe6b4e92e39495629135d545e",
      "seen_title": "Trung tâm tài chính quốc tế tại Việt Nam: Từ kiến tạo đến động lực phát triển đất nước",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     }
    ]
   },
@@ -543,11 +543,11 @@
      "change": "Tường thuật hội nghị NHNN: tín dụng khoảng 15%, giữ lãi suất điều hành, ép kỷ luật ngân hàng.",
      "reliability": "Tầng 2 nhưng dẫn phát biểu điều hành thật — trọng lượng cao.",
      "limit": "Là tường thuật, không thay văn bản chỉ đạo gốc.",
-     "sha256": "62df3ff50fd209ee464d660c33f8b06a12abaee8e8bf9059cb61d7a53fed6374",
+     "sha256": "585e90c2fd5549d3faecd1e628984dbcd2c1188d6c454f398fd22762370c2608",
      "seen_title": "Minh bạch và thực chất: “Chìa khóa” để ngành Ngân hàng phát triển an toàn, bền vững",
-     "excerpt": "Minh bạch và thực chất: “Chìa khóa” để ngành Ngân hàng phát triển an toàn, bền vững Thứ năm 31/12/2026 10:43 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng",
+     "excerpt": "Minh bạch và thực chất: “Chìa khóa” để ngành Ngân hàng phát triển an toàn, bền vững Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "analysis",
@@ -559,11 +559,11 @@
      "change": "Thêm ràng buộc cứng: tỷ giá là giới hạn của bơm tín dụng.",
      "reliability": "Tầng 2 — nghiên cứu học thuật trên tạp chí ngành.",
      "limit": "Hệ số truyền dẫn là ước lượng nghiên cứu, không phải số điều hành.",
-     "sha256": "6124e3d3003369db6ad6abcaf8511fd64ebb2bd95f0338fff0716e1317133bf8",
+     "sha256": "8f31cb5c23520d81c08a9278d9af14a5f45d2d8963df0afa392cc5e40501b6c5",
      "seen_title": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách",
-     "excerpt": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách Thứ năm 31/12/2026 10:43 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng Hoạt động ngân hàng K",
+     "excerpt": "Tác động của tỉ giá hối đoái đến lạm phát tại Việt Nam và một số hàm ý chính sách Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng Hoạt động ngân hàng K",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "repost",
@@ -595,11 +595,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ Thứ năm 31/12/2026 10:43 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự kiện Chính sách Hoạt động ngân hàng H",
-     "sha256": "06533f09fa1debbf8bcaa5940b82d855e4581556d5e713b322e5f9dd0317363e",
+     "excerpt": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hàng Chính sách Hoạt động ngân hàng H",
+     "sha256": "95ee76102a0fb12162eee17d532f0cc9f7abfc4443aae544834ab4e4c9e3ae83",
      "seen_title": "Vai trò của Quỹ bảo đảm an toàn hệ thống Quỹ tín dụng nhân dân qua thực tiễn hoạt động cho vay hỗ trợ",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "scan",
@@ -627,11 +627,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới Thứ năm 31/12/2026 10:43 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự ki",
-     "sha256": "ae59cfb2d6c6744e2353057fa73bc99dc273ec8f620f08744f2dfb3381bd9965",
+     "excerpt": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới Thứ năm 31/12/2026 12:55 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hà",
+     "sha256": "ee21538e0a03d3d4f512f47a78eeb8f65db706cce0838c3acc85460d64febf70",
      "seen_title": "Quỹ tín dụng nhân dân trước yêu cầu tái cơ cấu và chuyển đổi số: Cơ hội, thách thức và định hướng mô hình phát triển trong giai đoạn mới",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "scan",
@@ -845,11 +845,11 @@
      "change": "Bài đạt tiêu chí phát hiện khi quét tapchinganhang.gov.vn; chưa phân tích ẩn ý, chờ đọc sâu nếu cụm dày lên.",
      "reliability": "Tầng 2 — tạp chí ngành NHNN, metadata quét tự động (tiêu đề/ngày/trích đoạn).",
      "limit": "Chưa đo đăng lại ngoài tạp chí (B) cho bài này; không tự đổi verdict, 3 đèn hay tỷ trọng.",
-     "excerpt": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam Thứ năm 31/12/2026 10:42 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Thi đua yêu nước ngành Ngân hàng Sự ki",
-     "sha256": "b741406cc7dce02a4e848d476cf95e58bb24bbe68587815fe092b8a90e13df04",
+     "excerpt": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam Thứ năm 31/12/2026 12:56 ISSN 2815 - 6056 Đọc ấn phẩm in | Bài viết khoa học chuyên sâu Kinh tế - xã hội Sự kiện Thi đua yêu nước ngành Ngân hà",
+     "sha256": "616197d20e46ca3bac6cdb250f02ad9b2d0a140c689eb5fe616cb0344f42878a",
      "seen_title": "Xây dựng năng lực tự bảo vệ trước rủi ro tâm lý và công nghệ cho thế hệ Z trong bối cảnh thí điểm thị trường tài sản mã hóa tại Việt Nam",
      "last_status": "ok",
-     "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+     "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
     },
     {
      "stage": "scan",
@@ -1106,10 +1106,10 @@
    ]
   }
  ],
- "generated_at": "2026-12-31T03:42:48.218824+00:00",
+ "generated_at": "2026-12-31T05:55:21.571311+00:00",
  "seeded_at": "2026-12-17T16:31:24.152924+00:00",
  "seed_note": "Tự sinh bởi narrative.py 5.3.1 từ hạt giống đo 17/12/2026; người dùng không tạo/dán tay file này.",
- "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
+ "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
  "scan_seen_urls": [
   "https://tapchinganhang.gov.vn/quan-tri-dua-tren-du-lieu-chia-khoa-nang-cao-hieu-qua-hoat-dong-cua-cac-ngan-hang-thuong-mai-viet-nam-17671.html",
   "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html",
@@ -1230,7 +1230,7 @@
   "https://tapchinganhang.gov.vn/tac-dong-cua-bat-on-dia-chinh-tri-den-su-on-dinh-cua-he-thong-ngan-hang-va-vai-tro-cua-cac-chinh-sach-vi-mo-17641.html"
  ],
  "scan": {
-  "checked_at": "2026-12-31T03:42:48.218824+00:00",
+  "checked_at": "2026-12-31T05:55:21.571311+00:00",
   "source": "tapchinganhang.gov.vn",
   "pages_ok": 1,
   "pages_total": 1,
@@ -1253,42 +1253,7 @@
    "date": "2026-09-14",
    "url": "https://tapchinganhang.gov.vn/thu-tri-an-cong-tac-vien-va-ban-doc-tap-chi-dien-tu-ngan-hang-17669.html"
   },
-  "new_articles": [
-   {
-    "title": "Sáng 31 12 NHNN niêm yết tỷ giá trung tâm ở mức 25 706 đồng",
-    "date": "2026-12-31",
-    "url": "https://thoibaonganhang.vn/sang-3112-nhnn-niem-yet-ty-gia-trung-tam-o-muc-25706-dong-192901.html",
-    "criteria": [
-     "Tỷ giá"
-    ],
-    "cluster_id": "credit-rates-fx",
-    "excerpt": "Đồng euro giảm 0,19% xuống 1,0604 USD/EUR, bảng Anh giảm 0,18% xuống 1,2703 USD/GBP, trong khi đồng yên Nhật tăng giá 0,28% so với USD, với tỷ giá ở mức 162,28 JPY/USD.",
-    "original_excerpt": "Đồng USD tiếp tục tăng giá sau khi Fed công bố biên bản cuộc họp chính sách tiền tệ tháng 12, hướng tới năm tăng giá mạnh nhất trong hơn một thập kỷ. Trong phiên giao dịch ngày 30/12, chỉ số USD Index (DXY) tăng 0,13% lên 106,92 điểm. Đồng euro giảm 0,19% xuống 1,0604 USD/EUR, bảng Anh giảm 0,18% xuống 1,2703 USD/GBP, trong khi đồng yên Nhật tăng giá 0,28% so với USD, với tỷ giá ở mức 162,28 JPY/USD. Tính từ đầu năm 2026, chỉ số DXY đã tăng khoảng 8,8%, trong khi đồng euro mất 9,7% giá trị so với USD. Biên bản cuộc họp của Fed cho thấy phần lớn quan chức ngân hàng trung ương này nhận thấy sự cần thiết phải tiếp tục nâng lãi suất trong năm 2027. Các chuyên gia tại LMAX Group nhận định kỳ vọng Fed tiếp tục nâng lãi suất vào tháng 1 và có thêm một đợt tăng vào mùa xuân, cùng với mặt bằng lợi suất trái phiếu kho bạc Mỹ dài hạn tăng cao, đang củng cố sức hấp dẫn của đồng bạc xanh. Bên cạnh triển vọng Fed tiếp tục thắt chặt chính sách tiền tệ, dòng vốn đầu tư vào lĩnh vực trí tuệ nhân tạo (AI) và nhu cầu tìm kiếm tài sản trú ẩn an toàn trong những giai đoạn thị trường chứng khoán biến động cũng góp phần hỗ trợ đồng USD. Trong khi đó, dù phục hồi trong phiên giao dịch gần nhất, đồng yên Nhật vẫn hướng tới mức giảm hơn 3,5% trong năm 2026, làm gia tăng đồn đoán về khả năng giới chức Nhật Bản tiếp tục can thiệp thị trường ngoại hối để hỗ trợ đồng nội tệ. Ông Naka Matsuzawa, chiến lược gia trưởng về kinh tế vĩ mô tại Nomura, dự báo đồng yên có thể chạm mức thấp nhất so với USD vào khoảng tháng 2-3/2027 trước khi phục hồi trong những tháng còn lại của năm. Theo ông, mức độ thắt chặt chính sách tiền tệ của Ngân hàng Trung ương Nhật Bản (BoJ) so với Fed sẽ quyết định liệu dòng vốn đầu tư có quay trở lại Nhật Bản hay không.",
-    "original_lang": "vi",
-    "relevance_score": 50,
-    "relevance_priority": "watch",
-    "relevance_reason": "Chạm trực tiếp tỷ giá/ngoại hối; đáng đọc để đối chiếu cụm liên quan và điều kiện bác bỏ.",
-    "primary_topic": "Tỷ giá",
-    "source_id": "thoibaonganhang",
-    "source_name": "Thời báo Ngân hàng",
-    "source_tier": 2,
-    "agency": "Thời báo Ngân hàng",
-    "axis": "expectation",
-    "law_status": "",
-    "effective_date": "",
-    "comments_close": "",
-    "detected_at": "2026-12-31T03:42:48.218824+00:00",
-    "baseline": false,
-    "is_new_publication": true,
-    "silent_backfill": false,
-    "spread_sources": [],
-    "spread_nodes": [],
-    "dup_count": 0,
-    "mirror_of": "sbv",
-    "origin": "mirror",
-    "rank_score": 66
-   }
-  ],
+  "new_articles": [],
   "important_new_count": 0,
   "recent_articles": [
    {
@@ -1319,7 +1284,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 50,
+    "dup_count": 51,
     "event_id": "d5728961515963f32049d048",
     "fed_direct": {
      "event_id": "d5728961515963f32049d048",
@@ -1436,7 +1401,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 52,
+    "dup_count": 53,
     "event_id": "724174bfd0ca04468f195a8f",
     "fed_direct": {
      "event_id": "724174bfd0ca04468f195a8f",
@@ -1685,7 +1650,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 49,
+    "dup_count": 50,
     "event_id": "e5e3ea662eb32af79830c9fe",
     "fed_direct": {
      "event_id": "e5e3ea662eb32af79830c9fe",
@@ -1813,6 +1778,7 @@
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
+     "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin",
      "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revisin"
     ],
     "original_excerpt": "Federal Reserve Board - Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect Official w",
@@ -1859,7 +1825,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 49,
+    "dup_count": 50,
     "event_id": "db66f9a7ddfc7448476d5741",
     "fed_direct": {
      "event_id": "db66f9a7ddfc7448476d5741",
@@ -2373,7 +2339,7 @@
     "spread_sources": [
      "Fed · thông cáo"
     ],
-    "dup_count": 49,
+    "dup_count": 50,
     "event_id": "e6e027f17524ab51f287ad78",
     "fed_direct": {
      "event_id": "e6e027f17524ab51f287ad78",
@@ -2952,7 +2918,8 @@
     "dup_count": 0,
     "mirror_of": "",
     "origin": "",
-    "rank_score": 41
+    "rank_score": 41,
+    "spread_titles": []
    },
    {
     "title": "Nghị định số 447/2026/NĐ-CP về quản lý cán cân thanh toán quốc tế và trạng thái đầu tư quốc tế của Việt Nam",
@@ -3634,7 +3601,7 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-31T03:42:48.218824+00:00",
+    "detected_at": "2026-12-31T05:55:21.571311+00:00",
     "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
@@ -3939,7 +3906,7 @@
     "law_status": "",
     "effective_date": "",
     "comments_close": "",
-    "detected_at": "2026-12-31T03:42:48.218824+00:00",
+    "detected_at": "2026-12-31T05:55:21.571311+00:00",
     "baseline": false,
     "is_new_publication": false,
     "silent_backfill": true,
@@ -4826,7 +4793,7 @@
     "mirror_of": "",
     "origin": "",
     "rank_score": 37,
-    "archived_at": "2026-12-31T03:42:48.218824+00:00"
+    "archived_at": "2026-12-31T05:55:21.571311+00:00"
    },
    {
     "title": "Artificial intelligence, monetary policy and financial stability",
@@ -4868,7 +4835,7 @@
     "mirror_of": "",
     "origin": "",
     "rank_score": 37,
-    "archived_at": "2026-12-31T03:42:48.218824+00:00"
+    "archived_at": "2026-12-31T05:55:21.571311+00:00"
    },
    {
     "title": "Short- and Medium-Term Inflation Expectations Increase; Labor Market Expectations Improve",
@@ -4910,7 +4877,7 @@
     "mirror_of": "",
     "origin": "",
     "rank_score": 37,
-    "archived_at": "2026-12-31T03:42:48.218824+00:00"
+    "archived_at": "2026-12-31T05:55:21.571311+00:00"
    },
    {
     "title": "Phát triển Trung tâm tài chính quốc tế tại Việt Nam: Từ chiến lược đến hành động",
@@ -4995,7 +4962,7 @@
     "mirror_of": "",
     "origin": "",
     "rank_score": 57,
-    "archived_at": "2026-12-31T03:42:48.218824+00:00"
+    "archived_at": "2026-12-31T05:55:21.571311+00:00"
    }
   ],
   "funnel": {
@@ -5015,7 +4982,7 @@
   "fed_direct": {
    "status": "ok",
    "configured": true,
-   "checked_at": "2026-12-31T03:42:48.218824+00:00",
+   "checked_at": "2026-12-31T05:55:21.571311+00:00",
    "baseline": false,
    "latest_date": "2026-12-30",
    "error": null,
@@ -5038,7 +5005,7 @@
     "url": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -5065,7 +5032,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 14,
     "filtered_unread_clean": 3,
@@ -5082,7 +5049,7 @@
     "url": "https://www.federalreserve.gov/feeds/speeches.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 15,
@@ -5109,7 +5076,7 @@
      "expectation": 2
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 3,
@@ -5126,7 +5093,7 @@
     "url": "https://www.newyorkfed.org/newsevents/news",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 384,
@@ -5153,7 +5120,7 @@
      "expectation": 2
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 53,
     "filtered_unread_clean": 0,
@@ -5170,7 +5137,7 @@
     "url": "https://apps.bea.gov/rss/rss.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 52,
@@ -5197,7 +5164,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 49,
     "filtered_unread_clean": 0,
@@ -5214,7 +5181,7 @@
     "url": "https://www.sec.gov/news/pressreleases.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -5241,7 +5208,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 21,
     "filtered_unread_clean": 0,
@@ -5258,7 +5225,7 @@
     "url": "https://www.sec.gov/news/speeches-statements.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -5285,7 +5252,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 25,
     "filtered_unread_clean": 4,
@@ -5302,7 +5269,7 @@
     "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&conditions%5Bagencies%5D%5B%5D=federal-reserve-system&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bagencies%5D%5B%5D=treasury-department",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -5329,7 +5296,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 15,
     "filtered_unread_clean": 0,
@@ -5346,7 +5313,7 @@
     "url": "https://www.bis.org/doclist/all_pressrels.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 7,
@@ -5373,7 +5340,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 3,
     "filtered_unread_clean": 1,
@@ -5390,7 +5357,7 @@
     "url": "https://home.treasury.gov/news/press-releases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5417,7 +5384,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 5,
     "filtered_unread_clean": 0,
@@ -5434,7 +5401,7 @@
     "url": "https://www.financialresearch.gov/briefs/feed.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5461,7 +5428,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 10,
     "filtered_unread_clean": 0,
@@ -5478,7 +5445,7 @@
     "url": "https://www.cftc.gov/PressRoom/PressReleases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 30,
@@ -5505,7 +5472,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 22,
     "filtered_unread_clean": 0,
@@ -5522,7 +5489,7 @@
     "url": "https://www.bis.org/doclist/mgmtspeeches.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5549,7 +5516,7 @@
      "expectation": 1
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 8,
     "filtered_unread_clean": 1,
@@ -5611,7 +5578,7 @@
     "url": "https://congbao.chinhphu.vn/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 8,
@@ -5638,7 +5605,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 7,
     "filtered_unread_clean": 0,
@@ -5655,7 +5622,7 @@
     "url": "https://www.nso.gov.vn/feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -5682,7 +5649,7 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 10,
     "filtered_unread_clean": 0,
@@ -5699,7 +5666,7 @@
     "url": "https://baochinhphu.vn/rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 50,
@@ -5709,7 +5676,7 @@
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-31",
-    "latest_title": "Tháo gỡ khó khăn trong cấp phép nhập khẩu nguyên liệu làm thuốc",
+    "latest_title": "Tháo gỡ điểm nghẽn trong định giá tài sản trí tuệ, thúc đẩy thương mại hóa công nghệ",
     "latest_matched_date": null,
     "latest_matched_title": null,
     "axis_counts": {
@@ -5726,14 +5693,14 @@
      "expectation": 0
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 50,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 10,
-    "filtered_low_relevance": 40
+    "filtered_ceremonial": 11,
+    "filtered_low_relevance": 39
    },
    {
     "id": "thoibaonganhang",
@@ -5743,17 +5710,17 @@
     "url": "https://thoibaonganhang.vn/rss_feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
     "listed_checked": 25,
     "matched": 2,
     "matched_before_dedupe": 2,
-    "new_count": 1,
+    "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-31",
-    "latest_title": "Đổi mới mô hình tăng trưởng từ nâng cao nội lực nền kinh tế",
+    "latest_title": "Giải ngân nhanh sử dụng đúng đưa hiệu quả đầu tư công vào thực tế",
     "latest_matched_date": "2026-12-31",
     "latest_matched_title": "Sáng 31 12 NHNN niêm yết tỷ giá trung tâm ở mức 25 706 đồng",
     "axis_counts": {
@@ -5770,7 +5737,7 @@
      "expectation": 9
     },
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 23,
     "filtered_unread_clean": 0,
@@ -5900,7 +5867,7 @@
   ],
   "sources_ok": 19,
   "sources_total": 19,
-  "multi_new_count": 1,
+  "multi_new_count": 0,
   "axis_counts": {
    "data": 4,
    "policy": 33,
@@ -5910,8 +5877,8 @@
   "cluster_attached": {},
   "prev_matched_count": 0,
   "prev_new_count": 0,
-  "prev_checked_at": "2026-12-31T00:56:51.137063+00:00",
-  "message": "Đã quét tapchinganhang.gov.vn 10:42 31/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 19/19 nguồn trực tiếp, 1 mục mới thật ngoài tạp chí. Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 38 trùng."
+  "prev_checked_at": "2026-12-31T03:42:48.218824+00:00",
+  "message": "Đã quét tapchinganhang.gov.vn 12:55 31/12/2026 giờ VN: 0 bài đăng mới hơn bài mới nhất trước đó; bài mới nhất trên tạp chí ngày 14/09/2026 — tạp chí đăng theo số, không phải kho chết. Ba trục: quét 19/19 nguồn trực tiếp, 0 mục mới thật ngoài tạp chí. Fed trực tiếp: 0 mục đọc sâu từ văn bản gốc, 0 mới thật, 37 loại (enforcement/hành chính/không chính sách), 0 chưa tải được gốc, 38 trùng."
  },
  "scan_sources_state": {
   "fed-press": {
@@ -5940,10 +5907,10 @@
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
    ],
    "latest_date": "2026-12-30",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "fed-press",
@@ -5953,7 +5920,7 @@
     "url": "https://www.federalreserve.gov/feeds/press_all.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -5974,7 +5941,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 14,
     "filtered_unread_clean": 3,
@@ -6003,10 +5970,10 @@
     "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "fed-speeches",
@@ -6016,7 +5983,7 @@
     "url": "https://www.federalreserve.gov/feeds/speeches.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 15,
@@ -6037,7 +6004,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 13,
     "filtered_unread_clean": 3,
@@ -6435,10 +6402,10 @@
     "https://www.newyorkfed.org/newsevents/news/aboutthefed/2019/20190109"
    ],
    "latest_date": "2026-12-07",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "nyfed-news",
@@ -6448,7 +6415,7 @@
     "url": "https://www.newyorkfed.org/newsevents/news",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 384,
@@ -6469,7 +6436,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 53,
     "filtered_unread_clean": 0,
@@ -6535,10 +6502,10 @@
     "https://apps.bea.gov/newsreleases/international/mnc/2013/mnc2011.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bea",
@@ -6548,7 +6515,7 @@
     "url": "https://apps.bea.gov/rss/rss.xml",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 52,
@@ -6569,7 +6536,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 49,
     "filtered_unread_clean": 0,
@@ -6608,10 +6575,10 @@
     "https://www.sec.gov/newsroom/press-releases/2026-113-sec-announces-enforcement-annual-results-fiscal-year-2026"
    ],
    "latest_date": "2026-12-21",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "sec-press",
@@ -6621,7 +6588,7 @@
     "url": "https://www.sec.gov/news/pressreleases.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -6642,7 +6609,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 21,
     "filtered_unread_clean": 0,
@@ -6681,10 +6648,10 @@
     "https://www.sec.gov/newsroom/speeches-statements/uyeda-remarks-2026-fia-asia-derivatives-conference-120226"
    ],
    "latest_date": "2026-12-20",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "sec-speeches",
@@ -6694,7 +6661,7 @@
     "url": "https://www.sec.gov/news/speeches-statements.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
@@ -6715,7 +6682,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 25,
     "filtered_unread_clean": 4,
@@ -6777,10 +6744,10 @@
     "https://www.federalregister.gov/documents/2026/12/30/2026-26516/bank-appeals-process"
    ],
    "latest_date": "2026-12-30",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "federal-register",
@@ -6790,7 +6757,7 @@
     "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&conditions%5Bagencies%5D%5B%5D=federal-reserve-system&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bagencies%5D%5B%5D=treasury-department",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 20,
@@ -6811,7 +6778,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 15,
     "filtered_unread_clean": 0,
@@ -6832,10 +6799,10 @@
     "https://www.bis.org/media-releases/20261110-appointments-bis-global-payments-standard-setting-body-and-consultative-council-americas"
    ],
    "latest_date": "2026-12-18",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bis-press",
@@ -6845,7 +6812,7 @@
     "url": "https://www.bis.org/doclist/all_pressrels.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 7,
@@ -6866,7 +6833,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 3,
     "filtered_unread_clean": 1,
@@ -6890,10 +6857,10 @@
     "https://www.bis.org/speeches/20261013-periphery-core-financial-health-and-central-banks-mandates"
    ],
    "latest_date": "2026-12-01",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "bis-speeches",
@@ -6903,7 +6870,7 @@
     "url": "https://www.bis.org/doclist/mgmtspeeches.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -6924,7 +6891,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 8,
     "filtered_unread_clean": 1,
@@ -7075,10 +7042,10 @@
     "https://congbao.chinhphu.vn/van-ban/quyet-dinh-so-2568-qd-ttg-472240.htm"
    ],
    "latest_date": "2026-12-23",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "congbao",
@@ -7088,7 +7055,7 @@
     "url": "https://congbao.chinhphu.vn/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 8,
@@ -7109,7 +7076,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 7,
     "filtered_unread_clean": 0,
@@ -7142,10 +7109,10 @@
     "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/12/buc-tranh-nong-thon-viet-nam-10-nam-2016-2025/"
    ],
    "latest_date": "2026-12-31",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "nso",
@@ -7155,7 +7122,7 @@
     "url": "https://www.nso.gov.vn/feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -7176,7 +7143,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 10,
     "filtered_unread_clean": 0,
@@ -7561,13 +7528,21 @@
     "https://baochinhphu.vn/huong-dan-khau-tru-thue-khi-tra-luong-cho-lao-dong-da-nghi-viec-102261229152338207.htm",
     "https://baochinhphu.vn/can-cu-xet-giam-hoc-phi-cho-sinh-vien-dan-toc-thieu-so-102261230162311723.htm",
     "https://baochinhphu.vn/xac-dinh-muc-phu-cap-uu-dai-nghe-tai-trung-tam-kiem-soat-benh-tat-tinh-102261225222223406.htm",
-    "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-30-12-2026-102261230224625875.htm"
+    "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-30-12-2026-102261230224625875.htm",
+    "https://baochinhphu.vn/thao-go-diem-nghen-trong-dinh-gia-tai-san-tri-tue-thuc-day-thuong-mai-hoa-cong-nghe-10226123111462048.htm",
+    "https://baochinhphu.vn/nam-2027-phat-trien-khoa-hoc-cong-nghe-phai-tao-chuyen-bien-thuc-chat-co-san-pham-cu-the-102261231114556852.htm",
+    "https://baochinhphu.vn/cap-nhat-the-gioi-don-nam-moi-2027-kiritimati-mo-man-thoi-khac-chuyen-giao-102261231112641228.htm",
+    "https://baochinhphu.vn/hd-securities-chao-san-hose-voi-von-hoa-gan-47400-ty-dong-huong-toi-ket-noi-dong-von-toan-cau-102261231114256707.htm",
+    "https://baochinhphu.vn/ong-dao-xuan-co-kiem-giu-chuc-chu-tich-hoi-dong-y-khoa-quoc-gia-102261231104754137.htm",
+    "https://baochinhphu.vn/ho-tro-toi-da-15-trieu-usd-cho-moi-nha-khoa-hoc-tre-xuat-sac-khong-chi-huong-toi-cong-bo-khoa-hoc-102261231110141107.htm",
+    "https://baochinhphu.vn/doi-tuong-ap-dung-muc-phu-cap-cong-vu-55-102261229125654515.htm",
+    "https://baochinhphu.vn/the-gioi-nam-2026-nhung-diem-nghen-chien-luoc-va-ngoai-giao-nguyen-thu-102261230170031776.htm"
    ],
    "latest_date": "2026-12-31",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "baochinhphu",
@@ -7577,7 +7552,7 @@
     "url": "https://baochinhphu.vn/rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 50,
@@ -7587,7 +7562,7 @@
     "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-31",
-    "latest_title": "Tháo gỡ khó khăn trong cấp phép nhập khẩu nguyên liệu làm thuốc",
+    "latest_title": "Tháo gỡ điểm nghẽn trong định giá tài sản trí tuệ, thúc đẩy thương mại hóa công nghệ",
     "latest_matched_date": null,
     "latest_matched_title": null,
     "axis_counts": {
@@ -7598,14 +7573,14 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 50,
     "filtered_unread_clean": 0,
     "filtered_index": 0,
     "filtered_old": 0,
-    "filtered_ceremonial": 10,
-    "filtered_low_relevance": 40
+    "filtered_ceremonial": 11,
+    "filtered_low_relevance": 39
    }
   },
   "thoibaonganhang": {
@@ -7873,13 +7848,14 @@
     "https://thoibaonganhang.vn/fed-phat-tin-hieu-gi-ve-lo-trinh-tang-lai-suat-nam-2027-192897.html",
     "https://thoibaonganhang.vn/ocb-thong-bao-thay-doi-dia-diem-hoat-dong-chi-nhanh-long-an-192838-192838.html",
     "https://thoibaonganhang.vn/ocb-2026-mot-nam-chuyen-dong-manh-me-day-an-tuong-192891.html",
-    "https://thoibaonganhang.vn/tong-bi-thu-chu-tich-nuoc-to-lam-tuyet-doi-khong-de-loi-ich-cuc-bo-loi-ich-nhom-chi-phoi-kien-nghi-chinh-sach-192898.html"
+    "https://thoibaonganhang.vn/tong-bi-thu-chu-tich-nuoc-to-lam-tuyet-doi-khong-de-loi-ich-cuc-bo-loi-ich-nhom-chi-phoi-kien-nghi-chinh-sach-192898.html",
+    "https://thoibaonganhang.vn/giai-ngan-nhanh-su-dung-dung-dua-hieu-qua-dau-tu-cong-vao-thuc-te-192807.html"
    ],
    "latest_date": "2026-12-31",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "thoibaonganhang",
@@ -7889,17 +7865,17 @@
     "url": "https://thoibaonganhang.vn/rss_feed/",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 25,
     "listed_checked": 25,
     "matched": 2,
     "matched_before_dedupe": 2,
-    "new_count": 1,
+    "new_count": 0,
     "baseline": false,
     "latest_date": "2026-12-31",
-    "latest_title": "Đổi mới mô hình tăng trưởng từ nâng cao nội lực nền kinh tế",
+    "latest_title": "Giải ngân nhanh sử dụng đúng đưa hiệu quả đầu tư công vào thực tế",
     "latest_matched_date": "2026-12-31",
     "latest_matched_title": "Sáng 31 12 NHNN niêm yết tỷ giá trung tâm ở mức 25 706 đồng",
     "axis_counts": {
@@ -7910,7 +7886,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 23,
     "filtered_unread_clean": 0,
@@ -7936,10 +7912,10 @@
     "https://home.treasury.gov/news/press-releases/sb0723/"
    ],
    "latest_date": "2026-12-30",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "treasury-press",
@@ -7949,7 +7925,7 @@
     "url": "https://home.treasury.gov/news/press-releases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -7970,7 +7946,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 5,
     "filtered_unread_clean": 0,
@@ -7994,10 +7970,10 @@
     "https://www.financialresearch.gov/briefs/2024/11/13/a-spread-based-measure-of-household-financial-stress/"
    ],
    "latest_date": "2026-08-18",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "ofr-briefs",
@@ -8007,7 +7983,7 @@
     "url": "https://www.financialresearch.gov/briefs/feed.rss",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 10,
@@ -8028,7 +8004,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 10,
     "filtered_unread_clean": 0,
@@ -8072,10 +8048,10 @@
     "https://www.cftc.gov/PressRoom/PressReleases/9312-26"
    ],
    "latest_date": "2026-12-22",
-   "last_checked_at": "2026-12-31T03:42:48.218824+00:00",
-   "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_checked_at": "2026-12-31T05:55:21.571311+00:00",
+   "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
    "last_error": null,
-   "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+   "last_success_at": "2026-12-31T05:55:21.571311+00:00",
    "consecutive_failures": 0,
    "last_status": {
     "id": "cftc-press",
@@ -8085,7 +8061,7 @@
     "url": "https://www.cftc.gov/PressRoom/PressReleases",
     "ok": true,
     "error": null,
-    "last_success_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_success_at": "2026-12-31T05:55:21.571311+00:00",
     "consecutive_failures": 0,
     "scan_mode": "fast",
     "listed": 30,
@@ -8106,7 +8082,7 @@
     "capped_out": 0,
     "duplicates_merged": 0,
     "skipped_fast": false,
-    "last_attempt_at": "2026-12-31T03:42:48.218824+00:00",
+    "last_attempt_at": "2026-12-31T05:55:21.571311+00:00",
     "http_status": null,
     "filtered": 22,
     "filtered_unread_clean": 0,
@@ -8465,6 +8441,6 @@
   ],
   "latest_date": "2026-12-30",
   "baseline_done": true,
-  "last_checked_at": "2026-12-31T03:42:48.218824+00:00"
+  "last_checked_at": "2026-12-31T05:55:21.571311+00:00"
  }
 }
